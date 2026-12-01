@@ -1,0 +1,278 @@
+{
+    "uuid": [
+        {
+            "value": "ebd6b231-47a5-48de-a472-d6d8cdcc4b4f"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "article",
+            "target_type": "node_type",
+            "target_uuid": "099b71bc-a724-4c2b-aa00-039950b719ec"
+        }
+    ],
+    "revision_timestamp": [
+        {
+            "value": "2026-12-01T01:13:25+00:00"
+        }
+    ],
+    "revision_uid": [
+        {
+            "target_type": "user",
+            "target_uuid": "fb85df17-bbd5-4b75-890e-e010d6410ac0"
+        }
+    ],
+    "revision_log": [
+        {
+            "value": "Created new Article"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "uid": [
+        {
+            "target_type": "user",
+            "target_uuid": "fb85df17-bbd5-4b75-890e-e010d6410ac0"
+        }
+    ],
+    "title": [
+        {
+            "value": "Vale (for Drupal) 1.1.0: prose checks while you type"
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-01T00:00:00+00:00"
+        }
+    ],
+    "changed": [
+        {
+            "value": "2026-12-01T01:13:25+00:00"
+        }
+    ],
+    "promote": [
+        {
+            "value": false
+        }
+    ],
+    "sticky": [
+        {
+            "value": false
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "path": [
+        {
+            "alias": "\/writing\/vale-110-drupal-prose-checks-while-you-type-20261201",
+            "langcode": "en"
+        }
+    ],
+    "content_translation_source": [
+        {
+            "value": "und"
+        }
+    ],
+    "content_translation_outdated": [
+        {
+            "value": false
+        }
+    ],
+    "field_article_category": [
+        {
+            "target_type": "taxonomy_term",
+            "target_uuid": "92f9d1b4-17a7-4c8a-b29b-d85a5fddc2e1"
+        },
+        {
+            "target_type": "taxonomy_term",
+            "target_uuid": "7e0d3d5c-d9a0-40e6-aa6c-7e8f7b457695"
+        }
+    ],
+    "field_article_type": [
+        {
+            "target_type": "taxonomy_term",
+            "target_uuid": "95c7fc60-bf15-4867-a0cf-bce941748e6e"
+        }
+    ],
+    "field_content": [
+        {
+            "target_type": "paragraph",
+            "target_uuid": "df10cb5d-da5a-4b67-aaa9-239c36965356"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "27d3156e-199d-44fb-8487-a2fdacb74f11"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "76e10720-6668-48c3-9e0a-cc7864dbc49e"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "6532c0b5-96bc-4de2-a06c-a7f203918cdb"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "3b641a2b-6001-4140-936c-8c528cd924f0"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "c59f26a8-a7ab-4ce0-9949-4164712978e5"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "76599e02-07c7-4110-b761-09288f701554"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "ec8eb51f-8745-4a94-8c4e-d03b3d4ffa8a"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "19104cd9-f786-4c31-91b7-0f1af43e81c2"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "8a02e5f5-b093-466c-924e-48b282770f9b"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "2c42ec68-1b52-4e3e-96bf-43cae537fe17"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "d9ea526d-36f4-454a-9fe0-60ebde3b7020"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "bdae0da0-9a88-488e-b077-e5bc17a451ea"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "f00487c8-ab03-4db0-9656-7a4a436c5efe"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "dc1ca1f1-5fe2-4365-8cc2-019a404d10eb"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "29fe95ab-43d5-4f06-bbcd-5d9e01b4f3e4"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "629f4242-99d9-4ba0-85ba-47e575c4c1fa"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "f217f57b-3841-4880-9d05-0e28170ed7ad"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "aa016941-974b-4bda-bc08-5eeef5153d80"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "3d2dfd21-233e-4029-bbba-1b18b889ed47"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "9edcf7fc-b1e7-47a6-acf2-e4cdbeb8b2e5"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "8436e973-413f-4aef-8dc6-d6088b8850cf"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "22779cfe-8422-44c9-a7fe-e5107bb1022c"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "521f6516-fa35-4932-8afe-3ef113dec08b"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "0d1ae3f4-218d-4d2e-a585-1bef2015c68d"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "680ef3cd-38d5-421c-add6-d7c46a3d8d75"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "0269dcd5-53b5-4e94-8a8b-0aee181b2d93"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "d640219e-1541-4b45-8473-813397eb6cfc"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "72318220-aa1d-4a6b-ac88-e8770e1a1a60"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "f568fedf-3ebc-466b-a9a2-791527ab6b1f"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "7f855a01-0662-4c52-8332-a1e587e51c33"
+        }
+    ],
+    "field_description": [
+        {
+            "value": "Style guide findings in CKEditor while your editors are still writing, from the same Vale engine that checks the save. Vale (for Drupal) 1.1.0 also checks each translation in its own language, and Drupal Canvas pages."
+        }
+    ],
+    "field_display_title": [
+        {
+            "value": "Vale (for Drupal) 1.1.0: prose checks while you type"
+        }
+    ],
+    "field_feed_image": [
+        {
+            "value": false
+        }
+    ],
+    "field_image": [],
+    "field_meta_tags": [],
+    "field_published": [
+        {
+            "value": "2026-12-01T16:00:00+11:00"
+        }
+    ],
+    "field_related": [
+        {
+            "target_type": "node",
+            "target_uuid": "db2dabbc-fe67-4c6f-bbbe-ece9a7a9c05c"
+        }
+    ],
+    "field_topics": [
+        {
+            "target_type": "taxonomy_term",
+            "target_uuid": "fbd8699e-7f7d-4d4f-9933-5fa63470d292"
+        },
+        {
+            "target_type": "taxonomy_term",
+            "target_uuid": "1b62068f-bb5b-4dbe-99fa-1617b4a2c035"
+        }
+    ],
+    "field_video": []
+}

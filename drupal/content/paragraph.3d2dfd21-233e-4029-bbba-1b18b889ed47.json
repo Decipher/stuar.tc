@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "3d2dfd21-233e-4029-bbba-1b18b889ed47"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-01T01:13:25+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "aa016941-974b-4bda-bc08-5eeef5153d80",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>Before you update, check which roles have <em>Use the Vale check endpoint<\/em>, because that permission now also serves the browser your config and styles, and every role with it will see findings on its next edit.<\/p>",
+            "format": "formatted",
+            "processed": "<p>Before you update, check which roles have <em>Use the Vale check endpoint<\/em>, because that permission now also serves the browser your config and styles, and every role with it will see findings on its next edit.<\/p>"
+        }
+    ]
+}

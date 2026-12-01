@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "629f4242-99d9-4ba0-85ba-47e575c4c1fa"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-01T01:13:24+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "dc1ca1f1-5fe2-4365-8cc2-019a404d10eb",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>I turned it on with one switch on the <em>Canvas<\/em> tab of <em>Configuration &gt; Content authoring &gt; Vale<\/em>, which needs Canvas's <em>Administer components<\/em> permission. It checks the props Canvas treats as prose, and there's a list of prop names to skip if one of yours shouldn't be checked.<\/p>",
+            "format": "formatted",
+            "processed": "<p>I turned it on with one switch on the <em>Canvas<\/em> tab of <em>Configuration &gt; Content authoring &gt; Vale<\/em>, which needs Canvas's <em>Administer components<\/em> permission. It checks the props Canvas treats as prose, and there's a list of prop names to skip if one of yours shouldn't be checked.<\/p>"
+        }
+    ]
+}

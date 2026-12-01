@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "ec8eb51f-8745-4a94-8c4e-d03b3d4ffa8a"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-01T01:13:24+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "c59f26a8-a7ab-4ce0-9949-4164712978e5",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>The server still checks every save, which means text that never went through the browser can't publish an error, and until the browser build has loaded, the editor gets its findings from the server instead. Text summaries still wait for the save.<\/p>",
+            "format": "formatted",
+            "processed": "<p>The server still checks every save, which means text that never went through the browser can't publish an error, and until the browser build has loaded, the editor gets its findings from the server instead. Text summaries still wait for the save.<\/p>"
+        }
+    ]
+}

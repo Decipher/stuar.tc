@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "680ef3cd-38d5-421c-add6-d7c46a3d8d75"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-01T01:13:25+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "0d1ae3f4-218d-4d2e-a585-1bef2015c68d",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>The <a href=\"\/admin\/content\/linky\/94\">hosting docs<\/a> have notes for Lagoon, Acquia Cloud Platform, Pantheon, Platform.sh and Upsun, including the browser build and language models, with a script that installs a pinned Vale and your styles in a build with no database. Vale now runs on Alpine images, and the commands work under core's new <code>dr<\/code> as well as Drush.<\/p>",
+            "format": "formatted",
+            "processed": "<p>The <a href=\"https:\/\/github.com\/Decipher\/vale\/blob\/1.1.x\/docs\/hosting.md\">hosting docs<\/a> have notes for Lagoon, Acquia Cloud Platform, Pantheon, Platform.sh and Upsun, including the browser build and language models, with a script that installs a pinned Vale and your styles in a build with no database. Vale now runs on Alpine images, and the commands work under core's new <code>dr<\/code> as well as Drush.<\/p>"
+        }
+    ]
+}

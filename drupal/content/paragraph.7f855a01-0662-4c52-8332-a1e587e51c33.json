@@ -1,0 +1,77 @@
+{
+    "uuid": [
+        {
+            "value": "7f855a01-0662-4c52-8332-a1e587e51c33"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "repository",
+            "target_type": "paragraphs_type",
+            "target_uuid": "438a9c1b-2af9-4468-8d21-2c5388f7e401"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-01T01:13:25+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "72318220-aa1d-4a6b-ac88-e8770e1a1a60",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_description": [
+        {
+            "value": "<p>My sponsors funded the work to bring Vale's browser build into Drupal. Read the code on GitHub, or report an issue on Drupal.org.<\/p>",
+            "format": "formatted",
+            "processed": "<p>My sponsors funded the work to bring Vale's browser build into Drupal. Read the code on GitHub, or report an issue on Drupal.org.<\/p>"
+        }
+    ],
+    "field_drupal_url": [
+        {
+            "uri": "https:\/\/www.drupal.org\/project\/vale",
+            "resolvable_uri": "https:\/\/www.drupal.org\/project\/vale",
+            "title": "",
+            "options": []
+        }
+    ],
+    "field_gitpod": [
+        {
+            "value": false
+        }
+    ],
+    "field_url": [
+        {
+            "uri": "https:\/\/github.com\/Decipher\/vale",
+            "resolvable_uri": "https:\/\/github.com\/Decipher\/vale",
+            "title": "",
+            "options": []
+        }
+    ]
+}

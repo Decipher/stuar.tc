@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "8436e973-413f-4aef-8dc6-d6088b8850cf"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-01T01:13:25+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "aa016941-974b-4bda-bc08-5eeef5153d80",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>Pin the version for now, because the latest Vale, 3.29.0, <a href=\"\/admin\/content\/linky\/93\">can't download language models yet<\/a>. <code>vale:install<\/code> now puts the browser build in <code>libraries\/vale<\/code>, and you'll need to deploy that directory with the site.<\/p>",
+            "format": "formatted",
+            "processed": "<p>Pin the version for now, because the latest Vale, 3.29.0, <a href=\"https:\/\/github.com\/vale-cli\/vale\/issues\/1241\">can't download language models yet<\/a>. <code>vale:install<\/code> now puts the browser build in <code>libraries\/vale<\/code>, and you'll need to deploy that directory with the site.<\/p>"
+        }
+    ]
+}
