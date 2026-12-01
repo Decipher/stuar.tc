@@ -51,8 +51,12 @@ const allTopics = computed(() => {
 })
 
 onMounted(() => {
+  // Matched without regard to case, so links made before topics were put in
+  // sentence case (`?topic=editing`) still preselect "Editing".
   const topic = route.query.topic
-  if (typeof topic === 'string' && allTopics.value.includes(topic)) activeTopic.value = topic
+  if (typeof topic !== 'string') return
+  const match = allTopics.value.find(t => t.toLowerCase() === topic.toLowerCase())
+  if (match) activeTopic.value = match
 })
 
 /**

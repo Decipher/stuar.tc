@@ -172,6 +172,14 @@ describe('Writing index page — search and tag filtering', () => {
     expect(wrapper.text()).not.toContain('Field Tokens 2.0.0')
   })
 
+  it('preselects a ?topic= written in a different case', async () => {
+    const wrapper = await mountSuspended(WritingIndex, { route: '/writing?topic=Decoupled%20Config' })
+    await flushPromises()
+    const topic = wrapper.findAll('button[aria-pressed]').find(b => b.text() === '#decoupled config')!
+    expect(topic.attributes('aria-pressed')).toBe('true')
+    expect(useRouter().currentRoute.value.query.topic).toBe('Decoupled Config')
+  })
+
   it('ignores a ?topic= that no post carries', async () => {
     const wrapper = await mountSuspended(WritingIndex, { route: '/writing?topic=nonexistent' })
     await flushPromises()

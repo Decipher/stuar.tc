@@ -24,6 +24,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Article prose is linted with ai-tells v1.37.0, up from v1.31.0. Posts
   published before this keep the rule set they were published under, and new
   posts get the full set
+- Post topics use sentence case, such as "Editing" and "Decoupled config",
+  with names like JSON:API and CORS kept as they are. A `/writing?topic=` link
+  still works whatever its case
 
 ## [1.15.1] - 2026-11-24
 
