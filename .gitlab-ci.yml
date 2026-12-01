@@ -157,8 +157,8 @@ lint:vale:
       tar -xzf /tmp/vale.tar.gz -C /usr/local/bin vale
       chmod +x /usr/local/bin/vale
     - |
-      ai_tells_version="1.31.0"
-      ai_tells_sha256="bc1267248f13e65928475c439ad7ae1bf806a20d09254c08d7d8c4a9c8b811f0"
+      ai_tells_version="1.37.0"
+      ai_tells_sha256="f8d1e981abbfbac1aa092d1623a1ac9bc935f0b15e8071e7a072915abddf0570"
       curl -sL "https://github.com/tbhb/vale-ai-tells/releases/download/v${ai_tells_version}/ai-tells.zip" -o /tmp/ai-tells.zip
       echo "${ai_tells_sha256}  /tmp/ai-tells.zip" | sha256sum -c - || { echo "ai-tells checksum mismatch" >&2; exit 1; }
       # node:22.23.2 doesn't guarantee python3; install it if missing (used

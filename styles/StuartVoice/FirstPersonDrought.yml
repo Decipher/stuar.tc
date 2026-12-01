@@ -1,0 +1,25 @@
+---
+# A post with almost no first person reads as nobody's. The posts written
+# before AI drafting (hello-world, layout-paragraphs, what-no-images,
+# decoupling-configuration) use I, my or me 2 to 3 times per 100 words. The
+# 2026-12-02 Vale 1.1.0 draft, which read as generated while linting clean,
+# used 0.65.
+#
+# It judges the whole post, so the fix is a rewrite that says what I did, saw
+# or decided, not a reworded sentence. Posts under 300 words are skipped.
+# Code is stripped before counting.
+extends: script
+message: "Little first person in this post: under 1 'I/my/me' per 100 words, against 2 to 3 in the posts written by hand. Say what you did, saw or decided."
+level: warning
+scope: raw
+script: |
+  text := import("text")
+  matches := []
+  plain := text.re_replace(`<pre[\s\S]*?</pre>|<code[\s\S]*?</code>|<[^>]+>`, scope, " ")
+  words := text.re_find(`[A-Za-z][A-Za-z']*`, plain, -1)
+  fp := text.re_find(`\b(?:I|I'm|I've|I'd|I'll|my|me|mine|myself)\b`, plain, -1)
+  nw := words == undefined ? 0 : len(words)
+  nf := fp == undefined ? 0 : len(fp)
+  if nw >= 300 && nf * 100 < nw {
+    matches = append(matches, {begin: 0, end: 1})
+  }
