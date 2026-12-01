@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "76e10720-6668-48c3-9e0a-cc7864dbc49e"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-01T01:13:24+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "df10cb5d-da5a-4b67-aaa9-239c36965356",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>So I did. In 1.1.0, findings from your site's style guide appear in CKEditor while your editors are still writing, underlined the way a spelling mistake would be. That's <code>game-changer<\/code> below, one of the AI tells I lint every post on this site against.<\/p>",
+            "format": "formatted",
+            "processed": "<p>So I did. In 1.1.0, findings from your site's style guide appear in CKEditor while your editors are still writing, underlined the way a spelling mistake would be. That's <code>game-changer<\/code> below, one of the AI tells I lint every post on this site against.<\/p>"
+        }
+    ]
+}

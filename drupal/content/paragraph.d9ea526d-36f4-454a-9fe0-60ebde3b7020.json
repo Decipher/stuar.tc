@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "d9ea526d-36f4-454a-9fe0-60ebde3b7020"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-01T01:13:24+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "8a02e5f5-b093-466c-924e-48b282770f9b",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>Inside Drupal I'd still use the module, because there's nothing for editors to install and every field has its own settings, text format and language. If they run the extension as well, set it to <em>On demand<\/em> on your Drupal site so they don't see every finding twice.<\/p>",
+            "format": "formatted",
+            "processed": "<p>Inside Drupal I'd still use the module, because there's nothing for editors to install and every field has its own settings, text format and language. If they run the extension as well, set it to <em>On demand<\/em> on your Drupal site so they don't see every finding twice.<\/p>"
+        }
+    ]
+}

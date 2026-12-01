@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "2c42ec68-1b52-4e3e-96bf-43cae537fe17"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-01T01:13:24+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "8a02e5f5-b093-466c-924e-48b282770f9b",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>Your editors can take your rules to other sites as well. Import the zip from <code>\/vale\/styles<\/code> into Vale's browser extension with <em>Upload archive<\/em>, paste in <code>\/vale\/config\/en<\/code> as its config, and the extension checks against your rules wherever they write.<\/p>",
+            "format": "formatted",
+            "processed": "<p>Your editors can take your rules to other sites as well. Import the zip from <code>\/vale\/styles<\/code> into Vale's browser extension with <em>Upload archive<\/em>, paste in <code>\/vale\/config\/en<\/code> as its config, and the extension checks against your rules wherever they write.<\/p>"
+        }
+    ]
+}

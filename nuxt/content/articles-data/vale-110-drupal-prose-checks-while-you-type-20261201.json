@@ -1,0 +1,215 @@
+{
+  "title": "Vale (for Drupal) 1.1.0: prose checks while you type",
+  "path": "/writing/vale-110-drupal-prose-checks-while-you-type-20261201",
+  "date": "2026-12-01T16:00:00+11:00",
+  "description": "Style guide findings in CKEditor while your editors are still writing, from the same Vale engine that checks the save. Vale (for Drupal) 1.1.0 also checks each translation in its own language, and Drupal Canvas pages.",
+  "readingTime": "4 min",
+  "articleType": "Blog post",
+  "categories": [
+    "Drupal"
+  ],
+  "hiddenCategories": [
+    "Planet Drupal"
+  ],
+  "topics": [
+    "editing",
+    "Drupal Canvas"
+  ],
+  "related": [
+    {
+      "path": "/writing/vale-100-prose-linting-drupal-20261028",
+      "source": "picked"
+    },
+    {
+      "path": "/writing/druxt-0252-drupal-canvas-sites-no-drupal-required-20261124",
+      "source": "view"
+    },
+    {
+      "path": "/writing/consumer-node-preview-100-rc1-preview-fully-decoupled-drupal-sites-20261112",
+      "source": "view"
+    }
+  ],
+  "paragraphs": [
+    {
+      "type": "section",
+      "layout": "layout_onecol",
+      "regions": {
+        "content": [
+          {
+            "type": "text_formatted",
+            "html": "<p>I've been keeping an eye on Vale's progress for a while, and when I saw its new WebAssembly build I knew I had to bring it to Drupal.</p>"
+          },
+          {
+            "type": "text_formatted",
+            "html": "<p>So I did. In 1.1.0, findings from your site's style guide appear in CKEditor while your editors are still writing, underlined the way a spelling mistake would be. That's <code>game-changer</code> below, one of the AI tells I lint every post on this site against.</p>"
+          },
+          {
+            "type": "text_formatted",
+            "html": "<p>In the five weeks since 1.0.0 it has also learnt to check each translation in its own language, and the text in Drupal Canvas pages.</p>"
+          },
+          {
+            "type": "media",
+            "alt": "A Text: Formatted paragraph in a Layout Paragraphs dialog on stuar.tc, in Gin. Vale has underlined five findings in the CKEditor text, and the card for “game-changer” is open: an error from the ai-tells.AICompoundPhrases rule.",
+            "caption": "<p>My own drafts get the same rules, AI tells included.</p>",
+            "src": "/images/writing/vale-110-drupal-prose-checks-while-you-type-20261201/vale-ckeditor-findings.png",
+            "width": 1280,
+            "height": 800
+          }
+        ]
+      }
+    },
+    {
+      "type": "section",
+      "layout": "layout_onecol",
+      "regions": {
+        "content": [
+          {
+            "type": "text_formatted",
+            "html": "<p>Vale 3.26.0 ships the CLI's own engine as WebAssembly, and 1.1.0 runs it in a Web Worker beside the editor with your site's <code>.vale.ini</code> and styles. It checks once you stop typing, using the same settings a save does.</p>"
+          },
+          {
+            "type": "text_formatted",
+            "html": "<p>The server still checks every validated save, which means text that never went through the browser gets checked as well, and until the browser build has loaded, the editor gets its findings from the server instead. Text summaries still wait for the save.</p>"
+          },
+          {
+            "type": "text_formatted",
+            "html": "<p>Congratulations to <a href=\"https://github.com/jdkato\">Joseph Kato</a>, Vale's sole developer, on the <a href=\"https://floss.fund/blog/second-tranche-2025-anniversary/\">FLOSS/fund grant</a> that paid for Vale's move to the web. I didn't have to write an engine or a hover card for 1.1.0, because both come from his <a href=\"https://github.com/vale-cli/vale-web\">browser extension</a>, under its MIT licence. If Vale has improved your writing as well, come and say so on the <a href=\"https://discord.gg/NTX6Xggryj\">Vale Discord</a>.</p>"
+          }
+        ]
+      },
+      "title": "The same Vale, in the browser"
+    },
+    {
+      "type": "section",
+      "layout": "layout_onecol",
+      "regions": {
+        "content": [
+          {
+            "type": "text_formatted",
+            "html": "<p>Your editors can take your rules to other sites as well. Import the zip from <code>/vale/styles</code> into Vale's browser extension with <em>Upload archive</em>, paste in <code>/vale/config/en</code> as its config, and the extension checks against your rules wherever they write.</p>"
+          },
+          {
+            "type": "text_formatted",
+            "html": "<p>Inside Drupal I'd still use the module, because there's nothing for editors to install and every field has its own settings, text format and language. If they run the extension as well, set it to <em>On demand</em> on your Drupal site so they don't see every finding twice.</p>"
+          }
+        ]
+      },
+      "title": "Your rules, everywhere else"
+    },
+    {
+      "type": "section",
+      "layout": "layout_onecol",
+      "regions": {
+        "content": [
+          {
+            "type": "text_formatted",
+            "html": "<p>A French translation is now held to French, in the editor and on save, with Vale splitting its sentences and tagging its words the way French does. German and Spanish get the same, and other languages split sentences on punctuation. <code>drush vale:sync</code> downloads a model for each of your site's languages along with your styles, and if a language is missing a model or a spelling dictionary, the Status report lists it.</p>"
+          }
+        ]
+      },
+      "title": "Each translation in its own language"
+    },
+    {
+      "type": "section",
+      "layout": "layout_onecol",
+      "regions": {
+        "content": [
+          {
+            "type": "text_formatted",
+            "html": "<p>Canvas pages are checked now as well, on Canvas 1.13 and Drupal 11.3 or later. When a component prop has an error, the publish is refused and the message gives the component and prop, such as <code>Components &gt; Text block &gt; heading</code>, with a link to it from Canvas's review panel. The content report and <code>vale:lint</code> use the same path.</p>"
+          },
+          {
+            "type": "text_formatted",
+            "html": "<p>I turned it on with one switch on the <em>Canvas</em> tab of <em>Configuration &gt; Content authoring &gt; Vale</em>, which needs Canvas's <em>Administer components</em> permission. It checks the props Canvas treats as prose, and there's a list of prop names to skip if one of yours shouldn't be checked.</p>"
+          },
+          {
+            "type": "media",
+            "alt": "Drupal Canvas's Unpublished changes panel after a refused publish. It shows one error: Components > Text block > heading, from ai-tells.AICompoundPhrases, on “game-changer”, with a link to the component.",
+            "caption": "<p>The refused publish gives the component and prop, with a link to them.</p>",
+            "src": "/images/writing/vale-110-drupal-prose-checks-while-you-type-20261201/vale-canvas-publish-refused.png",
+            "width": 1280,
+            "height": 800
+          }
+        ]
+      },
+      "title": "Canvas pages"
+    },
+    {
+      "type": "section",
+      "layout": "layout_onecol",
+      "regions": {
+        "content": [
+          {
+            "type": "text_formatted",
+            "html": "<p>Before you update, check which roles have <em>Use the Vale check endpoint</em>, because that permission now also serves the browser your config and styles, and every role with it will see findings on its next edit.</p>"
+          },
+          {
+            "type": "code",
+            "title": "Update the module, then install Vale and its browser build",
+            "language": "bash",
+            "code": "composer update drupal/vale\ndrush updb\ndrush vale:install --vale-version=3.27.0\ndrush vale:sync",
+            "highlighted": "<span class=\"token function\">composer</span> update drupal/vale\ndrush updb\ndrush vale:install --vale-version<span class=\"token operator\">=</span><span class=\"token number\">3.27</span>.0\ndrush vale:sync"
+          },
+          {
+            "type": "text_formatted",
+            "html": "<p>Pin the version for now, because the latest Vale, 3.29.0, <a href=\"https://github.com/vale-cli/vale/issues/1241\">can't download language models yet</a>. <code>vale:install</code> now puts the browser build in <code>libraries/vale</code>, and you'll need to deploy that directory with the site.</p>"
+          },
+          {
+            "type": "text_formatted",
+            "html": "<p>Then add the <em>Vale findings</em> button to a text format's CKEditor toolbar. Text areas and plain text fields list their findings under the field, and findings while editing are on by default, with a setting on each widget in the form display to turn them off.</p>"
+          },
+          {
+            "type": "text_formatted",
+            "html": "<p>Site settings such as publish-only mode now have a form at <em>Configuration &gt; Content authoring &gt; Vale</em>, behind a new <em>Administer Vale</em> permission, although a value in <code>settings.php</code> still takes precedence. If you have a script that calls <code>vale:lint --format</code>, it now takes only <code>table</code>, <code>json</code> or <code>csv</code>, and if you've built your own class on <code>ValeRunnerInterface</code>, it needs the new language argument on <code>lint()</code>.</p>"
+          }
+        ]
+      },
+      "title": "Updating from 1.0.0"
+    },
+    {
+      "type": "section",
+      "layout": "layout_onecol",
+      "regions": {
+        "content": [
+          {
+            "type": "text_formatted",
+            "html": "<p>The <a href=\"https://github.com/Decipher/vale/blob/1.1.x/docs/hosting.md\">hosting docs</a> have notes for Lagoon, Acquia Cloud Platform, Pantheon, Platform.sh and Upsun, including the browser build and language models, with a script that installs a pinned Vale and your styles in a build with no database. Vale now runs on Alpine images, and the commands work under core's new <code>dr</code> as well as Drush.</p>"
+          }
+        ]
+      },
+      "title": "On managed hosting"
+    },
+    {
+      "type": "section",
+      "layout": "layout_onecol",
+      "regions": {
+        "content": [
+          {
+            "type": "text_formatted",
+            "html": "<p>Typing doesn't wait on it, because the check runs in a Web Worker off the main thread. The browser build is about 10 MB compressed, and each editor downloads it once before their browser caches it. The <a href=\"https://github.com/Decipher/vale/blob/1.1.x/docs/browser.md\">browser docs</a> cover how to serve it.</p>"
+          }
+        ]
+      },
+      "title": "Will it slow the editor down?"
+    },
+    {
+      "type": "section",
+      "layout": "layout_onecol",
+      "regions": {
+        "content": [
+          {
+            "type": "text_formatted",
+            "html": "<p>Next, I'm bringing Vale to AI agents in Drupal, so they check their own writing against your style guide before they save it. Vale already runs as a Drupal Tool API tool, and through Drupal AI and MCP, agents will follow the same rules as the editors writing alongside them.</p><p>If your editors write somewhere other than CKEditor, tell me where in the issue queue.</p>"
+          },
+          {
+            "type": "repository",
+            "description": "<p>My sponsors funded the work to bring Vale's browser build into Drupal. Read the code on GitHub, or report an issue on Drupal.org.</p>",
+            "url": "https://github.com/Decipher/vale",
+            "gitpod": false,
+            "drupalUrl": "https://www.drupal.org/project/vale"
+          }
+        ]
+      }
+    }
+  ]
+}

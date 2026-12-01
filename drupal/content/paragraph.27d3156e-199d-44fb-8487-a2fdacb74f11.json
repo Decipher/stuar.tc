@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "27d3156e-199d-44fb-8487-a2fdacb74f11"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-01T01:13:24+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "df10cb5d-da5a-4b67-aaa9-239c36965356",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>I've been keeping an eye on Vale's progress for a while, and when I saw its new WebAssembly build I knew I had to bring it to Drupal.<\/p>",
+            "format": "formatted",
+            "processed": "<p>I've been keeping an eye on Vale's progress for a while, and when I saw its new WebAssembly build I knew I had to bring it to Drupal.<\/p>"
+        }
+    ]
+}

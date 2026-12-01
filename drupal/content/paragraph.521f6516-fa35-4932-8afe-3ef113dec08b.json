@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "521f6516-fa35-4932-8afe-3ef113dec08b"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-01T01:13:25+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "aa016941-974b-4bda-bc08-5eeef5153d80",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>Site settings such as publish-only mode now have a form at <em>Configuration &gt; Content authoring &gt; Vale<\/em>, behind a new <em>Administer Vale<\/em> permission, although a value in <code>settings.php<\/code> still takes precedence. If you have a script that calls <code>vale:lint --format<\/code>, it now takes only <code>table<\/code>, <code>json<\/code> or <code>csv<\/code>, and if you've built your own class on <code>ValeRunnerInterface<\/code>, it needs the new language argument on <code>lint()<\/code>.<\/p>",
+            "format": "formatted",
+            "processed": "<p>Site settings such as publish-only mode now have a form at <em>Configuration &gt; Content authoring &gt; Vale<\/em>, behind a new <em>Administer Vale<\/em> permission, although a value in <code>settings.php<\/code> still takes precedence. If you have a script that calls <code>vale:lint --format<\/code>, it now takes only <code>table<\/code>, <code>json<\/code> or <code>csv<\/code>, and if you've built your own class on <code>ValeRunnerInterface<\/code>, it needs the new language argument on <code>lint()<\/code>.<\/p>"
+        }
+    ]
+}

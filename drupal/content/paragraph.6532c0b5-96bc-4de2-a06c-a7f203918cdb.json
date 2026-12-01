@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "6532c0b5-96bc-4de2-a06c-a7f203918cdb"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-01T01:13:24+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "df10cb5d-da5a-4b67-aaa9-239c36965356",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>In the five weeks since 1.0.0 it has also learnt to check each translation in its own language, and the text in Drupal Canvas pages.<\/p>",
+            "format": "formatted",
+            "processed": "<p>In the five weeks since 1.0.0 it has also learnt to check each translation in its own language, and the text in Drupal Canvas pages.<\/p>"
+        }
+    ]
+}

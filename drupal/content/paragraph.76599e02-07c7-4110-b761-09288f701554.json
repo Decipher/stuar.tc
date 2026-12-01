@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "76599e02-07c7-4110-b761-09288f701554"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-01T01:13:24+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "c59f26a8-a7ab-4ce0-9949-4164712978e5",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>Vale 3.26.0 ships the CLI's own engine as WebAssembly, and 1.1.0 runs it in a Web Worker beside the editor with your site's <code>.vale.ini<\/code> and styles. It checks once you stop typing, using the same settings a save does.<\/p>",
+            "format": "formatted",
+            "processed": "<p>Vale 3.26.0 ships the CLI's own engine as WebAssembly, and 1.1.0 runs it in a Web Worker beside the editor with your site's <code>.vale.ini<\/code> and styles. It checks once you stop typing, using the same settings a save does.<\/p>"
+        }
+    ]
+}
