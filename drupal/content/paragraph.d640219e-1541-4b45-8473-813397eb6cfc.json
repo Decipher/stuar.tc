@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "d640219e-1541-4b45-8473-813397eb6cfc"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-01T01:13:25+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "0269dcd5-53b5-4e94-8a8b-0aee181b2d93",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>Typing doesn't wait on it, because the check runs in a Web Worker off the main thread. The browser build is about 10 MB compressed, and each editor downloads it once before their browser caches it. The <a href=\"\/admin\/content\/linky\/95\">browser docs<\/a> cover how to serve it.<\/p>",
+            "format": "formatted",
+            "processed": "<p>Typing doesn't wait on it, because the check runs in a Web Worker off the main thread. The browser build is about 10 MB compressed, and each editor downloads it once before their browser caches it. The <a href=\"https:\/\/github.com\/Decipher\/vale\/blob\/1.1.x\/docs\/browser.md\">browser docs<\/a> cover how to serve it.<\/p>"
+        }
+    ]
+}

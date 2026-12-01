@@ -1,0 +1,27 @@
+{
+    "uuid": [
+        {
+            "value": "e1ff6662-249c-464f-923b-acc0dd9cec76"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "path": [
+        {
+            "value": "\/node\/ebd6b231-47a5-48de-a472-d6d8cdcc4b4f"
+        }
+    ],
+    "alias": [
+        {
+            "value": "\/writing\/vale-110-drupal-prose-checks-while-you-type-20261201"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ]
+}

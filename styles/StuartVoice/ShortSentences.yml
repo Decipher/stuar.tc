@@ -1,0 +1,14 @@
+---
+# Runs of short declaratives are the rhythm of generated prose. By Vale's own
+# count the hand-written posts average 18 to 22 words a sentence, and the
+# 2026-12-02 Vale 1.1.0 draft averaged 14.5, with half its sentences at ten
+# words or fewer.
+#
+# Variance does not separate them (both sets have a similar spread), so this
+# checks the mean. It judges the whole post: join sentences that belong
+# together, rather than padding one.
+extends: metric
+message: "Average sentence is %s words. Runs of short declaratives read as generated; the hand-written posts average 18 to 22."
+level: warning
+formula: words / sentences
+condition: "< 16"

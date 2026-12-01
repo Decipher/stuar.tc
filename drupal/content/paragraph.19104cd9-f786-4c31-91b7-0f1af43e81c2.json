@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "19104cd9-f786-4c31-91b7-0f1af43e81c2"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-01T01:13:24+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "c59f26a8-a7ab-4ce0-9949-4164712978e5",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>Congratulations to <a href=\"\/admin\/content\/linky\/89\">Joseph Kato<\/a>, Vale's sole developer, on the <a href=\"\/admin\/content\/linky\/90\">FLOSS\/fund grant<\/a> that paid for Vale's move to the web. I didn't have to write an engine or a hover card for 1.1.0, because both come from his <a href=\"\/admin\/content\/linky\/91\">browser extension<\/a>, under its MIT licence. If Vale has improved your writing as well, come and say so on the <a href=\"\/admin\/content\/linky\/92\">Vale Discord<\/a>.<\/p>",
+            "format": "formatted",
+            "processed": "<p>Congratulations to <a href=\"https:\/\/github.com\/jdkato\">Joseph Kato<\/a>, Vale's sole developer, on the <a href=\"https:\/\/floss.fund\/blog\/second-tranche-2025-anniversary\/\">FLOSS\/fund grant<\/a> that paid for Vale's move to the web. I didn't have to write an engine or a hover card for 1.1.0, because both come from his <a href=\"https:\/\/github.com\/vale-cli\/vale-web\">browser extension<\/a>, under its MIT licence. If Vale has improved your writing as well, come and say so on the <a href=\"https:\/\/discord.gg\/NTX6Xggryj\">Vale Discord<\/a>.<\/p>"
+        }
+    ]
+}

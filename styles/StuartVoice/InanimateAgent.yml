@@ -1,0 +1,15 @@
+---
+# "The server answers", "the router knows", "every upload waits". Giving code
+# a person's verb is a generated-prose habit, and it hides what the code does.
+# ai-tells covers holds, names, reaches and the cognition verbs; this covers
+# the rest that turned up in 2026 drafts and not in the hand-written posts.
+#
+# People are excluded as subjects: "the editor sees" is fine when the editor
+# is a person, and "AI tells" is the name of a rule set. A suggestion,
+# because some uses are the clearest wording.
+extends: existence
+message: "'%s' gives a thing a person's verb. Say what the code does ('lists', 'returns', 'includes'), or name the person who acts."
+level: suggestion
+ignorecase: true
+raw:
+  - '\b(?:the|a|an|its|each|every|this|that)\s+(?!(?:visitor|user|editor|reader|developer|author|admin|maintainer|person|team|client|customer)s?\b)(?:[\w:./-]+\s+){0,2}?(?<!\bAI\s)(?:answers|sees|knows|waits|refuses|asks|wants|catches|caught|says|tells|wins|decides|remembers|forgets|cares|insists|agrees|complains)\b'

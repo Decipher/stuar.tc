@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "f00487c8-ab03-4db0-9656-7a4a436c5efe"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-01T01:13:24+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "bdae0da0-9a88-488e-b077-e5bc17a451ea",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>A French translation is now held to French, in the editor and on save, with Vale splitting its sentences and tagging its words the way French does. German and Spanish get the same, and other languages split sentences on punctuation. <code>drush vale:sync<\/code> downloads a model for each of your site's languages along with your styles, and if a language is missing a model or a spelling dictionary, the Status report lists it.<\/p>",
+            "format": "formatted",
+            "processed": "<p>A French translation is now held to French, in the editor and on save, with Vale splitting its sentences and tagging its words the way French does. German and Spanish get the same, and other languages split sentences on punctuation. <code>drush vale:sync<\/code> downloads a model for each of your site's languages along with your styles, and if a language is missing a model or a spelling dictionary, the Status report lists it.<\/p>"
+        }
+    ]
+}

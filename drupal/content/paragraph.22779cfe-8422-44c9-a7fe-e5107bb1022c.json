@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "22779cfe-8422-44c9-a7fe-e5107bb1022c"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-01T01:13:25+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "aa016941-974b-4bda-bc08-5eeef5153d80",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>Then add the <em>Vale findings<\/em> button to a text format's CKEditor toolbar. Text areas and plain text fields list their findings under the field, and findings while editing are on by default, with a setting on each widget in the form display to turn them off.<\/p>",
+            "format": "formatted",
+            "processed": "<p>Then add the <em>Vale findings<\/em> button to a text format's CKEditor toolbar. Text areas and plain text fields list their findings under the field, and findings while editing are on by default, with a setting on each widget in the form display to turn them off.<\/p>"
+        }
+    ]
+}

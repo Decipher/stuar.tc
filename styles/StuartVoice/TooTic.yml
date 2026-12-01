@@ -1,0 +1,14 @@
+---
+# "It also checks X too." The 2026-12-02 Vale 1.1.0 draft closed seven
+# sentences on "too"; the hand-written posts close none. One or two is normal
+# English, so this allows two per post.
+#
+# scope: raw, because scope: text did not match the extracted .html. The
+# message carries no count: Vale 3.17.1 prints an occurrence %s as
+# "%!s(int=7)".
+extends: occurrence
+message: "More than two sentences close on 'too'. Fold the addition into the sentence it adds to, or give it its own reason."
+level: warning
+scope: raw
+max: 2
+token: '\btoo(?:<\/[a-z]+>)*(?=[.,;])'
