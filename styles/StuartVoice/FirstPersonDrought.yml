@@ -17,7 +17,7 @@ script: |
   matches := []
   plain := text.re_replace(`<pre[\s\S]*?</pre>|<code[\s\S]*?</code>|<[^>]+>`, scope, " ")
   words := text.re_find(`[A-Za-z][A-Za-z']*`, plain, -1)
-  fp := text.re_find(`\b(?:I|I'm|I've|I'd|I'll|my|me|mine|myself)\b`, plain, -1)
+  fp := text.re_find(`(?i)\b(?:I|I'm|I've|I'd|I'll|my|me|mine|myself)\b`, plain, -1)
   nw := words == undefined ? 0 : len(words)
   nf := fp == undefined ? 0 : len(fp)
   if nw >= 300 && nf * 100 < nw {

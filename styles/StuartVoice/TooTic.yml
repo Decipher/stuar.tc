@@ -11,4 +11,4 @@ message: "More than two sentences close on 'too'. Fold the addition into the sen
 level: warning
 scope: raw
 max: 2
-token: '\btoo(?=[.,;])'
+token: '\btoo(?:<\/[a-z]+>)*(?=[.,;])'

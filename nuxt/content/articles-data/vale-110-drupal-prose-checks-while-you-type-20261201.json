@@ -69,7 +69,7 @@
           },
           {
             "type": "text_formatted",
-            "html": "<p>The server still checks every save, which means text that never went through the browser can't publish an error, and until the browser build has loaded, the editor gets its findings from the server instead. Text summaries still wait for the save.</p>"
+            "html": "<p>The server still checks every validated save, which means text that never went through the browser gets checked as well, and until the browser build has loaded, the editor gets its findings from the server instead. Text summaries still wait for the save.</p>"
           },
           {
             "type": "text_formatted",
