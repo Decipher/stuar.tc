@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.16.0] - 2026-12-01
+
+### Added
+
+- The Vale (for Drupal) 1.1.0 post at
+  `/writing/vale-110-drupal-prose-checks-while-you-type-20261201`, on style
+  guide findings in CKEditor while editors write, each translation checked in
+  its own language, and Drupal Canvas pages checked on publish
+- Four StuartVoice rules for article prose: too little first person, a short
+  average sentence, too many sentences closing on "too", and things given a
+  person's verb
+
+### Changed
+
+- Article prose is linted with ai-tells v1.37.0, up from v1.31.0. Posts
+  published before this keep the rule set they were published under, and new
+  posts get the full set
+
 ## [1.15.1] - 2026-11-24
 
 ### Fixed
