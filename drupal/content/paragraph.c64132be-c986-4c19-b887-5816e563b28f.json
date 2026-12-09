@@ -1,0 +1,55 @@
+{
+    "uuid": [
+        {
+            "value": "c64132be-c986-4c19-b887-5816e563b28f"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "link",
+            "target_type": "paragraphs_type",
+            "target_uuid": "aee921a6-52e7-42fb-9c3e-1069150c7a6a"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-09T20:56:47+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "79e1f836-4475-46d9-81bc-7715e4056441",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_link": [
+        {
+            "target_type": "linky",
+            "target_uuid": "d1d6593d-d5fc-471c-a1c0-4a0114bf780d"
+        }
+    ]
+}

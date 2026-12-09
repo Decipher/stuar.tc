@@ -1,0 +1,107 @@
+{
+    "uuid": [
+        {
+            "value": "db58e8de-7acc-4156-b6de-47a010716172"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "bundle": [
+        {
+            "target_id": "image",
+            "target_type": "media_type",
+            "target_uuid": "f19fe97d-01de-4806-a85a-07f5e7c49839"
+        }
+    ],
+    "revision_created": [
+        {
+            "value": "2026-12-09T20:56:47+00:00"
+        }
+    ],
+    "revision_user": [
+        {
+            "target_type": "user",
+            "target_uuid": "fb85df17-bbd5-4b75-890e-e010d6410ac0"
+        }
+    ],
+    "revision_log_message": [
+        {
+            "value": "Created new Image"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "uid": [
+        {
+            "target_type": "user",
+            "target_uuid": "fb85df17-bbd5-4b75-890e-e010d6410ac0"
+        }
+    ],
+    "name": [
+        {
+            "value": "lets-talk-about-eddy-20261210"
+        }
+    ],
+    "thumbnail": [
+        {
+            "alt": "A Page body on the Vale dev site. Vale underlines Teh in red and utilize in blue, and suggests use in place of utilize.",
+            "title": null,
+            "width": 1180,
+            "height": 460,
+            "target_type": "file",
+            "target_uuid": "5345445f-ef85-4d17-a941-15ee94f2feaf"
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-09T20:56:47+00:00"
+        }
+    ],
+    "changed": [
+        {
+            "value": "2026-12-09T20:56:47+00:00"
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "path": [
+        {
+            "alias": null,
+            "pid": null,
+            "langcode": "en"
+        }
+    ],
+    "field_media_caption": [
+        {
+            "value": "<p>The Vale dev site straight after <code>make build<\/code>, checking a Page as it's typed.<\/p>",
+            "format": "formatted",
+            "processed": "<p>The Vale dev site straight after <code>make build<\/code>, checking a Page as it's typed.<\/p>"
+        }
+    ],
+    "field_media_copyright": [],
+    "field_media_description": [],
+    "field_media_image": [
+        {
+            "alt": "A Page body on the Vale dev site. Vale underlines Teh in red and utilize in blue, and suggests use in place of utilize.",
+            "title": null,
+            "width": 1180,
+            "height": 460,
+            "target_type": "file",
+            "target_uuid": "5345445f-ef85-4d17-a941-15ee94f2feaf"
+        }
+    ]
+}

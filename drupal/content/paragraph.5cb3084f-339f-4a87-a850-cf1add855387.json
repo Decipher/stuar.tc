@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "5cb3084f-339f-4a87-a850-cf1add855387"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-09T20:56:47+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "79e1f836-4475-46d9-81bc-7715e4056441",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>So I <a href=\"\/admin\/content\/linky\/104\">asked for a dev container in Eddy<\/a> and sent the pull requests. Alex reworked mine into something better before he merged it. In 5.3 the installer offers a dev container, and saying yes adds a <code>devcontainer.json<\/code> that starts Eddy's image, with PHP, Composer, Node, headless Chromium and chromedriver, and PCOV for code coverage. The rest of 5.3 is about security, and <a href=\"\/admin\/content\/linky\/105\">Alex's release post<\/a> shows how each release is now signed, and how to check the installer before you run it.<\/p>",
+            "format": "formatted",
+            "processed": "<p>So I <a href=\"https:\/\/github.com\/drevops\/eddy\/issues\/705\">asked for a dev container in Eddy<\/a> and sent the pull requests. Alex reworked mine into something better before he merged it. In 5.3 the installer offers a dev container, and saying yes adds a <code>devcontainer.json<\/code> that starts Eddy's image, with PHP, Composer, Node, headless Chromium and chromedriver, and PCOV for code coverage. The rest of 5.3 is about security, and <a href=\"https:\/\/www.drevops.com\/blog\/eddy-53-a-more-secure-template-for-drupal-modules-and-themes\">Alex's release post<\/a> shows how each release is now signed, and how to check the installer before you run it.<\/p>"
+        }
+    ]
+}

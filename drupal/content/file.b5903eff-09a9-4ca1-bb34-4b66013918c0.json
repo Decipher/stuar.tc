@@ -1,0 +1,59 @@
+{
+    "uuid": [
+        {
+            "value": "b5903eff-09a9-4ca1-bb34-4b66013918c0"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "uid": [
+        {
+            "target_type": "user",
+            "target_uuid": "fb85df17-bbd5-4b75-890e-e010d6410ac0"
+        }
+    ],
+    "filename": [
+        {
+            "value": "eddy-social-preview.png"
+        }
+    ],
+    "uri": [
+        {
+            "value": "public:\/\/writing\/lets-talk-about-eddy-20261210\/eddy-social-preview.png",
+            "url": "\/sites\/default\/files\/writing\/lets-talk-about-eddy-20261210\/eddy-social-preview.png"
+        }
+    ],
+    "filemime": [
+        {
+            "value": "image\/png"
+        }
+    ],
+    "filesize": [
+        {
+            "value": 421052
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-09T20:56:46+00:00"
+        }
+    ],
+    "changed": [
+        {
+            "value": "2026-12-09T20:56:46+00:00"
+        }
+    ],
+    "origname": [
+        {
+            "value": "eddy-social-preview.png"
+        }
+    ]
+}

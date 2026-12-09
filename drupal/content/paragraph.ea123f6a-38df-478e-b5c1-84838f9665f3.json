@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "ea123f6a-38df-478e-b5c1-84838f9665f3"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-09T20:56:47+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "58b34e19-354a-4879-889d-ff66161ab1ff",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>The part that sold me came in 5.0, when the Scaffold became Eddy and moved to <a href=\"\/admin\/content\/linky\/99\">DrevOps<\/a>. In 4.x each project had its own copy of the build scripts, so I only got a fix when I merged the next template release by hand. In 5.x those scripts are a Composer package, <a href=\"\/admin\/content\/linky\/100\">drevops\/eddy-tooling<\/a>. A module picks up patch releases on its next CI run, and changes to the template itself arrive as a scaffold update that I review like any other merge request.<\/p>",
+            "format": "formatted",
+            "processed": "<p>The part that sold me came in 5.0, when the Scaffold became Eddy and moved to <a href=\"https:\/\/github.com\/drevops\">DrevOps<\/a>. In 4.x each project had its own copy of the build scripts, so I only got a fix when I merged the next template release by hand. In 5.x those scripts are a Composer package, <a href=\"https:\/\/github.com\/drevops\/eddy-tooling\">drevops\/eddy-tooling<\/a>. A module picks up patch releases on its next CI run, and changes to the template itself arrive as a scaffold update that I review like any other merge request.<\/p>"
+        }
+    ]
+}

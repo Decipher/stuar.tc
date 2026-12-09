@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "3868dd16-1f81-49c0-921a-714e7f6cf4c6"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-09T20:56:46+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "f41875ea-30ca-4281-a864-c1f1dff06599",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>One of the first things I did when Realityloop wrapped up and I pivoted my focus back to open source development was to reach out to <a href=\"\/admin\/content\/linky\/96\">Alex Skrypnyk<\/a> and ask for his recommendation on modern tooling for Drupal module development. He delivered then, and he has continued delivering.<\/p>",
+            "format": "formatted",
+            "processed": "<p>One of the first things I did when Realityloop wrapped up and I pivoted my focus back to open source development was to reach out to <a href=\"https:\/\/github.com\/AlexSkrypnyk\">Alex Skrypnyk<\/a> and ask for his recommendation on modern tooling for Drupal module development. He delivered then, and he has continued delivering.<\/p>"
+        }
+    ]
+}

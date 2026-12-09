@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "6b17dc15-e06a-4761-9eac-a10fa29d1606"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-09T20:56:47+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "983dcd50-37e1-4e29-b9a4-e4efe6b3771c",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>This year a PHPStan patch release broke Rector, which builds on PHPStan's internals, in every lint job that ran it, and a run of Robo releases broke every Drush command on Drupal 10 and on 11 before 11.2.12. Until Eddy caught up, I was pinning both by hand, module by module. Now Eddy's build holds PHPStan back, 5.2 patches Robo as it assembles, and when a fix needs a newer minor, as these did, moving a module across is a one-line constraint change.<\/p>",
+            "format": "formatted",
+            "processed": "<p>This year a PHPStan patch release broke Rector, which builds on PHPStan's internals, in every lint job that ran it, and a run of Robo releases broke every Drush command on Drupal 10 and on 11 before 11.2.12. Until Eddy caught up, I was pinning both by hand, module by module. Now Eddy's build holds PHPStan back, 5.2 patches Robo as it assembles, and when a fix needs a newer minor, as these did, moving a module across is a one-line constraint change.<\/p>"
+        }
+    ]
+}

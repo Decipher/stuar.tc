@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "6ee3edb0-b4ce-4181-a5af-5c214290ef9e"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-09T20:56:46+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "58b34e19-354a-4879-889d-ff66161ab1ff",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>Eddy is DrevOps' template for a contributed Drupal module or theme. Alex describes it as a little Vortex, after <a href=\"\/admin\/content\/linky\/98\">his template for Drupal sites<\/a>. Eddy does for one module what Vortex does for a whole site. A module on Eddy gets the same <code>make<\/code> and <code>ahoy<\/code> commands for its build, linting and tests, CI on GitHub Actions, and a deploy that mirrors it to Drupal.org. Admittedly, I still do that last part by hand.<\/p>",
+            "format": "formatted",
+            "processed": "<p>Eddy is DrevOps' template for a contributed Drupal module or theme. Alex describes it as a little Vortex, after <a href=\"https:\/\/github.com\/drevops\/vortex\">his template for Drupal sites<\/a>. Eddy does for one module what Vortex does for a whole site. A module on Eddy gets the same <code>make<\/code> and <code>ahoy<\/code> commands for its build, linting and tests, CI on GitHub Actions, and a deploy that mirrors it to Drupal.org. Admittedly, I still do that last part by hand.<\/p>"
+        }
+    ]
+}
