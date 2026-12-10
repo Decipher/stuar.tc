@@ -198,9 +198,12 @@ GitHub Actions (`.github/workflows/`) mirror the pipeline for when GitHub CI
 is in use, and add a `drupal` job (PHPCS, PHPStan, PHPUnit via `.devtools/`)
 for the backend. Coverage reports upload to [Codecov](https://codecov.io/gh/Decipher/stuar.tc).
 
-Netlify deploys automatically from the connected branch - build command
-`pnpm generate`, base directory `nuxt`, via `netlify.toml` and the
-`clone-ui` build plugin (see `nuxt/netlify/plugins/clone-ui`).
+Production is deployed to Netlify by the `production` GitHub Actions workflow
+on every push to `main`: it builds with `pnpm build` in `nuxt/`, publishes
+`nuxt/dist` and the Nitro server function with the Netlify CLI, and checks the
+live site serves the new build. Previews are deployed the same way by the
+`preview` workflow. Netlify's own Git build is switched off in
+`nuxt/netlify.toml`.
 
 ## Releases
 
