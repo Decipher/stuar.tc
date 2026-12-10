@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.17.0] - 2026-12-10
+
+### Added
+
+- The Eddy post at `/writing/lets-talk-about-eddy-20261210`, on why every
+  Drupal module I maintain is moving to Eddy for its tests and gates, locally
+  and on GitHub, before Drupal.org
+
+### Fixed
+
+- `nuxt generate` on Node 22 no longer exits 0 partway through prerendering
+  and leaves the build without its `_nuxt` assets. A GitHub activity request
+  whose body stalled was cancelled after five seconds, but Node 22 never
+  settled the cancelled body read, so nothing kept the process alive. Body
+  reads in the GitHub and devnull activity endpoints now give up at the
+  timeout whether or not the read settles
+- Visual snapshots of the home page mask the newest post's reading time and
+  topics, not its excerpt, so a new post no longer changes the baseline
+
 ## [1.16.0] - 2026-12-01
 
 ### Added
