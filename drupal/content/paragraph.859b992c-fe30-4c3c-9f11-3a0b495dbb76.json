@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "859b992c-fe30-4c3c-9f11-3a0b495dbb76"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-09T20:56:47+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "730a52b6-cdc6-407f-a11b-6cf950e92675",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>To start a new module on Eddy, you need PHP 8.3 or later with SQLite, Composer and Git. Download the installer into an empty directory, check it was built from Eddy's repository, then run it. <a href=\"\/admin\/content\/linky\/107\">Eddy's docs<\/a> cover moving an existing module across, including the one-off upgrade from the 4.x Scaffold.<\/p>",
+            "format": "formatted",
+            "processed": "<p>To start a new module on Eddy, you need PHP 8.3 or later with SQLite, Composer and Git. Download the installer into an empty directory, check it was built from Eddy's repository, then run it. <a href=\"https:\/\/eddy.drevops.com\/updating\">Eddy's docs<\/a> cover moving an existing module across, including the one-off upgrade from the 4.x Scaffold.<\/p>"
+        }
+    ]
+}

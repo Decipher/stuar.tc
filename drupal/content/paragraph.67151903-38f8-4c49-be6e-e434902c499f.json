@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "67151903-38f8-4c49-be6e-e434902c499f"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-09T20:56:46+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "f41875ea-30ca-4281-a864-c1f1dff06599",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>I was, and still am, happy with DDEV for running Drupal sites. A module is a different job. I want its tests and gates to run on my own machine and on GitHub before I push a change to Drupal.org, and I want to maintain as little of the tooling as I can. And I want anyone, a co-maintainer, a first-time contributor or an AI agent, to get a working environment with just make, locally or in Docker.<\/p>",
+            "format": "formatted",
+            "processed": "<p>I was, and still am, happy with DDEV for running Drupal sites. A module is a different job. I want its tests and gates to run on my own machine and on GitHub before I push a change to Drupal.org, and I want to maintain as little of the tooling as I can. And I want anyone, a co-maintainer, a first-time contributor or an AI agent, to get a working environment with just make, locally or in Docker.<\/p>"
+        }
+    ]
+}

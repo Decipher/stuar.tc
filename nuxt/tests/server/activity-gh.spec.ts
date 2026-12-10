@@ -57,6 +57,24 @@ describe('fetchGHActivity', () => {
     const result = await fetchGHActivity()
     expect(result).toEqual([])
   })
+
+  it('gives up on a page whose body never arrives, even if the read ignores the abort', async () => {
+    // Node 22's fetch: headers arrive, the body stalls, and the aborted
+    // json() never settles. Without a ref'd handle, nuxt generate then
+    // exits 0 mid-build.
+    vi.useFakeTimers()
+    try {
+      vi.mocked(fetch)
+        .mockResolvedValueOnce({ ok: true, json: () => Promise.resolve([{ id: 1 }]) } as Response)
+        .mockResolvedValue({ ok: true, json: () => new Promise(() => {}) } as Response)
+      const result = fetchGHActivity()
+      await vi.advanceTimersByTimeAsync(5000)
+      await expect(result).resolves.toEqual([{ id: 1 }])
+    }
+    finally {
+      vi.useRealTimers()
+    }
+  })
 })
 
 describe('trimGHEvent', () => {
@@ -288,6 +306,16 @@ describe('attachPRTitles', () => {
     const started = Date.now()
     await attachPRTitles(events, 'tok', 50)
     expect(Date.now() - started).toBeLessThan(1000)
+    expect(events.map(e => e.payload.pull_request!.title)).toEqual(['Fast', undefined])
+  })
+
+  it('drops a title whose body never arrives, even if the read ignores the abort', async () => {
+    vi.mocked(fetch).mockImplementation(async (url) => {
+      if (String(url).endsWith('/pulls/1')) return titleResponse('Fast')
+      return { ok: true, json: () => new Promise(() => {}) } as Response
+    })
+    const events = [pr('a/b', 1), pr('a/b', 2)]
+    await attachPRTitles(events, 'tok', 50)
     expect(events.map(e => e.payload.pull_request!.title)).toEqual(['Fast', undefined])
   })
 

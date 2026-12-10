@@ -1,0 +1,277 @@
+{
+    "uuid": [
+        {
+            "value": "19e87f8b-48ef-4294-89ff-8ee9edc797b6"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "article",
+            "target_type": "node_type",
+            "target_uuid": "099b71bc-a724-4c2b-aa00-039950b719ec"
+        }
+    ],
+    "revision_timestamp": [
+        {
+            "value": "2026-12-09T20:56:48+00:00"
+        }
+    ],
+    "revision_uid": [
+        {
+            "target_type": "user",
+            "target_uuid": "fb85df17-bbd5-4b75-890e-e010d6410ac0"
+        }
+    ],
+    "revision_log": [
+        {
+            "value": "Created new Article"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "uid": [
+        {
+            "target_type": "user",
+            "target_uuid": "fb85df17-bbd5-4b75-890e-e010d6410ac0"
+        }
+    ],
+    "title": [
+        {
+            "value": "Why my Drupal modules are moving to Eddy"
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-10T00:00:00+00:00"
+        }
+    ],
+    "changed": [
+        {
+            "value": "2026-12-09T20:56:48+00:00"
+        }
+    ],
+    "promote": [
+        {
+            "value": false
+        }
+    ],
+    "sticky": [
+        {
+            "value": false
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "path": [
+        {
+            "alias": "\/writing\/why-my-drupal-modules-are-moving-eddy-20261210",
+            "langcode": "en"
+        }
+    ],
+    "content_translation_source": [
+        {
+            "value": "und"
+        }
+    ],
+    "content_translation_outdated": [
+        {
+            "value": false
+        }
+    ],
+    "field_article_category": [
+        {
+            "target_type": "taxonomy_term",
+            "target_uuid": "92f9d1b4-17a7-4c8a-b29b-d85a5fddc2e1"
+        },
+        {
+            "target_type": "taxonomy_term",
+            "target_uuid": "7e0d3d5c-d9a0-40e6-aa6c-7e8f7b457695"
+        }
+    ],
+    "field_article_type": [
+        {
+            "target_type": "taxonomy_term",
+            "target_uuid": "95c7fc60-bf15-4867-a0cf-bce941748e6e"
+        }
+    ],
+    "field_content": [
+        {
+            "target_type": "paragraph",
+            "target_uuid": "f41875ea-30ca-4281-a864-c1f1dff06599"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "3868dd16-1f81-49c0-921a-714e7f6cf4c6"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "73adc440-c063-4b24-bd5c-4ddcec2b4454"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "67151903-38f8-4c49-be6e-e434902c499f"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "29eafdc3-3e79-49ea-b253-6bed20300880"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "58b34e19-354a-4879-889d-ff66161ab1ff"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "6ee3edb0-b4ce-4181-a5af-5c214290ef9e"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "ea123f6a-38df-478e-b5c1-84838f9665f3"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "9aeb4914-3545-453f-b316-938ab89994a0"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "478b9e68-0c42-4242-b4fe-2d96802c3db0"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "983dcd50-37e1-4e29-b9a4-e4efe6b3771c"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "6b17dc15-e06a-4761-9eac-a10fa29d1606"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "f8c9dafe-1dff-4168-b89e-df6416461df8"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "6fa72d14-9ae5-453f-89ee-fe177247b157"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "283144fd-dc09-4dcd-94b7-3e73a2cf5b8d"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "0db6e788-2d2f-4c1e-8c42-883c4fadf3b5"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "20002dff-f382-4adb-acc8-1a8a65d2c2ef"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "79e1f836-4475-46d9-81bc-7715e4056441"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "24f4b4fa-c735-4564-b13b-8625dbf893a4"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "5cb3084f-339f-4a87-a850-cf1add855387"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "7fb473fa-70d7-4d5b-8b72-04f7458bdf45"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "c64132be-c986-4c19-b887-5816e563b28f"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "e209312b-6165-4578-b90b-ea50bc2496c8"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "8b37c0e7-6fa3-4484-8f95-9cacea200203"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "88d3b633-d235-4f06-969c-cd5e1dee293b"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "cfa31ea1-f95d-49d4-a229-23ef1b888e3a"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "3dc50b64-4d9c-44b0-89f4-ad14946ebfa4"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "730a52b6-cdc6-407f-a11b-6cf950e92675"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "859b992c-fe30-4c3c-9f11-3a0b495dbb76"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "90e3747a-c6ba-4565-a495-f9c2801274d5"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "d59ffb52-6d09-4bab-a48f-99a531e18484"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "c0752ec7-69e3-41ea-9651-8afababeabf0"
+        }
+    ],
+    "field_description": [
+        {
+            "value": "Every Drupal module I maintain is moving to Eddy. It runs my tests and gates locally and on GitHub before Drupal.org, means less tooling of my own to maintain, and gives anyone a working environment with make, on their own machine, in Docker or in an AI agent's sandbox."
+        }
+    ],
+    "field_display_title": [
+        {
+            "value": "Why my Drupal modules are moving to Eddy"
+        }
+    ],
+    "field_feed_image": [
+        {
+            "value": false
+        }
+    ],
+    "field_image": [],
+    "field_meta_tags": [],
+    "field_published": [
+        {
+            "value": "2026-12-10T14:30:00+11:00"
+        }
+    ],
+    "field_related": [],
+    "field_topics": [
+        {
+            "target_type": "taxonomy_term",
+            "target_uuid": "106b06c0-73e4-4359-aeaa-1aa52f1d3f1c"
+        },
+        {
+            "target_type": "taxonomy_term",
+            "target_uuid": "288d655a-808d-42d5-a5dd-3d0f998eedcd"
+        }
+    ],
+    "field_video": []
+}

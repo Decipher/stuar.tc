@@ -1,0 +1,216 @@
+{
+  "title": "Why my Drupal modules are moving to Eddy",
+  "path": "/writing/why-my-drupal-modules-are-moving-eddy-20261210",
+  "date": "2026-12-10T14:30:00+11:00",
+  "description": "Every Drupal module I maintain is moving to Eddy. It runs my tests and gates locally and on GitHub before Drupal.org, means less tooling of my own to maintain, and gives anyone a working environment with make, on their own machine, in Docker or in an AI agent's sandbox.",
+  "readingTime": "6 min",
+  "articleType": "Blog post",
+  "categories": [
+    "Drupal"
+  ],
+  "hiddenCategories": [
+    "Planet Drupal"
+  ],
+  "topics": [
+    "Maintenance",
+    "Tooling"
+  ],
+  "related": [
+    {
+      "path": "/writing/vale-110-drupal-prose-checks-while-you-type-20261201",
+      "source": "picked"
+    },
+    {
+      "path": "/writing/file-field-paths-8x-10-stable-and-back-under-maintenance-20261001",
+      "source": "view"
+    },
+    {
+      "path": "/writing/druxt-0252-drupal-canvas-sites-no-drupal-required-20261124",
+      "source": "view"
+    }
+  ],
+  "paragraphs": [
+    {
+      "type": "section",
+      "layout": "layout_onecol",
+      "regions": {
+        "content": [
+          {
+            "type": "text_formatted",
+            "html": "<p>One of the first things I did when Realityloop wrapped up and I pivoted my focus back to open source development was to reach out to <a href=\"https://github.com/AlexSkrypnyk\">Alex Skrypnyk</a> and ask for his recommendation on modern tooling for Drupal module development. He delivered then, and he has continued delivering.</p>"
+          },
+          {
+            "type": "text_formatted",
+            "html": "<p>His answer was the Drupal Extension Scaffold. The Scaffold was good. <a href=\"https://github.com/drevops/eddy\">Eddy</a>, its successor, is better, and it continues to get better. Every module I maintain is moving to Eddy, and I liked it enough to contribute the dev container that ships in 5.3.</p>"
+          },
+          {
+            "type": "text_formatted",
+            "html": "<p>I was, and still am, happy with DDEV for running Drupal sites. A module is a different job. I want its tests and gates to run on my own machine and on GitHub before I push a change to Drupal.org, and I want to maintain as little of the tooling as I can. And I want anyone, a co-maintainer, a first-time contributor or an AI agent, to get a working environment with just make, locally or in Docker.</p>"
+          },
+          {
+            "type": "media",
+            "alt": "The Eddy logo, a water drop around a lowercase e, with the tagline Template for contributed Drupal modules and themes.",
+            "caption": "<p>Eddy, from DrevOps.</p>",
+            "width": 1280,
+            "height": 640,
+            "src": "/images/writing/why-my-drupal-modules-are-moving-eddy-20261210/eddy-social-preview.png"
+          }
+        ]
+      }
+    },
+    {
+      "type": "section",
+      "layout": "layout_onecol",
+      "regions": {
+        "content": [
+          {
+            "type": "text_formatted",
+            "html": "<p>Eddy is DrevOps' template for a contributed Drupal module or theme. Alex describes it as a little Vortex, after <a href=\"https://github.com/drevops/vortex\">his template for Drupal sites</a>. Eddy does for one module what Vortex does for a whole site. A module on Eddy gets the same <code>make</code> and <code>ahoy</code> commands for its build, linting and tests, CI on GitHub Actions, and a deploy that mirrors it to Drupal.org. Admittedly, I still do that last part by hand.</p>"
+          },
+          {
+            "type": "text_formatted",
+            "html": "<p>The part that sold me came in 5.0, when the Scaffold became Eddy and moved to <a href=\"https://github.com/drevops\">DrevOps</a>. In 4.x each project had its own copy of the build scripts, so I only got a fix when I merged the next template release by hand. In 5.x those scripts are a Composer package, <a href=\"https://github.com/drevops/eddy-tooling\">drevops/eddy-tooling</a>. A module picks up patch releases on its next CI run, and changes to the template itself arrive as a scaffold update that I review like any other merge request.</p>"
+          },
+          {
+            "type": "text_formatted",
+            "html": "<p>It can look like a lot of tooling for one module, but most ecosystems start projects from a scaffold. Updating a project from a newer scaffold is the rarer trick. Python has <a href=\"https://copier.readthedocs.io/en/stable/updating/\">copier update</a> for it, Symfony has <a href=\"https://symfony.com/blog/fast-smart-flex-recipe-upgrades-with-recipes-update\">recipes:update</a>, and Eddy brings it to Drupal modules.</p>"
+          },
+          {
+            "type": "media",
+            "alt": "The end of an Eddy install in a terminal, each step ticked, then next steps to build, lint and test with ahoy.",
+            "caption": "<p>The end of an Eddy install.</p>",
+            "width": 1280,
+            "height": 706,
+            "src": "/images/writing/why-my-drupal-modules-are-moving-eddy-20261210/eddy-installer-ready.png"
+          }
+        ]
+      },
+      "title": "What does a module get from Eddy?"
+    },
+    {
+      "type": "section",
+      "layout": "layout_onecol",
+      "regions": {
+        "content": [
+          {
+            "type": "text_formatted",
+            "html": "<p>This year a PHPStan patch release broke Rector, which builds on PHPStan's internals, in every lint job that ran it, and a run of Robo releases broke every Drush command on Drupal 10 and on 11 before 11.2.12. Until Eddy caught up, I was pinning both by hand, module by module. Now Eddy's build holds PHPStan back, 5.2 patches Robo as it assembles, and when a fix needs a newer minor, as these did, moving a module across is a one-line constraint change.</p>"
+          },
+          {
+            "type": "text_formatted",
+            "html": "<p>Drupal 12 jobs used to fail for reasons that had nothing to do with my code. Drupal 12's packages leave out core's tests, PHPUnit 12 leaked into the Drupal 11 jobs, and Drush 14 is still a dev release. Eddy works around each of them. Drupal.org's templates can opt in to the next major as well. What Eddy adds is the same run on my own machine, and for a new module it's a tick in the installer's Drupal versions question, and an existing one picks it up with a scaffold update.</p>"
+          }
+        ]
+      },
+      "title": "Two breaks, and Drupal 12"
+    },
+    {
+      "type": "section",
+      "layout": "layout_onecol",
+      "regions": {
+        "content": [
+          {
+            "type": "text_formatted",
+            "html": "<p>Drupal.org runs its own GitLab, and the Drupal Association's GitLab CI templates are the standard for contrib. They're maintained in one place, and when the Drupal Association fixes one, modules that include them pick it up without their maintainers lifting a finger. That's the same thing I like about Eddy, and my modules still run those templates on every Drupal.org merge request.</p>"
+          },
+          {
+            "type": "text_formatted",
+            "html": "<p>By the time a change gets there, it has already passed three times. <code>make lint</code> and <code>make test</code> run on my machine with the PHP I already have, GitHub Actions runs Eddy's CI, and my own GitLab runs the Drupal Association's templates. Because the build only needs PHP, the same <code>make</code> runs in an AI agent's sandbox, so the agent I work with can build a module's site and run its tests before it hands me a change.</p>"
+          },
+          {
+            "type": "text_formatted",
+            "html": "<p>Running all of that costs me extra CI and a mirror I push by hand. It costs the people who install my modules nothing, because Drupal.org's packaging honours export-ignore, and a release contains the module and nothing else. And if DrevOps ever stepped away, Eddy is GPL and its tooling is an ordinary Composer package, so I'd fork it rather than start again.</p>"
+          }
+        ]
+      },
+      "title": "What runs before Drupal.org?"
+    },
+    {
+      "type": "section",
+      "layout": "layout_onecol",
+      "regions": {
+        "content": [
+          {
+            "type": "text_formatted",
+            "html": "<p>I've always been a fan of cloud development environments, and I was guilty of passionately promoting Gitpod in the past, until a restructure took away its free option for open source projects, and with it a way for smaller projects to compete. <a href=\"https://devpod.sh\">DevPod</a> is free and open source, and it lets me run isolated development environments that I spin up and down as I need them, and Eddy fits inside it nicely.</p>"
+          },
+          {
+            "type": "text_formatted",
+            "html": "<p>So I <a href=\"https://github.com/drevops/eddy/issues/705\">asked for a dev container in Eddy</a> and sent the pull requests. Alex reworked mine into something better before he merged it. In 5.3 the installer offers a dev container, and saying yes adds a <code>devcontainer.json</code> that starts Eddy's image, with PHP, Composer, Node, headless Chromium and chromedriver, and PCOV for code coverage. The rest of 5.3 is about security, and <a href=\"https://www.drevops.com/blog/eddy-53-a-more-secure-template-for-drupal-modules-and-themes\">Alex's release post</a> shows how each release is now signed, and how to check the installer before you run it.</p>"
+          },
+          {
+            "type": "text_formatted",
+            "html": "<p>Vale (for Drupal), the prose linter from <a href=\"/writing/vale-110-drupal-prose-checks-while-you-type-20261201\">my last post</a>, already has one. With DevPod, a provider such as Docker, and VS Code installed, open it with the button or from a terminal.</p>"
+          },
+          {
+            "type": "link",
+            "link": {
+              "href": "https://devpod.sh/open#https://github.com/Decipher/vale",
+              "label": "Open Vale in DevPod"
+            }
+          },
+          {
+            "type": "code",
+            "title": "Open Vale in DevPod from a terminal",
+            "language": "bash",
+            "code": "devpod up github.com/Decipher/vale --ide vscode",
+            "highlighted": "devpod up github.com/Decipher/vale <span class=\"token parameter variable\">--ide</span> vscode"
+          },
+          {
+            "type": "code",
+            "title": "Then, in the container's terminal",
+            "language": "bash",
+            "code": "make build",
+            "highlighted": "<span class=\"token function\">make</span> build"
+          },
+          {
+            "type": "text_formatted",
+            "html": "<p>The build installs Drupal 11 with Vale enabled, downloads the Vale binary and a starter style guide, and ends with the site URL and a one-time login link. Add a Page, type <code>Teh editor should utilize this feature.</code> into the body, and Vale underlines both mistakes as you type. <code>make lint</code> and <code>make test</code> run the same checks CI does, browser tests included. That's what I want for co-maintainers and contributors: open the repository, run make, and they have the same site and the same checks I do.</p>"
+          },
+          {
+            "type": "media",
+            "alt": "A Page body on the Vale dev site. Vale underlines Teh in red and utilize in blue, and suggests use in place of utilize.",
+            "caption": "<p>The Vale dev site straight after <code>make build</code>, checking a Page as it's typed.</p>",
+            "width": 1180,
+            "height": 460,
+            "src": "/images/writing/why-my-drupal-modules-are-moving-eddy-20261210/vale-dev-site-live.png"
+          },
+          {
+            "type": "text_formatted",
+            "html": "<p>On the 1.2.x branch, the same <code>make build</code> also puts an AI Chatbot on the site, with an agent that checks and fixes text with Vale. Add a key for your model provider and it's ready to use.</p>"
+          }
+        ]
+      },
+      "title": "Try it with Vale"
+    },
+    {
+      "type": "section",
+      "layout": "layout_onecol",
+      "regions": {
+        "content": [
+          {
+            "type": "text_formatted",
+            "html": "<p>To start a new module on Eddy, you need PHP 8.3 or later with SQLite, Composer and Git. Download the installer into an empty directory, check it was built from Eddy's repository, then run it. <a href=\"https://eddy.drevops.com/updating\">Eddy's docs</a> cover moving an existing module across, including the one-off upgrade from the 4.x Scaffold.</p>"
+          },
+          {
+            "type": "code",
+            "title": "Start a new module on Eddy",
+            "language": "bash",
+            "code": "curl -fsSL https://eddy.drevops.com/install -o install.php\ngh attestation verify install.php --repo drevops/eddy\nphp install.php",
+            "highlighted": "<span class=\"token function\">curl</span> <span class=\"token parameter variable\">-fsSL</span> https://eddy.drevops.com/install <span class=\"token parameter variable\">-o</span> install.php\ngh attestation verify install.php <span class=\"token parameter variable\">--repo</span> drevops/eddy\nphp install.php"
+          },
+          {
+            "type": "text_formatted",
+            "html": "<p>If you've already moved a module to Eddy, or decided not to, I'd like to hear why.</p>"
+          },
+          {
+            "type": "repository",
+            "description": "<p>Eddy is Alex's work at DrevOps. Moving my modules onto it, and sending fixes back upstream, is time my sponsors pay for.</p>",
+            "url": "https://github.com/drevops/eddy",
+            "gitpod": false
+          }
+        ]
+      }
+    }
+  ]
+}

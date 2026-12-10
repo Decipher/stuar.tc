@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "88d3b633-d235-4f06-969c-cd5e1dee293b"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-09T20:56:47+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "79e1f836-4475-46d9-81bc-7715e4056441",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>The build installs Drupal 11 with Vale enabled, downloads the Vale binary and a starter style guide, and ends with the site URL and a one-time login link. Add a Page, type <code>Teh editor should utilize this feature.<\/code> into the body, and Vale underlines both mistakes as you type. <code>make lint<\/code> and <code>make test<\/code> run the same checks CI does, browser tests included. That's what I want for co-maintainers and contributors: open the repository, run make, and they have the same site and the same checks I do.<\/p>",
+            "format": "formatted",
+            "processed": "<p>The build installs Drupal 11 with Vale enabled, downloads the Vale binary and a starter style guide, and ends with the site URL and a one-time login link. Add a Page, type <code>Teh editor should utilize this feature.<\/code> into the body, and Vale underlines both mistakes as you type. <code>make lint<\/code> and <code>make test<\/code> run the same checks CI does, browser tests included. That's what I want for co-maintainers and contributors: open the repository, run make, and they have the same site and the same checks I do.<\/p>"
+        }
+    ]
+}

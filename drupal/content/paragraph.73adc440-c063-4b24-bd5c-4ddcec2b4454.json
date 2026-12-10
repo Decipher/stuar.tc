@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "73adc440-c063-4b24-bd5c-4ddcec2b4454"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-09T20:56:46+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "f41875ea-30ca-4281-a864-c1f1dff06599",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>His answer was the Drupal Extension Scaffold. The Scaffold was good. <a href=\"\/admin\/content\/linky\/97\">Eddy<\/a>, its successor, is better, and it continues to get better. Every module I maintain is moving to Eddy, and I liked it enough to contribute the dev container that ships in 5.3.<\/p>",
+            "format": "formatted",
+            "processed": "<p>His answer was the Drupal Extension Scaffold. The Scaffold was good. <a href=\"https:\/\/github.com\/drevops\/eddy\">Eddy<\/a>, its successor, is better, and it continues to get better. Every module I maintain is moving to Eddy, and I liked it enough to contribute the dev container that ships in 5.3.<\/p>"
+        }
+    ]
+}

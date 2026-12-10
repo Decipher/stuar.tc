@@ -1,0 +1,27 @@
+{
+    "uuid": [
+        {
+            "value": "b09821a2-1e37-4d19-bd03-93ad3f3c3b86"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "path": [
+        {
+            "value": "\/node\/19e87f8b-48ef-4294-89ff-8ee9edc797b6"
+        }
+    ],
+    "alias": [
+        {
+            "value": "\/writing\/why-my-drupal-modules-are-moving-eddy-20261210"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ]
+}

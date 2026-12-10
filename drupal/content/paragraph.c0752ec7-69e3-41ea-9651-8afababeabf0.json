@@ -1,0 +1,70 @@
+{
+    "uuid": [
+        {
+            "value": "c0752ec7-69e3-41ea-9651-8afababeabf0"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "repository",
+            "target_type": "paragraphs_type",
+            "target_uuid": "438a9c1b-2af9-4468-8d21-2c5388f7e401"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-09T20:56:48+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "730a52b6-cdc6-407f-a11b-6cf950e92675",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_description": [
+        {
+            "value": "<p>Eddy is Alex's work at DrevOps. Moving my modules onto it, and sending fixes back upstream, is time my sponsors pay for.<\/p>",
+            "format": "formatted",
+            "processed": "<p>Eddy is Alex's work at DrevOps. Moving my modules onto it, and sending fixes back upstream, is time my sponsors pay for.<\/p>"
+        }
+    ],
+    "field_drupal_url": [],
+    "field_gitpod": [
+        {
+            "value": false
+        }
+    ],
+    "field_url": [
+        {
+            "uri": "https:\/\/github.com\/drevops\/eddy",
+            "resolvable_uri": "https:\/\/github.com\/drevops\/eddy",
+            "title": "",
+            "options": []
+        }
+    ]
+}

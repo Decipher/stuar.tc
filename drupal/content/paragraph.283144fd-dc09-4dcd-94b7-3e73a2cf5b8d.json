@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "283144fd-dc09-4dcd-94b7-3e73a2cf5b8d"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-09T20:56:47+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "6fa72d14-9ae5-453f-89ee-fe177247b157",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>Drupal.org runs its own GitLab, and the Drupal Association's GitLab CI templates are the standard for contrib. They're maintained in one place, and when the Drupal Association fixes one, modules that include them pick it up without their maintainers lifting a finger. That's the same thing I like about Eddy, and my modules still run those templates on every Drupal.org merge request.<\/p>",
+            "format": "formatted",
+            "processed": "<p>Drupal.org runs its own GitLab, and the Drupal Association's GitLab CI templates are the standard for contrib. They're maintained in one place, and when the Drupal Association fixes one, modules that include them pick it up without their maintainers lifting a finger. That's the same thing I like about Eddy, and my modules still run those templates on every Drupal.org merge request.<\/p>"
+        }
+    ]
+}

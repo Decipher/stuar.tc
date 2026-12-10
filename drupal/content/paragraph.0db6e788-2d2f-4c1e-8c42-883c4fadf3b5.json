@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "0db6e788-2d2f-4c1e-8c42-883c4fadf3b5"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-09T20:56:47+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "6fa72d14-9ae5-453f-89ee-fe177247b157",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>By the time a change gets there, it has already passed three times. <code>make lint<\/code> and <code>make test<\/code> run on my machine with the PHP I already have, GitHub Actions runs Eddy's CI, and my own GitLab runs the Drupal Association's templates. Because the build only needs PHP, the same <code>make<\/code> runs in an AI agent's sandbox, so the agent I work with can build a module's site and run its tests before it hands me a change.<\/p>",
+            "format": "formatted",
+            "processed": "<p>By the time a change gets there, it has already passed three times. <code>make lint<\/code> and <code>make test<\/code> run on my machine with the PHP I already have, GitHub Actions runs Eddy's CI, and my own GitLab runs the Drupal Association's templates. Because the build only needs PHP, the same <code>make<\/code> runs in an AI agent's sandbox, so the agent I work with can build a module's site and run its tests before it hands me a change.<\/p>"
+        }
+    ]
+}

@@ -160,6 +160,22 @@ describe('fetchDevNullPosts', () => {
     warn.mockRestore()
   })
 
+  it('returns [] when the body never arrives, even if the read ignores the abort', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    vi.useFakeTimers()
+    try {
+      vi.mocked(fetch).mockResolvedValue({ ok: true, text: () => new Promise(() => {}) } as unknown as Response)
+      const posts = fetchDevNullPosts()
+      await vi.advanceTimersByTimeAsync(5000)
+      await expect(posts).resolves.toEqual([])
+      expect(warn).toHaveBeenCalledWith('[heartbeat] /dev/null feed failed: TimeoutError')
+    }
+    finally {
+      vi.useRealTimers()
+      warn.mockRestore()
+    }
+  })
+
   it('returns [] when the body is unparseable', async () => {
     vi.mocked(fetch).mockResolvedValue({ ok: true, text: () => Promise.resolve('not xml') } as Response)
     expect(await fetchDevNullPosts()).toEqual([])
