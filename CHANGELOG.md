@@ -17,6 +17,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   backs `/api/*` and `/q/*`, and fails if the live site does not serve the new
   build or `/q/` does not redirect. Netlify's Git build is switched off
 
+### Fixed
+
+- The Eddy post's install commands are joined with `&&`, so the installer runs
+  only after it has downloaded and passed `gh attestation verify`, and the
+  setup section lists the GitHub CLI among its prerequisites
+
 ## [1.17.0] - 2026-12-10
 
 ### Added
