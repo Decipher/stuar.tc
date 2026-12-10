@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- The Eddy post at `/writing/lets-talk-about-eddy-20261210`, on why every
+- The Eddy post at `/writing/why-my-drupal-modules-are-moving-eddy-20261210`, on why every
   Drupal module I maintain is moving to Eddy for its tests and gates, locally
   and on GitHub, before Drupal.org
 

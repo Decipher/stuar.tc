@@ -1,6 +1,6 @@
 {
   "title": "Why my Drupal modules are moving to Eddy",
-  "path": "/writing/lets-talk-about-eddy-20261210",
+  "path": "/writing/why-my-drupal-modules-are-moving-eddy-20261210",
   "date": "2026-12-10T14:30:00+11:00",
   "description": "Every Drupal module I maintain is moving to Eddy. It runs my tests and gates locally and on GitHub before Drupal.org, means less tooling of my own to maintain, and gives anyone a working environment with make, on their own machine, in Docker or in an AI agent's sandbox.",
   "readingTime": "6 min",
@@ -53,7 +53,7 @@
             "caption": "<p>Eddy, from DrevOps.</p>",
             "width": 1280,
             "height": 640,
-            "src": "/images/writing/lets-talk-about-eddy-20261210/eddy-social-preview.png"
+            "src": "/images/writing/why-my-drupal-modules-are-moving-eddy-20261210/eddy-social-preview.png"
           }
         ]
       }
@@ -81,7 +81,7 @@
             "caption": "<p>The end of an Eddy install.</p>",
             "width": 1280,
             "height": 706,
-            "src": "/images/writing/lets-talk-about-eddy-20261210/eddy-installer-ready.png"
+            "src": "/images/writing/why-my-drupal-modules-are-moving-eddy-20261210/eddy-installer-ready.png"
           }
         ]
       },
@@ -173,7 +173,7 @@
             "caption": "<p>The Vale dev site straight after <code>make build</code>, checking a Page as it's typed.</p>",
             "width": 1180,
             "height": 460,
-            "src": "/images/writing/lets-talk-about-eddy-20261210/vale-dev-site-live.png"
+            "src": "/images/writing/why-my-drupal-modules-are-moving-eddy-20261210/vale-dev-site-live.png"
           },
           {
             "type": "text_formatted",
