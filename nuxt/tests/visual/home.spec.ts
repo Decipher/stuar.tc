@@ -271,12 +271,19 @@ async function freezeDynamicContent(page: Page) {
           }
         })
 
-        // Meta row (reading time + tags): the flex container below the h3.
-        const metaRow = article.querySelector('.mt-1\\.5, .mt-3, .mt-4')
+        // Meta row (reading time, categories and, on the featured card,
+        // #topics): the div below the h3. Match only divs: the featured
+        // card's excerpt is a p.mt-3, and matching it left the real meta
+        // row unmasked, so the baseline tracked the newest post's topics.
+        const metaRow = article.querySelector('div.mt-1\\.5, div.mt-3, div.mt-4')
         if (metaRow) {
           metaRow.innerHTML = '<span># min</span>'
             + '<span class="text-dimmed">·</span>'
             + '<span class="text-primary">Drupal</span>'
+            + (excerpt
+              ? '<span class="ml-1.5"><span class="text-dimmed">#</span>topic</span>'
+              + '<span><span class="text-dimmed">#</span>topic-name</span>'
+              : '')
         }
       })
 
