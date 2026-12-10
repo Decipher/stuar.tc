@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "20002dff-f382-4adb-acc8-1a8a65d2c2ef"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-09T20:56:47+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "6fa72d14-9ae5-453f-89ee-fe177247b157",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>Running all of that costs me extra CI and a mirror I push by hand. It costs the people who install my modules nothing, because Drupal.org's packaging honours export-ignore, and a release contains the module and nothing else. And if DrevOps ever stepped away, Eddy is GPL and its tooling is an ordinary Composer package, so I'd fork it rather than start again.<\/p>",
+            "format": "formatted",
+            "processed": "<p>Running all of that costs me extra CI and a mirror I push by hand. It costs the people who install my modules nothing, because Drupal.org's packaging honours export-ignore, and a release contains the module and nothing else. And if DrevOps ever stepped away, Eddy is GPL and its tooling is an ordinary Composer package, so I'd fork it rather than start again.<\/p>"
+        }
+    ]
+}

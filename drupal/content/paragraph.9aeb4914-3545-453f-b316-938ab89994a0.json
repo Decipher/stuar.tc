@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "9aeb4914-3545-453f-b316-938ab89994a0"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-09T20:56:47+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "58b34e19-354a-4879-889d-ff66161ab1ff",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>It can look like a lot of tooling for one module, but most ecosystems start projects from a scaffold. Updating a project from a newer scaffold is the rarer trick. Python has <a href=\"\/admin\/content\/linky\/101\">copier update<\/a> for it, Symfony has <a href=\"\/admin\/content\/linky\/102\">recipes:update<\/a>, and Eddy brings it to Drupal modules.<\/p>",
+            "format": "formatted",
+            "processed": "<p>It can look like a lot of tooling for one module, but most ecosystems start projects from a scaffold. Updating a project from a newer scaffold is the rarer trick. Python has <a href=\"https:\/\/copier.readthedocs.io\/en\/stable\/updating\/\">copier update<\/a> for it, Symfony has <a href=\"https:\/\/symfony.com\/blog\/fast-smart-flex-recipe-upgrades-with-recipes-update\">recipes:update<\/a>, and Eddy brings it to Drupal modules.<\/p>"
+        }
+    ]
+}

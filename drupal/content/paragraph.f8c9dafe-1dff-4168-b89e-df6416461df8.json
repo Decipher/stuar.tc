@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "f8c9dafe-1dff-4168-b89e-df6416461df8"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-09T20:56:47+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "983dcd50-37e1-4e29-b9a4-e4efe6b3771c",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>Drupal 12 jobs used to fail for reasons that had nothing to do with my code. Drupal 12's packages leave out core's tests, PHPUnit 12 leaked into the Drupal 11 jobs, and Drush 14 is still a dev release. Eddy works around each of them. Drupal.org's templates can opt in to the next major as well. What Eddy adds is the same run on my own machine, and for a new module it's a tick in the installer's Drupal versions question, and an existing one picks it up with a scaffold update.<\/p>",
+            "format": "formatted",
+            "processed": "<p>Drupal 12 jobs used to fail for reasons that had nothing to do with my code. Drupal 12's packages leave out core's tests, PHPUnit 12 leaked into the Drupal 11 jobs, and Drush 14 is still a dev release. Eddy works around each of them. Drupal.org's templates can opt in to the next major as well. What Eddy adds is the same run on my own machine, and for a new module it's a tick in the installer's Drupal versions question, and an existing one picks it up with a scaffold update.<\/p>"
+        }
+    ]
+}

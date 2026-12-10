@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "24f4b4fa-c735-4564-b13b-8625dbf893a4"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-09T20:56:47+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "79e1f836-4475-46d9-81bc-7715e4056441",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>I've always been a fan of cloud development environments, and I was guilty of passionately promoting Gitpod in the past, until a restructure took away its free option for open source projects, and with it a way for smaller projects to compete. <a href=\"\/admin\/content\/linky\/103\">DevPod<\/a> is free and open source, and it lets me run isolated development environments that I spin up and down as I need them, and Eddy fits inside it nicely.<\/p>",
+            "format": "formatted",
+            "processed": "<p>I've always been a fan of cloud development environments, and I was guilty of passionately promoting Gitpod in the past, until a restructure took away its free option for open source projects, and with it a way for smaller projects to compete. <a href=\"https:\/\/devpod.sh\">DevPod<\/a> is free and open source, and it lets me run isolated development environments that I spin up and down as I need them, and Eddy fits inside it nicely.<\/p>"
+        }
+    ]
+}

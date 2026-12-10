@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "7fb473fa-70d7-4d5b-8b72-04f7458bdf45"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-09T20:56:47+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "79e1f836-4475-46d9-81bc-7715e4056441",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>Vale (for Drupal), the prose linter from <a href=\"\/writing\/vale-110-drupal-prose-checks-while-you-type-20261201\">my last post<\/a>, already has one. With DevPod, a provider such as Docker, and VS Code installed, open it with the button or from a terminal.<\/p>",
+            "format": "formatted",
+            "processed": "<p>Vale (for Drupal), the prose linter from <a href=\"\/writing\/vale-110-drupal-prose-checks-while-you-type-20261201\">my last post<\/a>, already has one. With DevPod, a provider such as Docker, and VS Code installed, open it with the button or from a terminal.<\/p>"
+        }
+    ]
+}
