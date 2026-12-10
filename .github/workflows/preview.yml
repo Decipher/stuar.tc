@@ -33,8 +33,9 @@ name: preview
 #   failed: the Nitro server function is built outside the publish directory and
 #   was never uploaded.
 #
-# Production belongs to Netlify's own Git build. This workflow only ever
-# publishes aliases that cannot collide with it.
+# Production is published by production.yml, which sets CONTEXT and BRANCH
+# and uploads the server function. This workflow only ever publishes aliases
+# that cannot collide with it.
 #
 # Requires two GitHub secrets:
 #   NETLIFY_AUTH_TOKEN — a Netlify personal access token (User settings → Applications)

@@ -2,14 +2,20 @@
   base = "nuxt"
   command = "pnpm build"
   publish = "dist"
+  # Netlify's own Git build is off. Production is built and deployed by
+  # .github/workflows/production.yml, and previews by preview.yml, both with
+  # the Netlify CLI. `exit 0` tells Netlify to skip every Git-triggered build.
+  ignore = "exit 0"
 
 [build.environment]
   NODE_VERSION = "22"
   PNPM_VERSION = "10.34.4"
 
-# Environment variables to set in Netlify dashboard:
-#   UI_REPO_TOKEN  — GitHub PAT with read access to Decipher/sc-ui (private mirror of @stuartclark/ui)
-#   GH_TOKEN       — GitHub PAT for GitHub API routes (runtime, via Netlify Functions)
+# Environment variables to set in Netlify dashboard (runtime only, read by
+# the server function):
+#   GH_TOKEN        GitHub PAT for GitHub API routes
+#   RESEND_API_KEY  contact form
+# UI_REPO_TOKEN is now a GitHub Actions secret, not a Netlify variable.
 
 [[plugins]]
   package = "./netlify/plugins/clone-ui"

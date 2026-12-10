@@ -1,0 +1,148 @@
+name: production
+
+# Builds stuar.tc and publishes it as the Netlify production deploy, on every
+# push to main.
+#
+# Production used to be Netlify's own Git build. That build clones the private
+# Decipher/sc-ui mirror with a token stored in Netlify's site settings, and when
+# that token stopped working the v1.17.0 release could not deploy at all. This
+# workflow uses the UI_REPO_TOKEN GitHub secret that ci.yml and preview.yml
+# already depend on, so there is one token to rotate, not two. Netlify's Git
+# build is switched off by `ignore` in nuxt/netlify.toml.
+#
+# preview.yml's header records what broke the last time a GitHub Actions build
+# was published as production. Each of those is handled here:
+#
+#   - GA4 stayed off because CONTEXT was unset, and nuxt.config.ts only enables
+#     gtag when CONTEXT is "production". It is set below, along with BRANCH,
+#     which decides the canonical site URL.
+#   - /q/* and /api/* returned 404 because the Nitro server function was never
+#     uploaded. It is built into nuxt/.netlify/functions-internal and deployed
+#     with --functions, and the smoke test below fails the run if /q/ does not
+#     redirect.
+#   - The deploy had no commit ref. --message carries the commit SHA.
+#
+# Requires two GitHub secrets, both already set:
+#   NETLIFY_AUTH_TOKEN  a Netlify personal access token
+#   UI_REPO_TOKEN       read access to Decipher/sc-ui, also used for GitHub API
+#                       data at build time
+#
+# Runtime secrets for the server function (GH_TOKEN, RESEND_API_KEY) stay in
+# Netlify's site environment variables, which functions read when they run.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Never cancel a production deploy part-way. A second push waits its turn.
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+env:
+  NODE_VERSION: "22"
+  PNPM_VERSION: "10"
+  NETLIFY_SITE_ID: "90b4ef4c-5133-40ae-850e-77b2808753f1"
+  SITE_URL: "https://stuar.tc"
+
+jobs:
+  deploy:
+    name: Deploy production
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://stuar.tc
+    steps:
+      - name: Refuse anything but main
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::Production deploys only from main, not ${GITHUB_REF}." >&2
+          exit 1
+
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+          cache-dependency-path: nuxt/pnpm-lock.yaml
+
+      - name: Clone + build @stuartclark/ui sibling
+        env:
+          UI_REPO_TOKEN: ${{ secrets.UI_REPO_TOKEN }}
+        run: |
+          git clone -b main "https://x-access-token:${UI_REPO_TOKEN}@github.com/Decipher/sc-ui.git" "$GITHUB_WORKSPACE/../ui"
+          cd "$GITHUB_WORKSPACE/../ui"
+          pnpm install --frozen-lockfile
+          pnpm prepare
+
+      - name: Install nuxt deps
+        run: pnpm --dir nuxt install --frozen-lockfile
+
+      # The same command Netlify's Git build ran (`pnpm build` in nuxt/), with
+      # the variables Netlify would have set for a production build of main.
+      - name: Build
+        run: pnpm --dir nuxt build
+        env:
+          CONTEXT: production
+          BRANCH: main
+          URL: ${{ env.SITE_URL }}
+          GH_TOKEN: ${{ secrets.UI_REPO_TOKEN }}
+
+      - name: Check the build output
+        run: |
+          test -s nuxt/dist/index.html
+          test -s nuxt/dist/_nuxt/builds/latest.json
+          ls nuxt/dist/_nuxt/*.js >/dev/null
+          test -d nuxt/.netlify/functions-internal/server
+          echo "Assets: $(ls nuxt/dist/_nuxt | wc -l) files in dist/_nuxt"
+
+      - name: Install Netlify CLI
+        run: npm install -g netlify-cli@27
+
+      # Run from nuxt/ so the CLI reads nuxt/netlify.toml. --no-build because
+      # the site was built above; recent CLI versions build by default.
+      - name: Deploy to Netlify production
+        working-directory: nuxt
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+        run: |
+          if [ -z "$NETLIFY_AUTH_TOKEN" ]; then
+            echo "::error::NETLIFY_AUTH_TOKEN secret is not set." >&2
+            exit 1
+          fi
+          netlify deploy \
+            --prod \
+            --no-build \
+            --dir=dist \
+            --functions=.netlify/functions-internal \
+            --site="$NETLIFY_SITE_ID" \
+            --message="Production: ${GITHUB_SHA}" \
+            --json > deploy.json
+          jq '{deploy_id, url, deploy_url, logs}' deploy.json || cat deploy.json
+
+      # Proves the published site is this build and that the server function
+      # is live, which is what the last Actions-built production lacked.
+      - name: Smoke test the live site
+        run: |
+          expected=$(jq -r .id nuxt/dist/_nuxt/builds/latest.json)
+          for i in $(seq 1 12); do
+            live=$(curl -fsS "$SITE_URL/_nuxt/builds/latest.json" | jq -r .id || true)
+            [ "$live" = "$expected" ] && break
+            sleep 10
+          done
+          if [ "$live" != "$expected" ]; then
+            echo "::error::Live build is ${live:-unreachable}, expected ${expected}." >&2
+            exit 1
+          fi
+          echo "Live build ${live} matches."
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE_URL/q/writing")
+          case "$code" in
+            301|302|307|308) echo "/q/ redirect: $code" ;;
+            *) echo "::error::/q/writing returned $code, so the server function is not deployed." >&2; exit 1 ;;
+          esac
