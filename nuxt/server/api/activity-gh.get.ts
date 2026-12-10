@@ -44,9 +44,11 @@ export async function fetchGHActivity(token?: string): Promise<unknown[]> {
 
   const pages = await Promise.all(
     [1, 2, 3].map((page) => {
-      const { signal, clear } = timeoutSignal(EVENTS_TIMEOUT_MS)
-      return fetch(`https://api.github.com/users/${GH_USER}/events/public?per_page=100&page=${page}`, { headers, signal })
-        .then(r => r.ok ? r.json() : [])
+      const { signal, clear, within } = timeoutSignal(EVENTS_TIMEOUT_MS)
+      return within(
+        fetch(`https://api.github.com/users/${GH_USER}/events/public?per_page=100&page=${page}`, { headers, signal })
+          .then(r => r.ok ? r.json() : []),
+      )
         .catch(() => [])
         .finally(clear)
     }),
@@ -159,13 +161,13 @@ export async function attachPRTitles(
   }
 
   const headers = ghHeaders(token)
-  const { signal, clear } = timeoutSignal(budgetMs)
+  const { signal, clear, within } = timeoutSignal(budgetMs)
   await Promise.all([...wanted.values()].map(async (group) => {
     const { repo, payload } = group[0]!
     try {
-      const res = await fetch(`https://api.github.com/repos/${repo.name}/pulls/${payload.pull_request!.number}`, { headers, signal })
+      const res = await within(fetch(`https://api.github.com/repos/${repo.name}/pulls/${payload.pull_request!.number}`, { headers, signal }))
       if (!res.ok) return
-      const { title } = await res.json() as { title?: unknown }
+      const { title } = await within(res.json() as Promise<{ title?: unknown }>)
       if (typeof title !== 'string' || !title.trim()) return
       for (const e of group) e.payload.pull_request!.title = title.trim()
     }

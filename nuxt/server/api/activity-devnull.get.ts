@@ -137,17 +137,17 @@ export function parseDevNullFeed(xml: string): DevNullPost[] {
  * @returns The posts, or `[]` on any failure.
  */
 export async function fetchDevNullPosts(url: string = DEVNULL_FEED_URL): Promise<DevNullPost[]> {
-  const { signal, clear } = timeoutSignal(FETCH_TIMEOUT_MS)
+  const { signal, clear, within } = timeoutSignal(FETCH_TIMEOUT_MS)
   try {
-    const res = await fetch(url, {
+    const res = await within(fetch(url, {
       headers: { 'Accept': 'application/atom+xml', 'User-Agent': USER_AGENT },
       signal,
-    })
+    }))
     if (!res.ok) {
       console.warn(`[heartbeat] /dev/null feed returned ${res.status}`)
       return []
     }
-    return parseDevNullFeed(await res.text())
+    return parseDevNullFeed(await within(res.text()))
   }
   catch (error) {
     console.warn(`[heartbeat] /dev/null feed failed: ${error instanceof Error ? error.name : String(error)}`)
