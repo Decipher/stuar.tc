@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.17.1] - 2026-12-10
+
+### Changed
+
+- Production is built and deployed by a GitHub Actions workflow with the
+  Netlify CLI, on every push to `main`, in place of Netlify's own Git build.
+  The workflow sets the production context, uploads the server function that
+  backs `/api/*` and `/q/*`, and fails if the live site does not serve the new
+  build or `/q/` does not redirect. Netlify's Git build is switched off
+
+### Fixed
+
+- The Eddy post's install commands are joined with `&&`, so the installer runs
+  only after it has downloaded and passed `gh attestation verify`, and the
+  setup section lists the GitHub CLI among its prerequisites
+
 ## [1.17.0] - 2026-12-10
 
 ### Added

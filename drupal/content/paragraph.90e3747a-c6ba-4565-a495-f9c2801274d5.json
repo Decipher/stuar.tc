@@ -48,7 +48,7 @@
     ],
     "field_code": [
         {
-            "value": "curl -fsSL https:\/\/eddy.drevops.com\/install -o install.php\ngh attestation verify install.php --repo drevops\/eddy\nphp install.php"
+            "value": "curl -fsSL https:\/\/eddy.drevops.com\/install -o install.php &&\ngh attestation verify install.php --repo drevops\/eddy &&\nphp install.php"
         }
     ],
     "field_description": [],

@@ -162,4 +162,4 @@ and their purposes.
 
 - `GH_TOKEN` — GitHub API token for build-time server routes
 - `UI_REPO_TOKEN` — read access to the private `Decipher/sc-ui` mirror
-  (Netlify install step clones `@stuartclark/ui`)
+  (a GitHub Actions secret; the build workflows clone `@stuartclark/ui`)
