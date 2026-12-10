@@ -190,14 +190,14 @@
         "content": [
           {
             "type": "text_formatted",
-            "html": "<p>To start a new module on Eddy, you need PHP 8.3 or later with SQLite, Composer and Git. Download the installer into an empty directory, check it was built from Eddy's repository, then run it. <a href=\"https://eddy.drevops.com/updating\">Eddy's docs</a> cover moving an existing module across, including the one-off upgrade from the 4.x Scaffold.</p>"
+            "html": "<p>To start a new module on Eddy, you need PHP 8.3 or later with SQLite, Composer, Git and the GitHub CLI. Download the installer into an empty directory, check it was built from Eddy's repository, then run it. <a href=\"https://eddy.drevops.com/updating\">Eddy's docs</a> cover moving an existing module across, including the one-off upgrade from the 4.x Scaffold.</p>"
           },
           {
             "type": "code",
             "title": "Start a new module on Eddy",
             "language": "bash",
-            "code": "curl -fsSL https://eddy.drevops.com/install -o install.php\ngh attestation verify install.php --repo drevops/eddy\nphp install.php",
-            "highlighted": "<span class=\"token function\">curl</span> <span class=\"token parameter variable\">-fsSL</span> https://eddy.drevops.com/install <span class=\"token parameter variable\">-o</span> install.php\ngh attestation verify install.php <span class=\"token parameter variable\">--repo</span> drevops/eddy\nphp install.php"
+            "code": "curl -fsSL https://eddy.drevops.com/install -o install.php &&\ngh attestation verify install.php --repo drevops/eddy &&\nphp install.php",
+            "highlighted": "<span class=\"token function\">curl</span> <span class=\"token parameter variable\">-fsSL</span> https://eddy.drevops.com/install <span class=\"token parameter variable\">-o</span> install.php <span class=\"token operator\">&amp;&amp;</span>\ngh attestation verify install.php <span class=\"token parameter variable\">--repo</span> drevops/eddy <span class=\"token operator\">&amp;&amp;</span>\nphp install.php"
           },
           {
             "type": "text_formatted",
