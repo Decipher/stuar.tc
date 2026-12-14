@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "b5117a9e-5414-486c-b07d-1e3ea4e0d065"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-14T23:40:45+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "0bea1097-cc4e-459b-89c1-aff6ca3d49b6",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>Decoupled Router is the module a Fully Decoupled frontend uses to work out which entity a URL belongs to, and which JSON:API URL to fetch it from.</p><p>2.0.7 ignored the language prefix in that URL. It looked aliases up in the language of the <code>/router/translate-path</code> request itself, and because that request has no prefix, that was the site's default language. Removing the <code>/es</code> prefix in the frontend doesn't help either, because <code>recetas/quiche-mediterraneo-profundo</code> is a Spanish alias and 2.0.7 only looks for it in English.</p><p>With 2.1.0, the same request returns the Spanish node:</p>",
+            "format": "formatted",
+            "processed": "<p>Decoupled Router is the module a Fully Decoupled frontend uses to work out which entity a URL belongs to, and which JSON:API URL to fetch it from.</p><p>2.0.7 ignored the language prefix in that URL. It looked aliases up in the language of the <code>/router/translate-path</code> request itself, and because that request has no prefix, that was the site's default language. Removing the <code>/es</code> prefix in the frontend doesn't help either, because <code>recetas/quiche-mediterraneo-profundo</code> is a Spanish alias and 2.0.7 only looks for it in English.</p><p>With 2.1.0, the same request returns the Spanish node:</p>"
+        }
+    ]
+}

@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "b6f58491-c396-4576-ac06-524a9a6e2e68"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-14T23:40:46+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "c7def04f-878c-49f9-ac76-431d6c665d68",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>Check these against your frontend before updating. Any new 404 from 2.1.0 is for a path Drupal itself returns a 404 for:</p><ul><li><code>/de/home</code>, with the German prefix and an English alias, is now a 404, as it is in Drupal. 2.0.7 resolved a path like that when the alias was in the language of the translate-path request. A language switcher that only swaps the prefix on the current alias will get these 404s. Link to each translation's own alias instead, or to the system path: <code>/de/node/2</code> still resolves an English-only node to its English URL.</li><li>In 2.0.7, <code>/node/3</code>, a Spanish-only node, returned <code>/node/3</code> and <code>/jsonapi</code>. 2.1.0 returns its Spanish alias, <code>/es/solo-espanol</code>, and <code>/es/jsonapi</code>.</li><li>An entity with no translation in the requested language resolves to the URL in its own language, the same URL Drupal links to.</li><li>On a site that negotiates the language by domain, a redirect to one of the site's own pages is no longer reported as external, and the response now includes the <code>entity</code> and <code>jsonapi</code> data.</li><li>A published translation of an unpublished entity now resolves, where it was denied before.</li><li>A path that loads a revision other than the default one, such as <code>/node/1/latest</code>, now gets the same access check as in JSON:API. Without permission to view that content type's revisions, such as <code>view all revisions</code>, it returns a 403 where it used to return a 200. When the request has no <code>resourceVersion</code>, its <code>jsonapi.individual</code> URL now includes <code>resourceVersion=id:N</code>.</li><li>2.1.0 requires Drupal 10.3 or later. 2.0.x accepted 10.1.</li><li>Purge any cache in front of Drupal or in your frontend after updating. <code>drush cache:rebuild</code> only clears Drupal's own, so a cached 404 would still be served after the update.</li></ul>",
+            "format": "formatted",
+            "processed": "<p>Check these against your frontend before updating. Any new 404 from 2.1.0 is for a path Drupal itself returns a 404 for:</p><ul><li><code>/de/home</code>, with the German prefix and an English alias, is now a 404, as it is in Drupal. 2.0.7 resolved a path like that when the alias was in the language of the translate-path request. A language switcher that only swaps the prefix on the current alias will get these 404s. Link to each translation's own alias instead, or to the system path: <code>/de/node/2</code> still resolves an English-only node to its English URL.</li><li>In 2.0.7, <code>/node/3</code>, a Spanish-only node, returned <code>/node/3</code> and <code>/jsonapi</code>. 2.1.0 returns its Spanish alias, <code>/es/solo-espanol</code>, and <code>/es/jsonapi</code>.</li><li>An entity with no translation in the requested language resolves to the URL in its own language, the same URL Drupal links to.</li><li>On a site that negotiates the language by domain, a redirect to one of the site's own pages is no longer reported as external, and the response now includes the <code>entity</code> and <code>jsonapi</code> data.</li><li>A published translation of an unpublished entity now resolves, where it was denied before.</li><li>A path that loads a revision other than the default one, such as <code>/node/1/latest</code>, now gets the same access check as in JSON:API. Without permission to view that content type's revisions, such as <code>view all revisions</code>, it returns a 403 where it used to return a 200. When the request has no <code>resourceVersion</code>, its <code>jsonapi.individual</code> URL now includes <code>resourceVersion=id:N</code>.</li><li>2.1.0 requires Drupal 10.3 or later. 2.0.x accepted 10.1.</li><li>Purge any cache in front of Drupal or in your frontend after updating. <code>drush cache:rebuild</code> only clears Drupal's own, so a cached 404 would still be served after the update.</li></ul>"
+        }
+    ]
+}

@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "33023ea5-857c-473a-97f4-1e0965b84ed3"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-14T23:40:46+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "6aeab859-5b0e-453e-8c2b-a04ffead34b2",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>2.1.0 supports <a href=\"\/admin\/content\/linky\/113\">Drupal 12<\/a>. It also resolves a <code>resourceVersion<\/code> parameter to the requested revision, thanks to Sriharsha Chirumamilla's fix on <a href=\"\/admin\/content\/linky\/114\">#3342618<\/a>, which built on work from murz and others.<\/p>",
+            "format": "formatted",
+            "processed": "<p>2.1.0 supports <a href=\"https:\/\/git.drupalcode.org\/project\/decoupled_router\/-\/work_items\/3597117\">Drupal 12<\/a>. It also resolves a <code>resourceVersion<\/code> parameter to the requested revision, thanks to Sriharsha Chirumamilla's fix on <a href=\"https:\/\/www.drupal.org\/project\/decoupled_router\/issues\/3342618\">#3342618<\/a>, which built on work from murz and others.<\/p>"
+        }
+    ]
+}

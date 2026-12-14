@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "1a044d4c-8509-485b-a92b-2d17efd160e4"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-14T23:40:46+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "6aeab859-5b0e-453e-8c2b-a04ffead34b2",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>Sites with a prefix on every language, including the default, get another fix. On my test site set up that way, the Redirect module intercepted every request to <code>/router/translate-path</code> and returned a 301 to <code>/en/router/translate-path</code>, and a frontend that doesn't follow redirects didn't get any JSON.</p><p>2.1.0 excludes the route from the Redirect module's path normaliser, and the endpoint now returns JSON directly.</p>",
+            "format": "formatted",
+            "processed": "<p>Sites with a prefix on every language, including the default, get another fix. On my test site set up that way, the Redirect module intercepted every request to <code>/router/translate-path</code> and returned a 301 to <code>/en/router/translate-path</code>, and a frontend that doesn't follow redirects didn't get any JSON.</p><p>2.1.0 excludes the route from the Redirect module's path normaliser, and the endpoint now returns JSON directly.</p>"
+        }
+    ]
+}

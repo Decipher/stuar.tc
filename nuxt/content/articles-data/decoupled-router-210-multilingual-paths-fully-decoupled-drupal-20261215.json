@@ -1,0 +1,146 @@
+{
+  "title": "Decoupled Router 2.1.0: multilingual paths for Fully Decoupled Drupal",
+  "path": "/writing/decoupled-router-210-multilingual-paths-fully-decoupled-drupal-20261215",
+  "date": "2026-12-15T21:30:00+11:00",
+  "description": "Decoupled Router 2.1.0 uses the language prefix in the path you give it, so aliases, front pages and redirects behind a prefix return the right translation and a JSON:API URL in that language.",
+  "readingTime": "5 min",
+  "articleType": "Blog post",
+  "categories": [
+    "Drupal"
+  ],
+  "hiddenCategories": [
+    "Planet Drupal"
+  ],
+  "topics": [
+    "JSON:API",
+    "Multilingual"
+  ],
+  "related": [
+    {
+      "path": "/writing/consumer-node-preview-100-rc1-preview-fully-decoupled-drupal-sites-20261112",
+      "source": "picked"
+    },
+    {
+      "path": "/writing/druxt-0252-drupal-canvas-sites-no-drupal-required-20261124",
+      "source": "view"
+    },
+    {
+      "path": "/writing/why-my-drupal-modules-are-moving-eddy-20261210",
+      "source": "view"
+    }
+  ],
+  "paragraphs": [
+    {
+      "type": "section",
+      "layout": "layout_onecol",
+      "regions": {
+        "content": [
+          {
+            "type": "text_formatted",
+            "html": "<p><a href=\"https://www.drupal.org/project/decoupled_router\">Decoupled Router</a> 2.1.0 uses the language prefix in the path you give it. Request <code>/es/recetas/quiche-mediterraneo-profundo</code> and you get the Spanish translation, its langcode and a JSON:API URL under <code>/es/jsonapi</code>, where 2.0.7 returned a 404 for the same path.</p>"
+          },
+          {
+            "type": "text_formatted",
+            "html": "<p>I co-maintain Decoupled Router, and it has always been an important module for me. It's a key module for Druxt, and multilingual support was always a must for <a href=\"https://github.com/druxt/druxt.js/milestone/3\">Druxt 1.0.0</a>. The bug blocking it, <a href=\"https://www.drupal.org/project/decoupled_router/issues/3111456\">#3111456</a>, had been open since February 2020. Nearly seven years and 110 comments later it's fixed on the Drupal side, and it will be a big part of the upcoming Druxt 0.26.0 release.</p>"
+          }
+        ]
+      }
+    },
+    {
+      "type": "section",
+      "layout": "layout_onecol",
+      "regions": {
+        "content": [
+          {
+            "type": "text_formatted",
+            "html": "<p>Decoupled Router is the module a Fully Decoupled frontend uses to work out which entity a URL belongs to, and which JSON:API URL to fetch it from.</p><p>2.0.7 ignored the language prefix in that URL. It looked aliases up in the language of the <code>/router/translate-path</code> request itself, and because that request has no prefix, that was the site's default language. Removing the <code>/es</code> prefix in the frontend doesn't help either, because <code>recetas/quiche-mediterraneo-profundo</code> is a Spanish alias and 2.0.7 only looks for it in English.</p><p>With 2.1.0, the same request returns the Spanish node:</p>"
+          },
+          {
+            "type": "code",
+            "title": "GET /router/translate-path?path=/es/recetas/quiche-mediterraneo-profundo",
+            "language": "json",
+            "code": "{\n  \"resolved\": \"http://localhost:8000/es/recetas/quiche-mediterraneo-profundo\",\n  \"isExternal\": false,\n  \"isHomePath\": false,\n  \"entity\": {\n    \"canonical\": \"http://localhost:8000/es/recetas/quiche-mediterraneo-profundo\",\n    \"type\": \"node\",\n    \"bundle\": \"article\",\n    \"id\": \"1\",\n    \"uuid\": \"e18ca545-4fb4-4f0d-af9d-aa4b373b9471\",\n    \"langcode\": \"es\"\n  },\n  \"label\": \"Quiche mediterráneo profundo\",\n  \"jsonapi\": {\n    \"individual\": \"http://localhost:8000/es/jsonapi/node/article/e18ca545-4fb4-4f0d-af9d-aa4b373b9471\",\n    \"resourceName\": \"node--article\",\n    \"basePath\": \"/es/jsonapi\",\n    \"entryPoint\": \"http://localhost:8000/es/jsonapi\"\n  }\n}",
+            "highlighted": "<span class=\"token punctuation\">{</span>\n  <span class=\"token property\">\"resolved\"</span><span class=\"token operator\">:</span> <span class=\"token string\">\"http://localhost:8000/es/recetas/quiche-mediterraneo-profundo\"</span><span class=\"token punctuation\">,</span>\n  <span class=\"token property\">\"isExternal\"</span><span class=\"token operator\">:</span> <span class=\"token boolean\">false</span><span class=\"token punctuation\">,</span>\n  <span class=\"token property\">\"isHomePath\"</span><span class=\"token operator\">:</span> <span class=\"token boolean\">false</span><span class=\"token punctuation\">,</span>\n  <span class=\"token property\">\"entity\"</span><span class=\"token operator\">:</span> <span class=\"token punctuation\">{</span>\n    <span class=\"token property\">\"canonical\"</span><span class=\"token operator\">:</span> <span class=\"token string\">\"http://localhost:8000/es/recetas/quiche-mediterraneo-profundo\"</span><span class=\"token punctuation\">,</span>\n    <span class=\"token property\">\"type\"</span><span class=\"token operator\">:</span> <span class=\"token string\">\"node\"</span><span class=\"token punctuation\">,</span>\n    <span class=\"token property\">\"bundle\"</span><span class=\"token operator\">:</span> <span class=\"token string\">\"article\"</span><span class=\"token punctuation\">,</span>\n    <span class=\"token property\">\"id\"</span><span class=\"token operator\">:</span> <span class=\"token string\">\"1\"</span><span class=\"token punctuation\">,</span>\n    <span class=\"token property\">\"uuid\"</span><span class=\"token operator\">:</span> <span class=\"token string\">\"e18ca545-4fb4-4f0d-af9d-aa4b373b9471\"</span><span class=\"token punctuation\">,</span>\n    <span class=\"token property\">\"langcode\"</span><span class=\"token operator\">:</span> <span class=\"token string\">\"es\"</span>\n  <span class=\"token punctuation\">}</span><span class=\"token punctuation\">,</span>\n  <span class=\"token property\">\"label\"</span><span class=\"token operator\">:</span> <span class=\"token string\">\"Quiche mediterráneo profundo\"</span><span class=\"token punctuation\">,</span>\n  <span class=\"token property\">\"jsonapi\"</span><span class=\"token operator\">:</span> <span class=\"token punctuation\">{</span>\n    <span class=\"token property\">\"individual\"</span><span class=\"token operator\">:</span> <span class=\"token string\">\"http://localhost:8000/es/jsonapi/node/article/e18ca545-4fb4-4f0d-af9d-aa4b373b9471\"</span><span class=\"token punctuation\">,</span>\n    <span class=\"token property\">\"resourceName\"</span><span class=\"token operator\">:</span> <span class=\"token string\">\"node--article\"</span><span class=\"token punctuation\">,</span>\n    <span class=\"token property\">\"basePath\"</span><span class=\"token operator\">:</span> <span class=\"token string\">\"/es/jsonapi\"</span><span class=\"token punctuation\">,</span>\n    <span class=\"token property\">\"entryPoint\"</span><span class=\"token operator\">:</span> <span class=\"token string\">\"http://localhost:8000/es/jsonapi\"</span>\n  <span class=\"token punctuation\">}</span>\n<span class=\"token punctuation\">}</span>"
+          },
+          {
+            "type": "text_formatted",
+            "html": "<p>The new <code>entity.langcode</code> is the language of the translation returned, and it's included whenever the path's prefix matches one of the entity's languages. <code>basePath</code>, and the deprecated <code>pathPrefix</code>, now use that translation's language rather than the default one.</p>"
+          },
+          {
+            "type": "text_formatted",
+            "html": "<p>I ran every path below through stock 2.0.7 and 2.1.0 on a fresh Drupal 11.5 site in English, Spanish and German. Here's what changed:</p><ul><li><code>/es/recetas/quiche-mediterraneo-profundo</code> now resolves to the Spanish node (2.0.7: a 404).</li><li><code>/es/node/1</code> now resolves to the Spanish alias (2.0.7: the English one).</li><li><code>/es/inicio</code>, the Spanish front page, now returns <code>isHomePath: true</code> (2.0.7: a 404).</li><li><code>/es/vieja-quiche</code>, a redirect saved in Spanish, now resolves to the Spanish node (2.0.7: a 404).</li><li>The same paths with a trailing slash give the same results.</li></ul>"
+          }
+        ]
+      },
+      "title": "The Spanish quiche, as made by JSON"
+    },
+    {
+      "type": "section",
+      "layout": "layout_onecol",
+      "regions": {
+        "content": [
+          {
+            "type": "text_formatted",
+            "html": "<p>The front page and redirect results close two more issues: <a href=\"https://www.drupal.org/project/decoupled_router/issues/3328770\">#3328770</a>, where a translated front page didn't return <code>isHomePath: true</code>, and <a href=\"https://www.drupal.org/project/decoupled_router/issues/3309874\">#3309874</a>, where a redirect, or a chain of them, saved in another language couldn't be resolved.</p>"
+          },
+          {
+            "type": "text_formatted",
+            "html": "<p>Sites with a prefix on every language, including the default, get another fix. On my test site set up that way, the Redirect module intercepted every request to <code>/router/translate-path</code> and returned a 301 to <code>/en/router/translate-path</code>, and a frontend that doesn't follow redirects didn't get any JSON.</p><p>2.1.0 excludes the route from the Redirect module's path normaliser, and the endpoint now returns JSON directly.</p>"
+          },
+          {
+            "type": "text_formatted",
+            "html": "<p>Sites that set the language by domain get the same fixes, and so do the prefixed languages on a site whose default language has no prefix.</p><p>For sites that set the language by session or browser, I've proposed <code>langCode</code> and <code>includeFallback</code> query parameters for <code>/router/translate-path</code>, now in review for 2.2.0 in <a href=\"https://git.drupalcode.org/project/decoupled_router/-/work_items/3611686\">work item 3611686</a>. They use the same names and rules as <a href=\"https://www.drupal.org/project/jsonapi_multilingual\">JSON:API Multilingual</a>, and the same value works for both modules.</p>"
+          },
+          {
+            "type": "text_formatted",
+            "html": "<p>2.1.0 supports <a href=\"https://git.drupalcode.org/project/decoupled_router/-/work_items/3597117\">Drupal 12</a>. It also resolves a <code>resourceVersion</code> parameter to the requested revision, thanks to Sriharsha Chirumamilla's fix on <a href=\"https://www.drupal.org/project/decoupled_router/issues/3342618\">#3342618</a>, which built on work from murz and others.</p>"
+          }
+        ]
+      },
+      "title": "Front pages, redirects and prefixes"
+    },
+    {
+      "type": "section",
+      "layout": "layout_onecol",
+      "regions": {
+        "content": [
+          {
+            "type": "text_formatted",
+            "html": "<p>Check these against your frontend before updating. Any new 404 from 2.1.0 is for a path Drupal itself returns a 404 for:</p><ul><li><code>/de/home</code>, with the German prefix and an English alias, is now a 404, as it is in Drupal. 2.0.7 resolved a path like that when the alias was in the language of the translate-path request. A language switcher that only swaps the prefix on the current alias will get these 404s. Link to each translation's own alias instead, or to the system path: <code>/de/node/2</code> still resolves an English-only node to its English URL.</li><li>In 2.0.7, <code>/node/3</code>, a Spanish-only node, returned <code>/node/3</code> and <code>/jsonapi</code>. 2.1.0 returns its Spanish alias, <code>/es/solo-espanol</code>, and <code>/es/jsonapi</code>.</li><li>An entity with no translation in the requested language resolves to the URL in its own language, the same URL Drupal links to.</li><li>On a site that negotiates the language by domain, a redirect to one of the site's own pages is no longer reported as external, and the response now includes the <code>entity</code> and <code>jsonapi</code> data.</li><li>A published translation of an unpublished entity now resolves, where it was denied before.</li><li>A path that loads a revision other than the default one, such as <code>/node/1/latest</code>, now gets the same access check as in JSON:API. Without permission to view that content type's revisions, such as <code>view all revisions</code>, it returns a 403 where it used to return a 200. When the request has no <code>resourceVersion</code>, its <code>jsonapi.individual</code> URL now includes <code>resourceVersion=id:N</code>.</li><li>2.1.0 requires Drupal 10.3 or later. 2.0.x accepted 10.1.</li><li>Purge any cache in front of Drupal or in your frontend after updating. <code>drush cache:rebuild</code> only clears Drupal's own, so a cached 404 would still be served after the update.</li></ul>"
+          },
+          {
+            "type": "code",
+            "title": "Update Decoupled Router",
+            "language": "bash",
+            "code": "composer require drupal/decoupled_router:^2.1\ndrush updatedb -y\ndrush cache:rebuild",
+            "highlighted": "<span class=\"token function\">composer</span> require drupal/decoupled_router:^2.1\ndrush updatedb <span class=\"token parameter variable\">-y</span>\ndrush cache:rebuild"
+          }
+        ]
+      },
+      "title": "Before you update"
+    },
+    {
+      "type": "section",
+      "layout": "layout_onecol",
+      "regions": {
+        "content": [
+          {
+            "type": "text_formatted",
+            "html": "<p>My thanks to Mateu Aguiló Bosch for creating Decoupled Router, to Matt Glaman for his reviews and for steering the 2.1.0 decisions, and to Chandan Singh, whose <a href=\"https://git.drupalcode.org/project/decoupled_router/-/merge_requests/35\">merge request</a> became the fix. Thanks also to everyone who posted patches, tests and reports on <a href=\"https://www.drupal.org/project/decoupled_router/issues/3111456\">#3111456</a>.</p>"
+          },
+          {
+            "type": "text_formatted",
+            "html": "<p>If something breaks for you, open an issue in the <a href=\"https://www.drupal.org/project/issues/decoupled_router\">Decoupled Router queue</a> and I will get it resolved promptly.</p>"
+          },
+          {
+            "type": "repository",
+            "description": "<p>Decoupled Router's releases, issue queue and merge requests are on Drupal.org. The GitHub repository is a mirror.</p>",
+            "url": "https://github.com/Decipher/decoupled_router",
+            "gitpod": false,
+            "drupalUrl": "https://www.drupal.org/project/decoupled_router"
+          }
+        ]
+      }
+    }
+  ]
+}
