@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "7692a098-5597-452a-bd8a-cf97a31c92ed"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-14T23:40:46+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "0bea1097-cc4e-459b-89c1-aff6ca3d49b6",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>The new <code>entity.langcode</code> is the language of the translation returned, and it's included whenever the path's prefix matches one of the entity's languages. <code>basePath</code>, and the deprecated <code>pathPrefix</code>, now use that translation's language rather than the default one.</p>",
+            "format": "formatted",
+            "processed": "<p>The new <code>entity.langcode</code> is the language of the translation returned, and it's included whenever the path's prefix matches one of the entity's languages. <code>basePath</code>, and the deprecated <code>pathPrefix</code>, now use that translation's language rather than the default one.</p>"
+        }
+    ]
+}

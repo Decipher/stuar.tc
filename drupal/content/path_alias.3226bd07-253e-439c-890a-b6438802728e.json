@@ -1,0 +1,27 @@
+{
+    "uuid": [
+        {
+            "value": "3226bd07-253e-439c-890a-b6438802728e"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "path": [
+        {
+            "value": "\/node\/2cfa3cf1-a1ee-420d-949e-6e2b30615521"
+        }
+    ],
+    "alias": [
+        {
+            "value": "\/writing\/decoupled-router-210-multilingual-paths-fully-decoupled-drupal-20261215"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ]
+}

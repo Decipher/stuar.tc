@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "14c6d798-42d2-4001-91da-904a4c74c189"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-14T23:40:46+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "6aeab859-5b0e-453e-8c2b-a04ffead34b2",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>Sites that set the language by domain get the same fixes, and so do the prefixed languages on a site whose default language has no prefix.</p><p>For sites that set the language by session or browser, I've proposed <code>langCode</code> and <code>includeFallback</code> query parameters for <code>/router/translate-path</code>, now in review for 2.2.0 in <a href=\"/admin/content/linky/111\">work item 3611686</a>. They use the same names and rules as <a href=\"/admin/content/linky/112\">JSON:API Multilingual</a>, and the same value works for both modules.</p>",
+            "format": "formatted",
+            "processed": "<p>Sites that set the language by domain get the same fixes, and so do the prefixed languages on a site whose default language has no prefix.</p><p>For sites that set the language by session or browser, I've proposed <code>langCode</code> and <code>includeFallback</code> query parameters for <code>/router/translate-path</code>, now in review for 2.2.0 in <a href=\"https://git.drupalcode.org/project/decoupled_router/-/work_items/3611686\">work item 3611686</a>. They use the same names and rules as <a href=\"https://www.drupal.org/project/jsonapi_multilingual\">JSON:API Multilingual</a>, and the same value works for both modules.</p>"
+        }
+    ]
+}

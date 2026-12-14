@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "24e14230-160e-4fb2-ab01-3a8900024fa5"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-14T23:40:46+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "6aeab859-5b0e-453e-8c2b-a04ffead34b2",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>The front page and redirect results close two more issues: <a href=\"/admin/content/linky/109\">#3328770</a>, where a translated front page didn't return <code>isHomePath: true</code>, and <a href=\"/admin/content/linky/110\">#3309874</a>, where a redirect, or a chain of them, saved in another language couldn't be resolved.</p>",
+            "format": "formatted",
+            "processed": "<p>The front page and redirect results close two more issues: <a href=\"https://www.drupal.org/project/decoupled_router/issues/3328770\">#3328770</a>, where a translated front page didn't return <code>isHomePath: true</code>, and <a href=\"https://www.drupal.org/project/decoupled_router/issues/3309874\">#3309874</a>, where a redirect, or a chain of them, saved in another language couldn't be resolved.</p>"
+        }
+    ]
+}

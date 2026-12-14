@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "5d18eb6c-4823-4ce6-9d0e-c184dc038239"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-14T23:40:46+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "0bea1097-cc4e-459b-89c1-aff6ca3d49b6",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>I ran every path below through stock 2.0.7 and 2.1.0 on a fresh Drupal 11.5 site in English, Spanish and German. Here's what changed:</p><ul><li><code>/es/recetas/quiche-mediterraneo-profundo</code> now resolves to the Spanish node (2.0.7: a 404).</li><li><code>/es/node/1</code> now resolves to the Spanish alias (2.0.7: the English one).</li><li><code>/es/inicio</code>, the Spanish front page, now returns <code>isHomePath: true</code> (2.0.7: a 404).</li><li><code>/es/vieja-quiche</code>, a redirect saved in Spanish, now resolves to the Spanish node (2.0.7: a 404).</li><li>The same paths with a trailing slash give the same results.</li></ul>",
+            "format": "formatted",
+            "processed": "<p>I ran every path below through stock 2.0.7 and 2.1.0 on a fresh Drupal 11.5 site in English, Spanish and German. Here's what changed:</p><ul><li><code>/es/recetas/quiche-mediterraneo-profundo</code> now resolves to the Spanish node (2.0.7: a 404).</li><li><code>/es/node/1</code> now resolves to the Spanish alias (2.0.7: the English one).</li><li><code>/es/inicio</code>, the Spanish front page, now returns <code>isHomePath: true</code> (2.0.7: a 404).</li><li><code>/es/vieja-quiche</code>, a redirect saved in Spanish, now resolves to the Spanish node (2.0.7: a 404).</li><li>The same paths with a trailing slash give the same results.</li></ul>"
+        }
+    ]
+}
