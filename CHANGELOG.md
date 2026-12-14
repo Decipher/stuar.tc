@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.18.0] - 2026-12-15
+
+### Added
+
+- The Decoupled Router 2.1.0 post at
+  `/writing/decoupled-router-210-multilingual-paths-fully-decoupled-drupal-20261215`,
+  on 2.1.0 reading the language from the path it resolves, so prefixed aliases,
+  front pages and redirects return the right translation, and what to check
+  before updating
+- A Multilingual topic
+
 ## [1.17.1] - 2026-12-10
 
 ### Changed
