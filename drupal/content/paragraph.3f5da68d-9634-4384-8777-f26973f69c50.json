@@ -1,0 +1,65 @@
+{
+    "uuid": [
+        {
+            "value": "3f5da68d-9634-4384-8777-f26973f69c50"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "code",
+            "target_type": "paragraphs_type",
+            "target_uuid": "e3c6ec6e-d8b4-42fa-a788-41ab19196fc9"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-14T23:40:46+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "0bea1097-cc4e-459b-89c1-aff6ca3d49b6",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_code": [
+        {
+            "value": "{\n  \"resolved\": \"http:\/\/localhost:8000\/es\/recetas\/quiche-mediterraneo-profundo\",\n  \"isExternal\": false,\n  \"isHomePath\": false,\n  \"entity\": {\n    \"canonical\": \"http:\/\/localhost:8000\/es\/recetas\/quiche-mediterraneo-profundo\",\n    \"type\": \"node\",\n    \"bundle\": \"article\",\n    \"id\": \"1\",\n    \"uuid\": \"e18ca545-4fb4-4f0d-af9d-aa4b373b9471\",\n    \"langcode\": \"es\"\n  },\n  \"label\": \"Quiche mediterr\u00e1neo profundo\",\n  \"jsonapi\": {\n    \"individual\": \"http:\/\/localhost:8000\/es\/jsonapi\/node\/article\/e18ca545-4fb4-4f0d-af9d-aa4b373b9471\",\n    \"resourceName\": \"node--article\",\n    \"basePath\": \"\/es\/jsonapi\",\n    \"entryPoint\": \"http:\/\/localhost:8000\/es\/jsonapi\"\n  }\n}"
+        }
+    ],
+    "field_description": [],
+    "field_language": [
+        {
+            "value": "json"
+        }
+    ],
+    "field_title": [
+        {
+            "value": "GET \/router\/translate-path?path=\/es\/recetas\/quiche-mediterraneo-profundo"
+        }
+    ]
+}

@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "eb140068-6222-43e6-8ad0-919442f77b40"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-14T23:40:45+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "c074eced-d4a9-4747-a14f-eeadb2e28701",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p><a href=\"/admin/content/linky/26\">Decoupled Router</a> 2.1.0 uses the language prefix in the path you give it. Request <code>/es/recetas/quiche-mediterraneo-profundo</code> and you get the Spanish translation, its langcode and a JSON:API URL under <code>/es/jsonapi</code>, where 2.0.7 returned a 404 for the same path.</p>",
+            "format": "formatted",
+            "processed": "<p><a href=\"https://www.drupal.org/project/decoupled_router\">Decoupled Router</a> 2.1.0 uses the language prefix in the path you give it. Request <code>/es/recetas/quiche-mediterraneo-profundo</code> and you get the Spanish translation, its langcode and a JSON:API URL under <code>/es/jsonapi</code>, where 2.0.7 returned a 404 for the same path.</p>"
+        }
+    ]
+}

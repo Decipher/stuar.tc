@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "d4ffab98-2264-4870-b86f-c8b09112c92e"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-14T23:40:46+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "575888d3-af27-4f5c-a2c0-4b8212caf29e",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>If something breaks for you, open an issue in the <a href=\"\/admin\/content\/linky\/116\">Decoupled Router queue<\/a> and I will get it resolved promptly.<\/p>",
+            "format": "formatted",
+            "processed": "<p>If something breaks for you, open an issue in the <a href=\"https:\/\/www.drupal.org\/project\/issues\/decoupled_router\">Decoupled Router queue<\/a> and I will get it resolved promptly.<\/p>"
+        }
+    ]
+}

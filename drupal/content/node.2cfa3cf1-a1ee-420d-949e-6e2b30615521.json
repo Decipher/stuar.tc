@@ -1,0 +1,234 @@
+{
+    "uuid": [
+        {
+            "value": "2cfa3cf1-a1ee-420d-949e-6e2b30615521"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "article",
+            "target_type": "node_type",
+            "target_uuid": "099b71bc-a724-4c2b-aa00-039950b719ec"
+        }
+    ],
+    "revision_timestamp": [
+        {
+            "value": "2026-12-14T23:40:46+00:00"
+        }
+    ],
+    "revision_uid": [
+        {
+            "target_type": "user",
+            "target_uuid": "fb85df17-bbd5-4b75-890e-e010d6410ac0"
+        }
+    ],
+    "revision_log": [
+        {
+            "value": "Created new Article"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "uid": [
+        {
+            "target_type": "user",
+            "target_uuid": "fb85df17-bbd5-4b75-890e-e010d6410ac0"
+        }
+    ],
+    "title": [
+        {
+            "value": "Decoupled Router 2.1.0: multilingual paths for Fully Decoupled Drupal"
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-15T00:00:00+00:00"
+        }
+    ],
+    "changed": [
+        {
+            "value": "2026-12-14T23:40:46+00:00"
+        }
+    ],
+    "promote": [
+        {
+            "value": false
+        }
+    ],
+    "sticky": [
+        {
+            "value": false
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "path": [
+        {
+            "alias": "\/writing\/decoupled-router-210-multilingual-paths-fully-decoupled-drupal-20261215",
+            "langcode": "en"
+        }
+    ],
+    "content_translation_source": [
+        {
+            "value": "und"
+        }
+    ],
+    "content_translation_outdated": [
+        {
+            "value": false
+        }
+    ],
+    "field_article_category": [
+        {
+            "target_type": "taxonomy_term",
+            "target_uuid": "92f9d1b4-17a7-4c8a-b29b-d85a5fddc2e1"
+        },
+        {
+            "target_type": "taxonomy_term",
+            "target_uuid": "7e0d3d5c-d9a0-40e6-aa6c-7e8f7b457695"
+        }
+    ],
+    "field_article_type": [
+        {
+            "target_type": "taxonomy_term",
+            "target_uuid": "95c7fc60-bf15-4867-a0cf-bce941748e6e"
+        }
+    ],
+    "field_content": [
+        {
+            "target_type": "paragraph",
+            "target_uuid": "c074eced-d4a9-4747-a14f-eeadb2e28701"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "eb140068-6222-43e6-8ad0-919442f77b40"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "e4f3d2f5-10b7-4d11-a712-d82e604209f0"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "0bea1097-cc4e-459b-89c1-aff6ca3d49b6"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "b5117a9e-5414-486c-b07d-1e3ea4e0d065"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "3f5da68d-9634-4384-8777-f26973f69c50"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "7692a098-5597-452a-bd8a-cf97a31c92ed"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "5d18eb6c-4823-4ce6-9d0e-c184dc038239"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "6aeab859-5b0e-453e-8c2b-a04ffead34b2"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "24e14230-160e-4fb2-ab01-3a8900024fa5"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "1a044d4c-8509-485b-a92b-2d17efd160e4"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "14c6d798-42d2-4001-91da-904a4c74c189"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "33023ea5-857c-473a-97f4-1e0965b84ed3"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "c7def04f-878c-49f9-ac76-431d6c665d68"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "b6f58491-c396-4576-ac06-524a9a6e2e68"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "ef0fd6eb-3d68-4f34-b25c-8e60c71415db"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "575888d3-af27-4f5c-a2c0-4b8212caf29e"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "9625a782-8d23-4da0-9fa0-65f3a02b38b9"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "d4ffab98-2264-4870-b86f-c8b09112c92e"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "a9d2801e-abd5-44c0-8949-ac18606f5375"
+        }
+    ],
+    "field_description": [
+        {
+            "value": "Decoupled Router 2.1.0 uses the language prefix in the path you give it, so aliases, front pages and redirects behind a prefix return the right translation and a JSON:API URL in that language."
+        }
+    ],
+    "field_display_title": [
+        {
+            "value": "Decoupled Router 2.1.0: multilingual paths for Fully Decoupled Drupal"
+        }
+    ],
+    "field_feed_image": [
+        {
+            "value": false
+        }
+    ],
+    "field_image": [],
+    "field_meta_tags": [],
+    "field_published": [
+        {
+            "value": "2026-12-15T21:30:00+11:00"
+        }
+    ],
+    "field_related": [
+        {
+            "target_type": "node",
+            "target_uuid": "bbb1c94c-6d11-4612-a645-609a5df397a7"
+        }
+    ],
+    "field_topics": [
+        {
+            "target_type": "taxonomy_term",
+            "target_uuid": "b164b5fc-d56f-4b53-9060-1f3743bafcaa"
+        },
+        {
+            "target_type": "taxonomy_term",
+            "target_uuid": "acdf2966-5ee8-4c7e-b8d1-c8f5df2e6454"
+        }
+    ],
+    "field_video": []
+}

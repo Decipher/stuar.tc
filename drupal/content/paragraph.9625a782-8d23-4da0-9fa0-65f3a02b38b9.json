@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "9625a782-8d23-4da0-9fa0-65f3a02b38b9"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-14T23:40:46+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "575888d3-af27-4f5c-a2c0-4b8212caf29e",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>My thanks to Mateu Aguil\u00f3 Bosch for creating Decoupled Router, to Matt Glaman for his reviews and for steering the 2.1.0 decisions, and to Chandan Singh, whose <a href=\"\/admin\/content\/linky\/115\">merge request<\/a> became the fix. Thanks also to everyone who posted patches, tests and reports on <a href=\"\/admin\/content\/linky\/58\">#3111456<\/a>.<\/p>",
+            "format": "formatted",
+            "processed": "<p>My thanks to Mateu Aguil\u00f3 Bosch for creating Decoupled Router, to Matt Glaman for his reviews and for steering the 2.1.0 decisions, and to Chandan Singh, whose <a href=\"https:\/\/git.drupalcode.org\/project\/decoupled_router\/-\/merge_requests\/35\">merge request<\/a> became the fix. Thanks also to everyone who posted patches, tests and reports on <a href=\"https:\/\/www.drupal.org\/project\/decoupled_router\/issues\/3111456\">#3111456<\/a>.<\/p>"
+        }
+    ]
+}
