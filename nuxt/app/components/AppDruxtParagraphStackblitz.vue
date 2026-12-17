@@ -14,6 +14,13 @@ import type { Paragraph } from '~/utils/druxtParagraph'
 const props = defineProps<{ paragraph: Extract<Paragraph, { type: 'stackblitz' }> }>()
 
 const running = ref(false)
+const { track } = useStackblitzTracking()
+
+/** Load the embed, and record the run: it is the only sign a reader tried the demo. */
+function run() {
+  running.value = true
+  track('run', props.paragraph.url)
+}
 
 /**
  * The project URL with StackBlitz's embed and cross-origin isolation options added.
@@ -64,7 +71,7 @@ const embedUrl = computed(() => {
             icon="i-lucide-play"
             label="Run the demo"
             data-testid="stackblitz-run"
-            @click="running = true"
+            @click="run"
           />
           <UButton
             :to="paragraph.url"
@@ -75,6 +82,8 @@ const embedUrl = computed(() => {
             color="neutral"
             variant="outline"
             class="text-muted hover:border-inverted"
+            data-testid="stackblitz-open"
+            @click="track('open', paragraph.url, 'placeholder')"
           />
         </div>
       </div>
@@ -91,6 +100,7 @@ const embedUrl = computed(() => {
         variant="link"
         size="sm"
         data-testid="stackblitz-open-running"
+        @click="track('open', paragraph.url, 'running')"
       />
     </div>
     <!-- eslint-disable-next-line vue/no-v-html -->
