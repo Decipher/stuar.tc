@@ -1,4 +1,5 @@
 import { defineEventHandler, getQuery } from 'h3'
+import { setHeartbeatCacheHeaders } from '../utils/heartbeatCache'
 
 const GH_API = 'https://api.github.com'
 
@@ -29,6 +30,7 @@ export async function fetchRepoStars(repos: string[], token?: string): Promise<R
 }
 
 export default defineEventHandler(async (event) => {
+  setHeartbeatCacheHeaders(event)
   const repos = parseReposQuery(getQuery(event))
   return fetchRepoStars(repos, process.env.GITHUB_TOKEN || process.env.GH_TOKEN)
 })
