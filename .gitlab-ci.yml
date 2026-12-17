@@ -360,6 +360,11 @@ audit:seo:
     # "failed to open elf at /lib64/ld-linux-x86-64.so.2" under Rosetta).
     # CHROME_PATH is read by chrome-launcher (used by unlighthouse).
     - pnpm --dir nuxt exec playwright install --with-deps chromium
+    # Noto Sans gives Archivo's size-adjusted @nuxt/fonts fallback a font to
+    # adjust. Without it titles paint in DejaVu Sans and reflow when Archivo
+    # loads, a layout shift no reader sees that tipped post pages over the
+    # budget. Same step as the GitHub audit-seo job.
+    - apt-get install -y --no-install-recommends fonts-noto-core
     - export CHROME_PATH=$(find "$HOME/.cache/ms-playwright" -path "*/chrome-linux/chrome" -type f | head -1)
     - cd nuxt
     - pnpm exec serve -l 4000 dist &

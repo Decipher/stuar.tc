@@ -185,6 +185,14 @@ jobs:
       - name: Install Playwright Chromium
         run: pnpm --dir nuxt exec playwright install --with-deps chromium
 
+      # @nuxt/fonts gives Archivo size-adjusted local fallbacks (BlinkMacSystemFont,
+      # Segoe UI, Helvetica Neue, Arial, Noto Sans), and the runner has none of
+      # them. Post titles first painted in DejaVu Sans and reflowed when Archivo
+      # loaded, a layout shift no reader's device has, which put post pages
+      # either side of the performance budget from run to run.
+      - name: Install Noto Sans
+        run: sudo apt-get install -y --no-install-recommends fonts-noto-core
+
       # Exit codes are captured explicitly (rather than letting the step
       # fail outright) so the report-upload and PR-comment steps below still
       # run when a budget is breached — mirrors the GitLab audit:seo job,
