@@ -1,4 +1,5 @@
 import { defineEventHandler } from 'h3'
+import { setHeartbeatCacheHeaders } from '../utils/heartbeatCache'
 
 const GH_LOGIN = 'Decipher'
 
@@ -73,7 +74,8 @@ export async function fetchContributions(token?: string): Promise<{ events: Cont
   }
 }
 
-export default defineEventHandler(async () => {
+export default defineEventHandler(async (event) => {
+  setHeartbeatCacheHeaders(event)
   const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN
   return fetchContributions(token)
 })

@@ -113,4 +113,17 @@ describe('handler', () => {
     const headers = vi.mocked(fetch).mock.calls[0]?.[1]?.headers as Record<string, string>
     expect(headers?.Authorization).toBe('bearer fallback-token')
   })
+
+  it('sets CDN-cacheable headers', async () => {
+    vi.stubEnv('GITHUB_TOKEN', '')
+    vi.stubEnv('GH_TOKEN', '')
+    vi.mocked(fetch).mockResolvedValue({ ok: true, json: () => Promise.resolve({}) } as Response)
+    const event = makeEvent()
+
+    const { default: handler } = await import('../../server/api/contributions.get')
+    await handler(event)
+
+    expect(event.node.res.getHeader('cache-control')).toBe('public, max-age=60')
+    expect(event.node.res.getHeader('netlify-cdn-cache-control')).toBe('public, s-maxage=300, stale-while-revalidate=600')
+  })
 })

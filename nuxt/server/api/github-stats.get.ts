@@ -1,4 +1,5 @@
 import { defineEventHandler } from 'h3'
+import { setHeartbeatCacheHeaders } from '../utils/heartbeatCache'
 
 const SOURCES = [
   { type: 'users', name: 'Decipher', filter: 'type=owner' },
@@ -40,6 +41,7 @@ export async function fetchGitHubStats(token?: string): Promise<{ repos: number;
   return { repos, stars }
 }
 
-export default defineEventHandler(async () => {
+export default defineEventHandler(async (event) => {
+  setHeartbeatCacheHeaders(event)
   return fetchGitHubStats(process.env.GITHUB_TOKEN || process.env.GH_TOKEN)
 })
