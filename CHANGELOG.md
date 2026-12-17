@@ -7,6 +7,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.19.0] - 2026-12-18
+
+### Added
+
+- The Heartbeat groups GitHub activity into one row per PR or issue, at the
+  time of its latest event: "opened and merged PR" instead of two rows.
+  Reviews and comments after the last state change collapse to "reviewed" or
+  "commented on", so replying to a review bot's threads no longer fills the
+  feed, and an issue closed by a merged PR that names it in its title is left
+  to the PR's row
+- Visiting with `?internal=1` marks that browser's visits as internal traffic
+  in GA4, by setting `traffic_type`, until `?internal=0` clears it
+- The StackBlitz paragraph sends `stackblitz_run` when a reader runs the embed
+  and `stackblitz_open` when they open the project, with which link they used
+
+### Changed
+
+- The GitHub stats, contributions and repositories routes are cached at
+  Netlify's edge, like the Heartbeat routes, so most visits no longer call
+  GitHub's API
+- The Lighthouse audit installs Noto Sans, so text before the web font loads
+  is drawn in a font the fallback is sized for, as on readers' devices
+
+### Fixed
+
+- The DrupalCon cards on `/community` lay out as a grid again, instead of one
+  card per row
+- giscus loads the site's light and dark comment themes, which it fetches
+  cross-origin
+- Text no longer reflows when Archivo loads. The size-adjusted Noto Sans
+  fallback now matches the installed font by its full name, and semibold and
+  bold text get Noto Sans Bold, so posts stop shifting by a line per paragraph
+  on Linux and in the Lighthouse audit
+
 ## [1.18.0] - 2026-12-15
 
 ### Added
