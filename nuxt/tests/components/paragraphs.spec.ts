@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest'
-import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { mountSuspended, mockNuxtImport } from '@nuxt/test-utils/runtime'
 import type { Paragraph } from '~/utils/druxtParagraph'
 import AppDruxtParagraph from '~/components/AppDruxtParagraph.vue'
 import AppDruxtParagraphCard from '~/components/AppDruxtParagraphCard.vue'
@@ -12,6 +12,9 @@ import AppDruxtParagraphRepository from '~/components/AppDruxtParagraphRepositor
 import AppDruxtParagraphSection from '~/components/AppDruxtParagraphSection.vue'
 import AppDruxtParagraphStackblitz from '~/components/AppDruxtParagraphStackblitz.vue'
 import AppDruxtParagraphTextFormatted from '~/components/AppDruxtParagraphTextFormatted.vue'
+
+const { trackStackblitz } = vi.hoisted(() => ({ trackStackblitz: vi.fn() }))
+mockNuxtImport('useStackblitzTracking', () => () => ({ track: trackStackblitz }))
 
 describe('AppDruxtParagraph', () => {
   it('dispatches to the renderer matching the paragraph type', async () => {
@@ -406,6 +409,34 @@ describe('AppDruxtParagraphStackblitz', () => {
     expect(open.attributes('href')).toBe(paragraph.url)
     expect(open.attributes('target')).toBe('_blank')
     expect(open.attributes('rel')).toBe('noopener')
+  })
+
+  describe('tracking', () => {
+    beforeEach(() => trackStackblitz.mockClear())
+
+    it('records nothing until the reader acts', async () => {
+      await mountSuspended(AppDruxtParagraphStackblitz, { props: { paragraph } })
+      expect(trackStackblitz).not.toHaveBeenCalled()
+    })
+
+    it('records a run when Run is pressed', async () => {
+      const wrapper = await mountSuspended(AppDruxtParagraphStackblitz, { props: { paragraph } })
+      await wrapper.find('[data-testid="stackblitz-run"]').trigger('click')
+      expect(trackStackblitz).toHaveBeenCalledExactlyOnceWith('run', paragraph.url)
+    })
+
+    it('records an open from the placeholder', async () => {
+      const wrapper = await mountSuspended(AppDruxtParagraphStackblitz, { props: { paragraph } })
+      await wrapper.find('[data-testid="stackblitz-open"]').trigger('click')
+      expect(trackStackblitz).toHaveBeenCalledExactlyOnceWith('open', paragraph.url, 'placeholder')
+    })
+
+    it('records an open from beside the running frame', async () => {
+      const wrapper = await mountSuspended(AppDruxtParagraphStackblitz, { props: { paragraph } })
+      await wrapper.find('[data-testid="stackblitz-run"]').trigger('click')
+      await wrapper.find('[data-testid="stackblitz-open-running"]').trigger('click')
+      expect(trackStackblitz).toHaveBeenLastCalledWith('open', paragraph.url, 'running')
+    })
   })
 
   it('keeps a view the author put in the URL', async () => {
