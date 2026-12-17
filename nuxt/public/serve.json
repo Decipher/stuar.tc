@@ -23,6 +23,10 @@
     {
       "source": "/llms-full.txt",
       "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }]
+    },
+    {
+      "source": "/giscus-theme-*.css",
+      "headers": [{ "key": "Access-Control-Allow-Origin", "value": "https://giscus.app" }]
     }
   ]
 }
