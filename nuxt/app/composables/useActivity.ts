@@ -222,6 +222,18 @@ function ghItem(event: GHEvent): { kind: 'PR' | 'issue'; number: number } | null
 }
 
 /**
+ * Describes an event that is not a state change, for the end of a row's verb.
+ *
+ * @param event - A trimmed GitHub event about a PR or issue.
+ * @returns "reviewed", "commented on", or the event's own action ("assigned").
+ */
+function trailingWord(event: GHEvent): string {
+  if (event.type === 'PullRequestReviewEvent' || event.type === 'PullRequestReviewCommentEvent') return 'reviewed'
+  if (event.type === 'IssueCommentEvent') return 'commented on'
+  return event.payload.action ?? 'updated'
+}
+
+/**
  * Joins words as prose: "opened", "opened and merged", "opened, closed and reopened".
  *
  * @param words - The words, in order.
@@ -243,7 +255,8 @@ function joinWords(words: string[]): string {
  *   merged PR");
  * - reviews and comments collapse to one word, "reviewed" or "commented on",
  *   shown only when they came after the last state change ("opened and
- *   reviewed PR") or there was no state change ("reviewed PR");
+ *   reviewed PR") or there was no state change ("reviewed PR"); other
+ *   actions there (assigned, unlabeled) name themselves ("unlabeled issue");
  * - an issue's close is dropped when a PR merged in the same repo names it
  *   in its title (`fix(#1135): ...`), since the PR's row already says so.
  *
@@ -296,11 +309,15 @@ export function groupGHEvents(events: GHEvent[]): GHRow[] {
     for (const e of group.filter(isLifecycle)) {
       if (actions.at(-1) !== e.payload.action) actions.push(e.payload.action!)
     }
-    // The row sits at the newest event's time, so when that was a review or a
-    // comment after the last state change, say so: "opened and reviewed PR".
+    // The row sits at the newest event's time, so say what happened after the
+    // last state change: "opened and reviewed PR". A review outranks a
+    // comment, and anything else (assigned, unlabeled) names its own action.
     const lastLifecycle = group.findLastIndex(isLifecycle)
     const after = group.slice(lastLifecycle + 1)
-    if (after.length) actions.push(after.some(e => e.type === 'PullRequestReviewEvent' || e.type === 'PullRequestReviewCommentEvent') ? 'reviewed' : 'commented on')
+    if (after.length) {
+      const words = after.map(trailingWord)
+      actions.push(['reviewed', 'commented on'].find(w => words.includes(w)) ?? words.at(-1)!)
+    }
     const verb = `${joinWords(actions)} ${item.kind}`
     const title = [...group].reverse().map(e => e.payload.pull_request?.title ?? e.payload.issue?.title).find(Boolean)
     const base = `https://github.com/${newest.repo.name}`

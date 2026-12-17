@@ -429,6 +429,30 @@ describe('groupGHEvents', () => {
     expect(rows[1]!.rest).not.toContain('#8')
   })
 
+  it('names an action that is neither a comment nor a review', () => {
+    const rows = groupGHEvents([issue(12, 'unlabeled', '2026-12-17T01:00:00Z')])
+    expect(rows[0]!.verb).toBe('unlabeled issue')
+  })
+
+  it('names the latest other action after a state change, but lets a comment outrank it', () => {
+    const rows = groupGHEvents([
+      pr(13, 'opened', '2026-12-17T01:00:00Z'),
+      pr(13, 'labeled', '2026-12-17T02:00:00Z'),
+      pr(13, 'assigned', '2026-12-17T03:00:00Z'),
+      issue(14, 'opened', '2026-12-17T01:00:00Z'),
+      issue(14, 'assigned', '2026-12-17T02:00:00Z'),
+      { type: 'IssueCommentEvent', repo, created_at: '2026-12-17T03:00:00Z', payload: { action: 'created', issue: { number: 14 } } },
+    ])
+    expect(rows.map(r => r.verb)).toEqual(['opened and assigned PR', 'opened and commented on issue'])
+  })
+
+  it('says "updated" for an event with no action', () => {
+    const rows = groupGHEvents([
+      { type: 'PullRequestEvent', repo, created_at: '2026-12-17T01:00:00Z', payload: { pull_request: { number: 15 } } },
+    ])
+    expect(rows[0]!.verb).toBe('updated PR')
+  })
+
   it('says a repeated action once', () => {
     const rows = groupGHEvents([
       issue(9, 'closed', '2026-12-17T01:00:00Z'),
