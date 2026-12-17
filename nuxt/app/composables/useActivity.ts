@@ -1,6 +1,6 @@
 import type { Activity } from '~/data/activity'
 import type { DevNullPost } from '~~/server/api/activity-devnull.get'
-import { isHeartbeatGHEvent } from '#shared/utils/heartbeat'
+import { GH_PR_EVENT_TYPES, isHeartbeatGHEvent } from '#shared/utils/heartbeat'
 
 export type { DevNullPost }
 
@@ -194,6 +194,129 @@ export function getGHHref(event: GHEvent): string {
   }
 }
 
+/** One Heartbeat row built from one or more GitHub events. */
+export interface GHRow {
+  /** Time of the newest event in the row, in ms. */
+  ts: number
+  repo: string
+  verb: string
+  rest: string
+  href: string
+}
+
+/** PR and issue actions that change state, as opposed to reviews and comments. */
+const LIFECYCLE_ACTIONS = new Set(['opened', 'closed', 'merged', 'reopened'])
+
+/**
+ * Identifies the PR or issue a GitHub event is about.
+ *
+ * @param event - A trimmed GitHub event.
+ * @returns `{ kind, number }`, or `null` for events about neither.
+ */
+function ghItem(event: GHEvent): { kind: 'PR' | 'issue'; number: number } | null {
+  const p = event.payload
+  if (GH_PR_EVENT_TYPES.has(event.type)) return p.pull_request?.number ? { kind: 'PR', number: p.pull_request.number } : null
+  if (event.type === 'IssuesEvent' && p.issue?.number) return { kind: 'issue', number: p.issue.number }
+  if (event.type === 'IssueCommentEvent' && p.issue?.number) return { kind: p.issue.pull_request ? 'PR' : 'issue', number: p.issue.number }
+  return null
+}
+
+/**
+ * Joins words as prose: "opened", "opened and merged", "opened, closed and reopened".
+ *
+ * @param words - The words, in order.
+ * @returns The joined phrase.
+ */
+function joinWords(words: string[]): string {
+  if (words.length < 2) return words[0] ?? ''
+  return `${words.slice(0, -1).join(', ')} and ${words.at(-1)}`
+}
+
+/**
+ * Groups GitHub events into Heartbeat rows, one per PR or issue.
+ *
+ * A PR's opening, merge, reviews and review replies used to be a row each,
+ * and replying to a review bot's threads alone could fill the feed. Now:
+ *
+ * - every event about the same PR or issue becomes one row, at the time of
+ *   the newest, whose verb lists the state changes in order ("opened and
+ *   merged PR");
+ * - reviews and comments collapse to one word, "reviewed" or "commented on",
+ *   shown only when they came after the last state change ("opened and
+ *   reviewed PR") or there was no state change ("reviewed PR");
+ * - an issue's close is dropped when a PR merged in the same repo names it
+ *   in its title (`fix(#1135): ...`), since the PR's row already says so.
+ *
+ * Events about neither a PR nor an issue (releases, stars) stay a row each.
+ *
+ * @param events - Trimmed GitHub events, in any order.
+ * @returns Rows, newest first.
+ */
+export function groupGHEvents(events: GHEvent[]): GHRow[] {
+  const shown = events.filter(isHeartbeatGHEvent)
+
+  // A PR's title may arrive on any of its events (the route looks titles up
+  // for only some), so gather them before checking which merges name issues.
+  const prTitles = new Map<string, string>()
+  const mergedPRs: GHEvent[] = []
+  for (const e of shown) {
+    const n = e.payload.pull_request?.number
+    if (!n || !GH_PR_EVENT_TYPES.has(e.type)) continue
+    if (e.payload.pull_request?.title) prTitles.set(`${e.repo.name}#${n}`, e.payload.pull_request.title)
+    if (e.type === 'PullRequestEvent' && e.payload.action === 'merged') mergedPRs.push(e)
+  }
+  const closedByPR = new Set<string>()
+  for (const e of mergedPRs) {
+    const title = prTitles.get(`${e.repo.name}#${e.payload.pull_request!.number}`) ?? ''
+    for (const m of title.matchAll(/#(\d+)/g)) closedByPR.add(`${e.repo.name}#issue${m[1]}`)
+  }
+
+  const groups = new Map<string, { item: { kind: 'PR' | 'issue'; number: number }; events: GHEvent[] }>()
+  const rows: GHRow[] = []
+  for (const e of shown) {
+    const ts = new Date(e.created_at).getTime()
+    if (Number.isNaN(ts)) continue
+    const item = ghItem(e)
+    if (!item) {
+      rows.push({ ts, repo: e.repo.name, ...formatGHAction(e), href: getGHHref(e) })
+      continue
+    }
+    const key = `${e.repo.name}#${item.kind === 'PR' ? 'pr' : 'issue'}${item.number}`
+    if (e.type === 'IssuesEvent' && e.payload.action === 'closed' && closedByPR.has(key)) continue
+    const group = groups.get(key) ?? { item, events: [] }
+    group.events.push(e)
+    groups.set(key, group)
+  }
+
+  for (const { item, events: group } of groups.values()) {
+    group.sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime())
+    const newest = group.at(-1)!
+    const actions: string[] = []
+    for (const e of group) {
+      const action = e.payload.action
+      if ((e.type === 'PullRequestEvent' || e.type === 'IssuesEvent') && action && LIFECYCLE_ACTIONS.has(action) && actions.at(-1) !== action) actions.push(action)
+    }
+    // The row sits at the newest event's time, so when that was a review or a
+    // comment after the last state change, say so: "opened and reviewed PR".
+    const isLifecycle = (e: GHEvent) => (e.type === 'PullRequestEvent' || e.type === 'IssuesEvent') && LIFECYCLE_ACTIONS.has(e.payload.action ?? '')
+    const lastLifecycle = group.findLastIndex(isLifecycle)
+    const after = group.slice(lastLifecycle + 1)
+    if (after.length) actions.push(after.some(e => e.type === 'PullRequestReviewEvent' || e.type === 'PullRequestReviewCommentEvent') ? 'reviewed' : 'commented on')
+    const verb = `${joinWords(actions)} ${item.kind}`
+    const title = [...group].reverse().map(e => e.payload.pull_request?.title ?? e.payload.issue?.title).find(Boolean)
+    const base = `https://github.com/${newest.repo.name}`
+    rows.push({
+      ts: new Date(newest.created_at).getTime(),
+      repo: newest.repo.name,
+      verb,
+      rest: withTitle(`#${item.number}`, title),
+      href: `${base}/${item.kind === 'PR' ? 'pull' : 'issues'}/${item.number}`,
+    })
+  }
+
+  return rows.sort((a, b) => b.ts - a.ts)
+}
+
 export function extractDrupalProject(url: string): string {
   const match = url.match(/\/project\/([^/]+)\//)
   return match ? `drupal/${match[1]}` : 'drupal.org'
@@ -253,14 +376,8 @@ export function mergeActivity(
     items.push({ ts, at, when: formatShortDate(at), ...row })
   }
 
-  for (const event of ghEvents ?? []) {
-    if (!isHeartbeatGHEvent(event)) continue
-    push(new Date(event.created_at).getTime(), {
-      repo: event.repo.name,
-      ...formatGHAction(event),
-      source: 'GH',
-      href: getGHHref(event),
-    })
+  for (const { ts, ...row } of groupGHEvents(ghEvents ?? [])) {
+    push(ts, { ...row, source: 'GH' })
   }
 
   for (const comment of drupalComments?.list ?? []) {

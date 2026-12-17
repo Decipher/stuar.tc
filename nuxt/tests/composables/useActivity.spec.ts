@@ -7,6 +7,7 @@ import {
   formatAge,
   formatShortDate,
   formatGHAction,
+  groupGHEvents,
   withTitle,
   getGHHref,
   extractDrupalProject,
@@ -315,6 +316,119 @@ describe('parseDrupalRelease', () => {
 })
 
 // --- mergeActivity ---
+
+describe('groupGHEvents', () => {
+  const repo = { name: 'druxt/druxt.js' }
+  const pr = (n: number, action: string, at: string, title?: string) =>
+    ({ type: 'PullRequestEvent', repo, created_at: at, payload: { action, pull_request: { number: n, title } } })
+  const issue = (n: number, action: string, at: string, title?: string) =>
+    ({ type: 'IssuesEvent', repo, created_at: at, payload: { action, issue: { number: n, title } } })
+
+  it('collapses a PR\'s lifecycle into one row, in order, at its latest time', () => {
+    const rows = groupGHEvents([
+      pr(240, 'merged', '2026-12-17T07:04:00Z'),
+      pr(240, 'opened', '2026-12-17T06:48:00Z', 'fix(nuxt): grid'),
+    ])
+    expect(rows).toHaveLength(1)
+    expect(rows[0]).toMatchObject({
+      verb: 'opened and merged PR',
+      rest: '#240 · fix(nuxt): grid',
+      href: 'https://github.com/druxt/druxt.js/pull/240',
+      ts: new Date('2026-12-17T07:04:00Z').getTime(),
+    })
+  })
+
+  it('folds review and comment events into the PR\'s row', () => {
+    const rows = groupGHEvents([
+      pr(97, 'opened', '2026-12-17T01:00:00Z', 'fix(engine): omissions'),
+      { type: 'PullRequestReviewCommentEvent', repo, created_at: '2026-12-17T03:00:00Z', payload: { action: 'created', pull_request: { number: 97 } } },
+      { type: 'PullRequestReviewEvent', repo, created_at: '2026-12-17T03:10:00Z', payload: { action: 'created', pull_request: { number: 97 } } },
+      { type: 'IssueCommentEvent', repo, created_at: '2026-12-17T03:20:00Z', payload: { action: 'created', issue: { number: 97, pull_request: true } } },
+      pr(97, 'merged', '2026-12-17T04:00:00Z'),
+    ])
+    expect(rows).toHaveLength(1)
+    expect(rows[0]!.verb).toBe('opened and merged PR')
+  })
+
+  it('names review activity that came after the last state change', () => {
+    const rows = groupGHEvents([
+      pr(1132, 'opened', '2026-12-17T03:00:00Z', 'fix(#1131): languages'),
+      { type: 'PullRequestReviewEvent', repo, created_at: '2026-12-17T08:32:00Z', payload: { action: 'created', pull_request: { number: 1132 } } },
+    ])
+    expect(rows[0]).toMatchObject({ verb: 'opened and reviewed PR', ts: new Date('2026-12-17T08:32:00Z').getTime() })
+  })
+
+  it('names a comment after an issue was opened', () => {
+    const rows = groupGHEvents([
+      issue(3, 'opened', '2026-12-17T01:00:00Z'),
+      { type: 'IssueCommentEvent', repo, created_at: '2026-12-17T02:00:00Z', payload: { action: 'created', issue: { number: 3 } } },
+    ])
+    expect(rows[0]!.verb).toBe('opened and commented on issue')
+  })
+
+  it('shows a PR with only review activity once', () => {
+    const rows = groupGHEvents([
+      { type: 'PullRequestReviewCommentEvent', repo, created_at: '2026-12-17T03:00:00Z', payload: { action: 'created', pull_request: { number: 1066, title: 'fix(#1065): prefix' } } },
+      { type: 'PullRequestReviewCommentEvent', repo, created_at: '2026-12-17T03:05:00Z', payload: { action: 'created', pull_request: { number: 1066 } } },
+      { type: 'PullRequestReviewEvent', repo, created_at: '2026-12-17T03:06:00Z', payload: { action: 'created', pull_request: { number: 1066 } } },
+    ])
+    expect(rows).toHaveLength(1)
+    expect(rows[0]).toMatchObject({ verb: 'reviewed PR', rest: '#1066 · fix(#1065): prefix' })
+  })
+
+  it('shows repeated comments on an issue once', () => {
+    const comment = (at: string) => ({ type: 'IssueCommentEvent', repo, created_at: at, payload: { action: 'created', issue: { number: 1060 } } })
+    const rows = groupGHEvents([comment('2026-12-17T08:35:00Z'), comment('2026-12-17T08:36:00Z')])
+    expect(rows).toHaveLength(1)
+    expect(rows[0]!.verb).toBe('commented on issue')
+  })
+
+  it('drops an issue\'s close when a merged PR in the same repo references it', () => {
+    const rows = groupGHEvents([
+      issue(1133, 'opened', '2026-12-17T06:33:00Z', 'Run the suites on alpha.5'),
+      pr(1134, 'opened', '2026-12-17T06:34:00Z', 'test(#1133): run the suites'),
+      pr(1134, 'merged', '2026-12-17T07:25:00Z'),
+      issue(1133, 'closed', '2026-12-17T07:25:00Z'),
+    ])
+    expect(rows.map(r => `${r.verb} ${r.rest.split(' ')[0]}`)).toEqual(['opened and merged PR #1134', 'opened issue #1133'])
+  })
+
+  it('keeps an issue\'s close when no merged PR references it', () => {
+    const rows = groupGHEvents([
+      issue(5, 'closed', '2026-12-17T07:25:00Z'),
+      pr(6, 'merged', '2026-12-17T07:25:00Z', 'fix: something else (#7)'),
+      { type: 'IssuesEvent', repo: { name: 'other/repo' }, created_at: '2026-12-17T07:25:00Z', payload: { action: 'closed', issue: { number: 7 } } },
+    ])
+    expect(rows.map(r => r.verb)).toContain('closed issue')
+    expect(rows.filter(r => r.verb === 'closed issue')).toHaveLength(2)
+  })
+
+  it('keeps the same number in different repos apart', () => {
+    const rows = groupGHEvents([
+      pr(1, 'opened', '2026-12-17T01:00:00Z'),
+      { type: 'PullRequestEvent', repo: { name: 'other/repo' }, created_at: '2026-12-17T02:00:00Z', payload: { action: 'opened', pull_request: { number: 1 } } },
+    ])
+    expect(rows).toHaveLength(2)
+  })
+
+  it('joins three lifecycle actions with commas', () => {
+    const rows = groupGHEvents([
+      issue(9, 'opened', '2026-12-17T01:00:00Z'),
+      issue(9, 'closed', '2026-12-17T02:00:00Z'),
+      issue(9, 'reopened', '2026-12-17T03:00:00Z'),
+    ])
+    expect(rows[0]!.verb).toBe('opened, closed and reopened issue')
+  })
+
+  it('passes events that are not about a PR or issue through one row each, newest first', () => {
+    const rows = groupGHEvents([
+      { type: 'ReleaseEvent', repo, created_at: '2026-12-17T01:00:00Z', payload: { action: 'published', release: { tag_name: 'v0.26.0' } } },
+      { type: 'WatchEvent', repo, created_at: '2026-12-17T02:00:00Z', payload: { action: 'started' } },
+      { type: 'PushEvent', repo, created_at: '2026-12-17T03:00:00Z', payload: {} },
+    ])
+    expect(rows.map(r => r.verb)).toEqual(['starred', 'released'])
+  })
+})
 
 describe('mergeActivity', () => {
   beforeEach(() => vi.useFakeTimers())
