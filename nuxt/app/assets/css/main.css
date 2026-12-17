@@ -2,4 +2,5 @@
 @import "@nuxt/ui";
 @import "@stuartclark/ui/theme";
 @import "./code.css";
+@import "./font-fallbacks.css";
 @plugin "@tailwindcss/typography";

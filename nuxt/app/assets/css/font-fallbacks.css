@@ -1,0 +1,47 @@
+/*
+ * Size-adjusted Noto Sans stand-ins for Archivo, shown until the web font
+ * loads.
+ *
+ * @nuxt/fonts generates a face with this family name, but sources it from
+ * local("Noto Sans") only. Chrome matches local() against a font's full name
+ * or PostScript name, which for the installed font are "Noto Sans Regular"
+ * and "NotoSans-Regular", so on Linux and in CI the generated face never
+ * matches. Text then falls through to unadjusted Noto Sans, wraps a line
+ * longer than Archivo, and shifts the page when Archivo arrives.
+ *
+ * These faces repeat the family name with sources that do match, and add
+ * Noto Sans Bold for semibold and bold text, which otherwise gets a
+ * synthetic bold that is narrower than Archivo's. Each size-adjust is the
+ * ratio of Archivo's width to Noto's on post body text, measured in Chrome
+ * per weight; the ascent and descent overrides are Archivo's (0.878 and
+ * 0.21 em) divided by it, so line heights do not change.
+ */
+@font-face {
+  font-family: "Archivo Fallback: Noto Sans";
+  font-weight: 400;
+  src: local("Noto Sans"), local("Noto Sans Regular"), local("NotoSans-Regular");
+  size-adjust: 92.117%;
+  ascent-override: 95.3136%;
+  descent-override: 22.7971%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Archivo Fallback: Noto Sans";
+  font-weight: 600;
+  src: local("Noto Sans Bold"), local("NotoSans-Bold");
+  size-adjust: 89.605%;
+  ascent-override: 97.9856%;
+  descent-override: 23.4362%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Archivo Fallback: Noto Sans";
+  font-weight: 700;
+  src: local("Noto Sans Bold"), local("NotoSans-Bold");
+  size-adjust: 92.763%;
+  ascent-override: 94.6498%;
+  descent-override: 22.6383%;
+  line-gap-override: 0%;
+}
