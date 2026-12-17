@@ -95,6 +95,13 @@ export default defineNuxtConfig({
     '/blog.xml': { headers: { 'content-type': 'application/rss+xml; charset=utf-8' } },
     '/planet-drupal.xml': { headers: { 'content-type': 'application/rss+xml; charset=utf-8' } },
     '/llms.txt': { headers: { 'content-type': 'text/plain; charset=utf-8' } },
+
+    // AppGiscusComments points giscus at these stylesheets. Giscus fetches
+    // them from its own iframe on giscus.app, so without this header the
+    // browser blocks them as cross-origin and comments fall back to giscus's
+    // default theme. public/serve.json carries the same rule for local tests.
+    '/giscus-theme-light.css': { headers: { 'access-control-allow-origin': 'https://giscus.app' } },
+    '/giscus-theme-dark.css': { headers: { 'access-control-allow-origin': 'https://giscus.app' } },
     '/llms-full.txt': { headers: { 'content-type': 'text/plain; charset=utf-8' } },
 
     // /blog.xml is the real feed and the only one advertised in <head>, but
