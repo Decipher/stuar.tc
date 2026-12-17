@@ -205,7 +205,7 @@ export interface GHRow {
 }
 
 /** PR and issue actions that change state, as opposed to reviews and comments. */
-const LIFECYCLE_ACTIONS = new Set(['opened', 'closed', 'merged', 'reopened'])
+const LIFECYCLE_ACTIONS: ReadonlySet<string | undefined> = new Set(['opened', 'closed', 'merged', 'reopened'])
 
 /**
  * Identifies the PR or issue a GitHub event is about.
@@ -228,7 +228,7 @@ function ghItem(event: GHEvent): { kind: 'PR' | 'issue'; number: number } | null
  * @returns The joined phrase.
  */
 function joinWords(words: string[]): string {
-  if (words.length < 2) return words[0] ?? ''
+  if (words.length < 2) return words.join('')
   return `${words.slice(0, -1).join(', ')} and ${words.at(-1)}`
 }
 
@@ -291,14 +291,13 @@ export function groupGHEvents(events: GHEvent[]): GHRow[] {
   for (const { item, events: group } of groups.values()) {
     group.sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime())
     const newest = group.at(-1)!
+    const isLifecycle = (e: GHEvent) => (e.type === 'PullRequestEvent' || e.type === 'IssuesEvent') && LIFECYCLE_ACTIONS.has(e.payload.action)
     const actions: string[] = []
-    for (const e of group) {
-      const action = e.payload.action
-      if ((e.type === 'PullRequestEvent' || e.type === 'IssuesEvent') && action && LIFECYCLE_ACTIONS.has(action) && actions.at(-1) !== action) actions.push(action)
+    for (const e of group.filter(isLifecycle)) {
+      if (actions.at(-1) !== e.payload.action) actions.push(e.payload.action!)
     }
     // The row sits at the newest event's time, so when that was a review or a
     // comment after the last state change, say so: "opened and reviewed PR".
-    const isLifecycle = (e: GHEvent) => (e.type === 'PullRequestEvent' || e.type === 'IssuesEvent') && LIFECYCLE_ACTIONS.has(e.payload.action ?? '')
     const lastLifecycle = group.findLastIndex(isLifecycle)
     const after = group.slice(lastLifecycle + 1)
     if (after.length) actions.push(after.some(e => e.type === 'PullRequestReviewEvent' || e.type === 'PullRequestReviewCommentEvent') ? 'reviewed' : 'commented on')

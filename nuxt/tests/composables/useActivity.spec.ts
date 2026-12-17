@@ -411,6 +411,32 @@ describe('groupGHEvents', () => {
     expect(rows).toHaveLength(2)
   })
 
+  it('keeps an issue closed when the merged PR has no known title', () => {
+    const rows = groupGHEvents([
+      issue(5, 'closed', '2026-12-17T07:25:00Z'),
+      pr(6, 'merged', '2026-12-17T07:25:00Z'),
+    ])
+    expect(rows.map(r => r.verb).sort()).toEqual(['closed issue', 'merged PR'])
+  })
+
+  it('gives a PR event without a number a row of its own', () => {
+    const rows = groupGHEvents([
+      { type: 'PullRequestEvent', repo, created_at: '2026-12-17T01:00:00Z', payload: { action: 'opened', pull_request: {} } },
+      pr(8, 'opened', '2026-12-17T02:00:00Z'),
+    ])
+    expect(rows).toHaveLength(2)
+    expect(rows[0]!.href).toBe('https://github.com/druxt/druxt.js/pull/8')
+    expect(rows[1]!.rest).not.toContain('#8')
+  })
+
+  it('says a repeated action once', () => {
+    const rows = groupGHEvents([
+      issue(9, 'closed', '2026-12-17T01:00:00Z'),
+      issue(9, 'closed', '2026-12-17T02:00:00Z'),
+    ])
+    expect(rows[0]!.verb).toBe('closed issue')
+  })
+
   it('joins three lifecycle actions with commas', () => {
     const rows = groupGHEvents([
       issue(9, 'opened', '2026-12-17T01:00:00Z'),
