@@ -230,6 +230,14 @@ test.describe('Meta fundamentals — JSON-LD, manifest, sitemap, robots', () => 
     expect(await res.text()).toContain('<rss version="2.0"')
   })
 
+  for (const mode of ['light', 'dark']) {
+    test(`/giscus-theme-${mode}.css can be loaded by the giscus iframe`, async ({ request }) => {
+      const res = await request.get(`/giscus-theme-${mode}.css`, { headers: { Origin: 'https://giscus.app' } })
+      expect(res.ok()).toBe(true)
+      expect(res.headers()['access-control-allow-origin']).toBe('https://giscus.app')
+    })
+  }
+
   test('/planet-drupal.xml resolves (200, application/rss+xml)', async ({ request, baseURL }) => {
     expect(baseURL).toBeTruthy()
     const res = await request.get('/planet-drupal.xml')
