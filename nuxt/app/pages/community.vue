@@ -48,9 +48,7 @@ useSeoMeta({
         >drupal.org/u/Deciphered →</a>
       </div>
       <SCEyebrow class="mb-5">// 10 events, 2011–2021 · member since 2006</SCEyebrow>
-      <div class="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-2.5">
-        <AppDrupalConList />
-      </div>
+      <AppDrupalConList />
     </section>
 
     <!-- Organising & training -->

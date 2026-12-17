@@ -7,7 +7,7 @@ const items = computed(() => liveDrupalCons.value.length ? liveDrupalCons.value 
 </script>
 
 <template>
-  <div ref="target">
+  <div ref="target" class="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-2.5">
     <SCDrupalConCard
       v-for="dc in items"
       :key="`${dc.year}-${dc.city}`"

@@ -319,6 +319,17 @@ describe('AppDrupalConList', () => {
     const wrapper = await mountSuspended(AppDrupalConList)
     expect(wrapper.findAllComponents({ name: 'SCDrupalConCard' }).length).toBe(1)
   })
+
+  // The lazy-refresh ref needs a wrapper element. When the grid lived on the
+  // page instead, that wrapper became the grid's only item: every card
+  // stacked in one 150px column and its h-full stretched it to the height of
+  // the whole list.
+  it('is itself the grid, so each card is a grid item', async () => {
+    const wrapper = await mountSuspended(AppDrupalConList)
+    expect(wrapper.element.classList.contains('grid')).toBe(true)
+    const card = wrapper.findComponent({ name: 'SCDrupalConCard' })
+    expect(card.element.parentElement).toBe(wrapper.element)
+  })
 })
 
 describe('AppOSSProfiles', () => {
