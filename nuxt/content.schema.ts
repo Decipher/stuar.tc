@@ -106,6 +106,14 @@ const paragraphSchema: z.ZodTypeAny = z.lazy(() =>
       // options, so the same URL also works as the "open in a new tab" link.
       url: z.string().regex(/^https:\/\/stackblitz\.com\//, 'url must be a https://stackblitz.com/ project URL'),
       caption: z.string().optional(),
+      // A picture of the running demo, shown behind the click-to-load
+      // placeholder. It is the site's own file, so it costs no request to
+      // StackBlitz. It carries no alt text: the title names the demo.
+      poster: z.object({
+        src: z.string().regex(/^\/images\//, 'poster.src must be a file under /images/'),
+        width: z.number().int().positive().optional(),
+        height: z.number().int().positive().optional(),
+      }).optional(),
     }),
   ]),
 )

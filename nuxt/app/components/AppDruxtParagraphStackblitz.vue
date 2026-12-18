@@ -8,6 +8,10 @@
  * a post. Until then a placeholder of the same size holds the space, so the
  * layout doesn't shift when the frame arrives. The "open" link works without
  * JavaScript, and is the better choice on a phone.
+ *
+ * A paragraph with a poster shows it behind the placeholder, under a veil,
+ * with the title and buttons on a card over it. The poster is the site's own
+ * file, so it still asks StackBlitz for nothing.
  */
 import type { Paragraph } from '~/utils/druxtParagraph'
 
@@ -56,35 +60,55 @@ const embedUrl = computed(() => {
       />
       <div
         v-else
-        class="flex size-full flex-col items-center justify-center gap-4 px-6 text-center"
+        class="relative flex size-full items-center justify-center px-6"
         data-testid="stackblitz-placeholder"
       >
-        <UIcon name="i-simple-icons-stackblitz" class="size-10 text-primary" aria-hidden="true" />
-        <p class="text-lg font-semibold text-highlighted">
-          {{ paragraph.title }}
-        </p>
-        <p class="max-w-md text-sm text-muted">
-          Runs in your browser on StackBlitz, with nothing to install. It loads only when you press Run.
-        </p>
-        <div class="flex flex-wrap justify-center gap-2.5">
-          <UButton
-            icon="i-lucide-play"
-            label="Run the demo"
-            data-testid="stackblitz-run"
-            @click="run"
-          />
-          <UButton
-            :to="paragraph.url"
-            target="_blank"
-            rel="noopener"
-            icon="i-lucide-external-link"
-            label="Open on StackBlitz ↗"
-            color="neutral"
-            variant="outline"
-            class="text-muted hover:border-inverted"
-            data-testid="stackblitz-open"
-            @click="track('open', paragraph.url, 'placeholder')"
-          />
+        <template v-if="paragraph.poster">
+          <!-- Decorative: the title on the card names the demo. -->
+          <img
+            :src="paragraph.poster.src"
+            :width="paragraph.poster.width"
+            :height="paragraph.poster.height"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            class="absolute inset-0 size-full object-cover object-top"
+            data-testid="stackblitz-poster"
+          >
+          <div class="absolute inset-0 bg-default/40" aria-hidden="true" />
+        </template>
+        <div
+          class="relative flex flex-col items-center gap-4 text-center"
+          :class="paragraph.poster ? 'max-w-lg rounded-lg border border-default bg-default/95 px-6 py-5 shadow-xl' : ''"
+          data-testid="stackblitz-card"
+        >
+          <UIcon name="i-simple-icons-stackblitz" class="size-10 text-primary" aria-hidden="true" />
+          <p class="text-lg font-semibold text-highlighted">
+            {{ paragraph.title }}
+          </p>
+          <p class="max-w-md text-sm text-muted">
+            Runs in your browser on StackBlitz, with nothing to install. It loads only when you press Run.
+          </p>
+          <div class="flex flex-wrap justify-center gap-2.5">
+            <UButton
+              icon="i-lucide-play"
+              label="Run the demo"
+              data-testid="stackblitz-run"
+              @click="run"
+            />
+            <UButton
+              :to="paragraph.url"
+              target="_blank"
+              rel="noopener"
+              icon="i-lucide-external-link"
+              label="Open on StackBlitz ↗"
+              color="neutral"
+              variant="outline"
+              class="text-muted hover:border-inverted"
+              data-testid="stackblitz-open"
+              @click="track('open', paragraph.url, 'placeholder')"
+            />
+          </div>
         </div>
       </div>
     </div>

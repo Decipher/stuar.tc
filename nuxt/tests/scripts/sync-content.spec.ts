@@ -227,6 +227,36 @@ describe('sync-content.mjs — stackblitz paragraphs', () => {
     expect(section.regions.content[0]).toEqual({
       type: 'stackblitz', title: 'Demo', url: 'https://stackblitz.com/github/x/y', caption: '<p>Cap.</p>',
     })
+    expect(section.regions.content[0]).not.toHaveProperty('poster.src')
+  })
+
+  it('maps a poster from the paragraph\'s image, with its size', () => {
+    const repo = new EntityRepo()
+    repo.add({ uuid: 'sec', entityType: 'paragraph', bundle: 'section', fields: {
+      behavior_settings: { layout_paragraphs: { layout: 'layout_onecol' } },
+    } })
+    repo.add({ uuid: 'file', entityType: 'file', bundle: 'file', fields: {
+      uri: { value: 'public://writing/demo-post/poster.jpg' },
+    } })
+    repo.add({ uuid: 'media', entityType: 'media', bundle: 'image', fields: {
+      field_media_image: { targetUuid: 'file', alt: '', width: 1600, height: 894 },
+    } })
+    repo.add({ uuid: 'sb', entityType: 'paragraph', bundle: 'stackblitz', fields: {
+      field_title: 'Demo',
+      field_url: { uri: 'https://stackblitz.com/github/x/y' },
+      field_media: { targetUuid: 'media' },
+      behavior_settings: { layout_paragraphs: { parent_uuid: 'sec', region: 'content' } },
+    } })
+    const article = buildArticle(repo, makeArticleNode({
+      title: 'Demo post', path: { alias: '/writing/demo-post-20261202' },
+      field_published: '2026-12-02T19:20:00+11:00',
+      field_content: [{ targetUuid: 'sec' }, { targetUuid: 'sb' }],
+    }))
+    const section = article.paragraphs[0] as { regions: Record<string, unknown[]> }
+    expect(section.regions.content[0]).toMatchObject({
+      type: 'stackblitz',
+      poster: { src: '/images/writing/demo-post/poster.jpg', width: 1600, height: 894 },
+    })
   })
 })
 

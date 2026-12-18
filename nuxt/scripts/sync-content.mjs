@@ -374,13 +374,21 @@ function buildParagraph(repo, uuid, childrenByParent) {
     case 'link':
       return { type: 'link', link: resolveLink(repo, fields.field_link) ?? { href: '', label: '' } }
 
-    case 'stackblitz':
+    case 'stackblitz': {
+      // The poster is optional: a picture of the running demo, shown behind
+      // the click-to-load placeholder.
+      const image = repo.get(fields.field_media?.targetUuid)?.fields?.field_media_image
+      const file = repo.get(image?.targetUuid)
       return {
         type: 'stackblitz',
         title: fields.field_title ?? '',
         url: fields.field_url?.uri ?? '',
         caption: html(fields.field_description) || undefined,
+        poster: file
+          ? { src: mediaSrc(file.fields.uri.value), width: image?.width, height: image?.height }
+          : undefined,
       }
+    }
 
     default:
       throw new Error(`No sync transform for paragraph bundle "${bundle}" (uuid ${uuid}) — add one in buildParagraph() before this can render.`)

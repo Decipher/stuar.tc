@@ -378,6 +378,32 @@ describe('AppDruxtParagraphStackblitz', () => {
     expect(wrapper.find('[data-testid="stackblitz-placeholder"]').text()).toContain(paragraph.title)
   })
 
+  it('shows no picture, and no card around the text, without a poster', async () => {
+    const wrapper = await mountSuspended(AppDruxtParagraphStackblitz, { props: { paragraph } })
+    expect(wrapper.find('[data-testid="stackblitz-poster"]').exists()).toBe(false)
+    expect(wrapper.find('[data-testid="stackblitz-card"]').classes()).not.toContain('shadow-xl')
+  })
+
+  it('shows the poster behind a card, from the site and with no alt text', async () => {
+    const poster = { src: '/images/writing/demo/poster.jpg', width: 1600, height: 894 }
+    const wrapper = await mountSuspended(AppDruxtParagraphStackblitz, { props: { paragraph: { ...paragraph, poster } } })
+    const image = wrapper.find('[data-testid="stackblitz-poster"]')
+    expect(image.attributes('src')).toBe(poster.src)
+    expect(image.attributes('alt')).toBe('')
+    expect(image.attributes('width')).toBe('1600')
+    expect(image.attributes('height')).toBe('894')
+    expect(wrapper.find('[data-testid="stackblitz-card"]').classes()).toContain('shadow-xl')
+    expect(wrapper.find('iframe').exists()).toBe(false)
+  })
+
+  it('takes the poster away with the placeholder when Run is pressed', async () => {
+    const poster = { src: '/images/writing/demo/poster.jpg' }
+    const wrapper = await mountSuspended(AppDruxtParagraphStackblitz, { props: { paragraph: { ...paragraph, poster } } })
+    await wrapper.find('[data-testid="stackblitz-run"]').trigger('click')
+    expect(wrapper.find('[data-testid="stackblitz-poster"]').exists()).toBe(false)
+    expect(wrapper.find('[data-testid="stackblitz-frame"]').exists()).toBe(true)
+  })
+
   it('links to the project itself, for readers who would rather open it in a tab', async () => {
     const wrapper = await mountSuspended(AppDruxtParagraphStackblitz, { props: { paragraph } })
     const open = wrapper.findAll('a').find(a => a.text().includes('Open on StackBlitz'))
