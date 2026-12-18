@@ -378,6 +378,58 @@ describe('AppDruxtParagraphStackblitz', () => {
     expect(wrapper.find('[data-testid="stackblitz-placeholder"]').text()).toContain(paragraph.title)
   })
 
+  it('shows no picture, and no card around the text, without a poster', async () => {
+    const wrapper = await mountSuspended(AppDruxtParagraphStackblitz, { props: { paragraph } })
+    expect(wrapper.find('[data-testid="stackblitz-poster"]').exists()).toBe(false)
+    expect(wrapper.find('[data-testid="stackblitz-card"]').classes()).not.toContain('shadow-xl')
+  })
+
+  it('shows the poster behind a card, from the site and with no alt text', async () => {
+    const poster = { src: '/images/writing/demo/poster.jpg', width: 1600, height: 894 }
+    const wrapper = await mountSuspended(AppDruxtParagraphStackblitz, { props: { paragraph: { ...paragraph, poster } } })
+    const image = wrapper.find('[data-testid="stackblitz-poster"]')
+    expect(image.attributes('src')).toBe(poster.src)
+    expect(image.attributes('alt')).toBe('')
+    expect(image.attributes('width')).toBe('1600')
+    expect(image.attributes('height')).toBe('894')
+    expect(wrapper.find('[data-testid="stackblitz-card"]').classes()).toContain('shadow-xl')
+    expect(wrapper.find('iframe').exists()).toBe(false)
+  })
+
+  it('gives the block the poster\'s shape until the demo runs', async () => {
+    const poster = { src: '/images/writing/demo/poster.jpg', width: 760, height: 560 }
+    const wrapper = await mountSuspended(AppDruxtParagraphStackblitz, { props: { paragraph: { ...paragraph, poster } } })
+    const box = wrapper.find('[data-testid="stackblitz-box"]')
+    expect(box.attributes('style')).toContain('aspect-ratio: 760 / 560')
+    await wrapper.find('[data-testid="stackblitz-run"]').trigger('click')
+    expect(box.attributes('style') ?? '').not.toContain('aspect-ratio')
+  })
+
+  it('keeps the fixed height without a poster', async () => {
+    const wrapper = await mountSuspended(AppDruxtParagraphStackblitz, { props: { paragraph } })
+    expect(wrapper.find('[data-testid="stackblitz-box"]').attributes('style') ?? '').not.toContain('aspect-ratio')
+  })
+
+  it('offers the wide picture to wide windows only, and none without one', async () => {
+    const poster = { src: '/images/writing/demo/poster.jpg', width: 760, height: 560 }
+    const narrow = await mountSuspended(AppDruxtParagraphStackblitz, { props: { paragraph: { ...paragraph, poster } } })
+    expect(narrow.find('[data-testid="stackblitz-poster-wide"]').exists()).toBe(false)
+    const wide = { src: '/images/writing/demo/poster-wide.jpg', width: 1920, height: 720 }
+    const wrapper = await mountSuspended(AppDruxtParagraphStackblitz, { props: { paragraph: { ...paragraph, poster: { ...poster, wide } } } })
+    const source = wrapper.find('[data-testid="stackblitz-poster-wide"]')
+    expect(source.attributes('srcset')).toBe(wide.src)
+    expect(source.attributes('media')).toBe('(min-width: 1024px)')
+    expect(wrapper.find('[data-testid="stackblitz-poster"]').attributes('src')).toBe(poster.src)
+  })
+
+  it('takes the poster away with the placeholder when Run is pressed', async () => {
+    const poster = { src: '/images/writing/demo/poster.jpg' }
+    const wrapper = await mountSuspended(AppDruxtParagraphStackblitz, { props: { paragraph: { ...paragraph, poster } } })
+    await wrapper.find('[data-testid="stackblitz-run"]').trigger('click')
+    expect(wrapper.find('[data-testid="stackblitz-poster"]').exists()).toBe(false)
+    expect(wrapper.find('[data-testid="stackblitz-frame"]').exists()).toBe(true)
+  })
+
   it('links to the project itself, for readers who would rather open it in a tab', async () => {
     const wrapper = await mountSuspended(AppDruxtParagraphStackblitz, { props: { paragraph } })
     const open = wrapper.findAll('a').find(a => a.text().includes('Open on StackBlitz'))
