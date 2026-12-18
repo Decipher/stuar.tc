@@ -32,7 +32,7 @@ export const Placeholder: Story = {
 
 /** A picture of the running demo behind the placeholder, with the text on a card. */
 export const WithPoster: Story = {
-  args: { paragraph: { ...paragraph, poster: { src: '/images/writing/druxt-0252-drupal-canvas-sites-no-drupal-required-20261124/demo-dashi-front.jpg', width: 1600, height: 1000 } } },
+  args: { paragraph: { ...paragraph, poster: { src: '/images/writing/druxt-0252-drupal-canvas-sites-no-drupal-required-20261124/demo-dashi-front.jpg', width: 1280, height: 934 } } },
 }
 
 export const WithoutCaption: Story = {

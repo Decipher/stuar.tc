@@ -257,6 +257,50 @@ describe('sync-content.mjs — stackblitz paragraphs', () => {
       type: 'stackblitz',
       poster: { src: '/images/writing/demo-post/poster.jpg', width: 1600, height: 894 },
     })
+    expect(section.regions.content[0]).not.toHaveProperty('poster.wide')
+  })
+
+  it('maps the wide poster beside the poster, and drops it without one', () => {
+    /**
+     * Build an article whose StackBlitz paragraph has a wide poster.
+     *
+     * @param withPoster - Whether the paragraph also has its poster.
+     * @returns The StackBlitz paragraph as synced.
+     */
+    function synced(withPoster: boolean) {
+      const repo = new EntityRepo()
+      repo.add({ uuid: 'sec', entityType: 'paragraph', bundle: 'section', fields: {
+        behavior_settings: { layout_paragraphs: { layout: 'layout_onecol' } },
+      } })
+      for (const [name, width, height] of [['poster', 760, 560], ['wide', 1920, 720]] as const) {
+        repo.add({ uuid: `file-${name}`, entityType: 'file', bundle: 'file', fields: {
+          uri: { value: `public://writing/demo-post/${name}.jpg` },
+        } })
+        repo.add({ uuid: `media-${name}`, entityType: 'media', bundle: 'image', fields: {
+          field_media_image: { targetUuid: `file-${name}`, alt: '', width, height },
+        } })
+      }
+      repo.add({ uuid: 'sb', entityType: 'paragraph', bundle: 'stackblitz', fields: {
+        field_title: 'Demo',
+        field_url: { uri: 'https://stackblitz.com/github/x/y' },
+        ...(withPoster ? { field_media: { targetUuid: 'media-poster' } } : {}),
+        field_media_wide: { targetUuid: 'media-wide' },
+        behavior_settings: { layout_paragraphs: { parent_uuid: 'sec', region: 'content' } },
+      } })
+      const article = buildArticle(repo, makeArticleNode({
+        title: 'Demo post', path: { alias: '/writing/demo-post-20261202' },
+        field_published: '2026-12-02T19:20:00+11:00',
+        field_content: [{ targetUuid: 'sec' }, { targetUuid: 'sb' }],
+      }))
+      return (article.paragraphs[0] as { regions: Record<string, unknown[]> }).regions.content[0]
+    }
+    expect(synced(true)).toMatchObject({
+      poster: {
+        src: '/images/writing/demo-post/poster.jpg', width: 760, height: 560,
+        wide: { src: '/images/writing/demo-post/wide.jpg', width: 1920, height: 720 },
+      },
+    })
+    expect(synced(false)).not.toHaveProperty('poster.src')
   })
 })
 

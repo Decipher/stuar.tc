@@ -5,6 +5,7 @@ dependencies:
   config:
     - field.field.paragraph.stackblitz.field_description
     - field.field.paragraph.stackblitz.field_media
+    - field.field.paragraph.stackblitz.field_media_wide
     - field.field.paragraph.stackblitz.field_title
     - field.field.paragraph.stackblitz.field_url
     - paragraphs.paragraphs_type.stackblitz
@@ -28,6 +29,13 @@ content:
   field_media:
     type: media_library_widget
     weight: 3
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+  field_media_wide:
+    type: media_library_widget
+    weight: 4
     region: content
     settings:
       media_types: {  }

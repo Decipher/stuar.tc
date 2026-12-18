@@ -528,17 +528,20 @@ async function createChildParagraph(druxt, baseUrl, nuxtPublicDir, child, parent
     // The poster is an image like any other: upload it, wrap it in a media
     // entity and reference that from the paragraph. It has no alt text, as
     // the placeholder's title names the demo.
-    const fileName = path.basename(child.poster.src)
-    console.log(`push-story:     uploading ${fileName}`)
-    const fileUuid = (await findExistingFile(druxt, fileName))
-      ?? (await uploadFile(baseUrl, path.join(nuxtPublicDir, child.poster.src), fileName))
-    const mediaUuid = await createMediaImage(
-      druxt, fileUuid, '', undefined, child.poster.width, child.poster.height,
-    )
+    // The poster's `wide` picture, if it has one, goes up the same way into
+    // its own field.
     childResource = buildParagraphResource(child)
-    childResource.relationships = {
-      ...childResource.relationships,
-      field_media: { data: { type: 'media--image', id: mediaUuid } },
+    for (const [field, image] of [['field_media', child.poster], ['field_media_wide', child.poster.wide]]) {
+      if (!image) continue
+      const fileName = path.basename(image.src)
+      console.log(`push-story:     uploading ${fileName}`)
+      const fileUuid = (await findExistingFile(druxt, fileName))
+        ?? (await uploadFile(baseUrl, path.join(nuxtPublicDir, image.src), fileName))
+      const mediaUuid = await createMediaImage(druxt, fileUuid, '', undefined, image.width, image.height)
+      childResource.relationships = {
+        ...childResource.relationships,
+        [field]: { data: { type: 'media--image', id: mediaUuid } },
+      }
     }
   } else if (child.type === 'card' || child.type === 'link') {
     // Card and link paragraphs both resolve field_link the same way. Applied

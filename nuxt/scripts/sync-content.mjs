@@ -119,6 +119,8 @@ async function loadArticles(druxt) {
       'field_content',
       'field_content.field_media',
       'field_content.field_media.field_media_image',
+      'field_content.field_media_wide',
+      'field_content.field_media_wide.field_media_image',
       'field_article_category',
       'field_article_type',
       'field_topics',
@@ -379,13 +381,20 @@ function buildParagraph(repo, uuid, childrenByParent) {
       // the click-to-load placeholder.
       const image = repo.get(fields.field_media?.targetUuid)?.fields?.field_media_image
       const file = repo.get(image?.targetUuid)
+      // The same demo as a wide window shows it. It is used only beside a
+      // poster, so one without the other is dropped.
+      const wideImage = repo.get(fields.field_media_wide?.targetUuid)?.fields?.field_media_image
+      const wideFile = repo.get(wideImage?.targetUuid)
+      const wide = wideFile
+        ? { src: mediaSrc(wideFile.fields.uri.value), width: wideImage?.width, height: wideImage?.height }
+        : undefined
       return {
         type: 'stackblitz',
         title: fields.field_title ?? '',
         url: fields.field_url?.uri ?? '',
         caption: html(fields.field_description) || undefined,
         poster: file
-          ? { src: mediaSrc(file.fields.uri.value), width: image?.width, height: image?.height }
+          ? { src: mediaSrc(file.fields.uri.value), width: image?.width, height: image?.height, ...(wide ? { wide } : {}) }
           : undefined,
       }
     }

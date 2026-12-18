@@ -9,9 +9,12 @@
  * layout doesn't shift when the frame arrives. The "open" link works without
  * JavaScript, and is the better choice on a phone.
  *
- * A paragraph with a poster shows it behind the placeholder, under a veil,
- * with the title and buttons on a card over it. The poster is the site's own
- * file, so it still asks StackBlitz for nothing.
+ * A paragraph with a poster shows it behind the placeholder, under a light
+ * veil, with the title and buttons on a card over it. The poster is the
+ * site's own file, so it still asks StackBlitz for nothing. Until the demo
+ * runs the block has the poster's shape, so a phone shows the picture whole
+ * with the card along its foot, and a wide block shows the poster's `wide`
+ * picture, the demo's desktop layout, where the first would be stretched.
  */
 import type { Paragraph } from '~/utils/druxtParagraph'
 
@@ -44,11 +47,30 @@ const embedUrl = computed(() => {
   if (!url.searchParams.has('hideNavigation')) url.searchParams.set('hideNavigation', '1')
   return url.toString()
 })
+
+/**
+ * The placeholder's shape while it shows a poster: the poster's own, between
+ * a height the card fits in and the running frame's.
+ *
+ * @returns The inline style, or nothing without a poster or once running.
+ */
+const posterShape = computed(() => {
+  const poster = props.paragraph.poster
+  if (!poster || running.value) return undefined
+  return {
+    // Without a width of its own, the least height would set the width through the shape.
+    width: '100%',
+    height: 'auto',
+    aspectRatio: poster.width && poster.height ? `${poster.width} / ${poster.height}` : '760 / 560',
+    minHeight: '320px',
+    maxHeight: 'min(560px, 70vh)',
+  }
+})
 </script>
 
 <template>
   <figure class="not-prose my-8">
-    <div class="relative h-[560px] overflow-hidden rounded-lg border border-default bg-muted">
+    <div class="relative h-[560px] overflow-hidden rounded-lg border border-default bg-muted" :style="posterShape" data-testid="stackblitz-box">
       <iframe
         v-if="running"
         :src="embedUrl"
@@ -60,33 +82,46 @@ const embedUrl = computed(() => {
       />
       <div
         v-else
-        class="relative flex size-full items-center justify-center px-6"
+        class="relative flex size-full justify-center"
+        :class="paragraph.poster ? 'overflow-y-auto p-2 sm:p-3' : 'items-center px-6'"
         data-testid="stackblitz-placeholder"
       >
         <template v-if="paragraph.poster">
           <!-- Decorative: the title on the card names the demo. -->
-          <img
-            :src="paragraph.poster.src"
-            :width="paragraph.poster.width"
-            :height="paragraph.poster.height"
-            alt=""
-            loading="lazy"
-            decoding="async"
-            class="absolute inset-0 size-full object-cover object-top"
-            data-testid="stackblitz-poster"
-          >
-          <div class="absolute inset-0 bg-default/40" aria-hidden="true" />
+          <picture>
+            <source
+              v-if="paragraph.poster.wide"
+              :srcset="paragraph.poster.wide.src"
+              :width="paragraph.poster.wide.width"
+              :height="paragraph.poster.wide.height"
+              media="(min-width: 1024px)"
+              data-testid="stackblitz-poster-wide"
+            >
+            <img
+              :src="paragraph.poster.src"
+              :width="paragraph.poster.width"
+              :height="paragraph.poster.height"
+              alt=""
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 size-full object-cover object-top"
+              data-testid="stackblitz-poster"
+            >
+          </picture>
+          <!-- Nearly clear, so the picture reads as what will run. The card is solid enough that the poster's own text doesn't show through it. -->
+          <div class="absolute inset-0 bg-black/10" aria-hidden="true" />
         </template>
+        <!-- With a poster, a narrow block has the card along the foot of the picture and a wide one has it in the middle. Its own margins place it, so in a space too short for it the card starts at the top and the space scrolls. -->
         <div
-          class="relative flex flex-col items-center gap-4 text-center"
-          :class="paragraph.poster ? 'max-w-lg rounded-lg border border-default bg-default/95 px-6 py-5 shadow-xl' : ''"
+          class="relative flex flex-col items-center text-center"
+          :class="paragraph.poster ? 'mt-auto w-full min-w-0 max-w-lg gap-2 rounded-lg border border-default bg-default/95 px-4 py-3 shadow-xl sm:my-auto sm:w-auto sm:gap-4 sm:px-6 sm:py-5' : 'gap-4'"
           data-testid="stackblitz-card"
         >
-          <UIcon name="i-simple-icons-stackblitz" class="size-10 text-primary" aria-hidden="true" />
-          <p class="text-lg font-semibold text-highlighted">
+          <UIcon name="i-simple-icons-stackblitz" class="size-10 text-primary" :class="paragraph.poster ? 'hidden sm:block' : ''" aria-hidden="true" />
+          <p class="font-semibold text-highlighted" :class="paragraph.poster ? 'text-base sm:text-lg' : 'text-lg'">
             {{ paragraph.title }}
           </p>
-          <p class="max-w-md text-sm text-muted">
+          <p class="max-w-md text-sm text-muted" :class="paragraph.poster ? 'hidden sm:block' : ''">
             Runs in your browser on StackBlitz, with nothing to install. It loads only when you press Run.
           </p>
           <div class="flex flex-wrap justify-center gap-2.5">
