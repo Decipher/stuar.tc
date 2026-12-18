@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "9633a35c-c942-4c79-a8b0-36f74ef25235"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-18T21:45:46+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "28518119-eb47-49d0-af77-61d11b2f254b",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>Druxt 0.26.0 renders a multilingual Drupal site the way Drupal sets one up, with each language at the URL prefix Drupal gives it, no patch on Decoupled Router, and field labels in the language of the page.<\/p>",
+            "format": "formatted",
+            "processed": "<p>Druxt 0.26.0 renders a multilingual Drupal site the way Drupal sets one up, with each language at the URL prefix Drupal gives it, no patch on Decoupled Router, and field labels in the language of the page.<\/p>"
+        }
+    ]
+}

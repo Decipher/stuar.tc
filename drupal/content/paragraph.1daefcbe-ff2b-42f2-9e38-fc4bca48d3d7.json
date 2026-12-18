@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "1daefcbe-ff2b-42f2-9e38-fc4bca48d3d7"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-18T21:45:46+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "d58df639-bc4d-488f-b642-d5cfe8304cb4",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>You can also run a multilingual Druxt 0.26.0 site without a Drupal site. This one is Umami in English and Spanish on a mocked Drupal, and it builds in your browser:<\/p>",
+            "format": "formatted",
+            "processed": "<p>You can also run a multilingual Druxt 0.26.0 site without a Drupal site. This one is Umami in English and Spanish on a mocked Drupal, and it builds in your browser:<\/p>"
+        }
+    ]
+}

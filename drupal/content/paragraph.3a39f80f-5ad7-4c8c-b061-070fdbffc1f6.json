@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "3a39f80f-5ad7-4c8c-b061-070fdbffc1f6"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-18T21:45:46+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "6326e3f4-5407-49c6-9f93-3ae6764592d1",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p><a href=\"\/writing\/decoupled-router-210-multilingual-paths-fully-decoupled-drupal-20261215\">Decoupled Router 2.1.0<\/a> includes the fix from <a href=\"\/admin\/content\/linky\/58\">#3111456<\/a>, so once you've updated to it you can delete that patch from your <code>composer.json<\/code>. Druxt's router now looks each path up under its own prefix to match, so <code>\/es\/recipes<\/code> resolves at <code>\/es\/router\/translate-path<\/code> (<a href=\"\/admin\/content\/linky\/120\">#1118<\/a>).<\/p><p>One patch stays for the moment. If your site has the patch from <a href=\"\/admin\/content\/linky\/121\">#3273228<\/a> on the Druxt Drupal module, which gives a View's page its language, keep it until that issue is in a release.<\/p>",
+            "format": "formatted",
+            "processed": "<p><a href=\"\/writing\/decoupled-router-210-multilingual-paths-fully-decoupled-drupal-20261215\">Decoupled Router 2.1.0<\/a> includes the fix from <a href=\"https:\/\/www.drupal.org\/project\/decoupled_router\/issues\/3111456\">#3111456<\/a>, so once you've updated to it you can delete that patch from your <code>composer.json<\/code>. Druxt's router now looks each path up under its own prefix to match, so <code>\/es\/recipes<\/code> resolves at <code>\/es\/router\/translate-path<\/code> (<a href=\"https:\/\/github.com\/druxt\/druxt.js\/issues\/1118\">#1118<\/a>).<\/p><p>One patch stays for the moment. If your site has the patch from <a href=\"https:\/\/www.drupal.org\/project\/druxt\/issues\/3273228\">#3273228<\/a> on the Druxt Drupal module, which gives a View's page its language, keep it until that issue is in a release.<\/p>"
+        }
+    ]
+}

@@ -3,9 +3,8 @@
   "path": "/writing/druxt-0260-multilingual-drupal-sites-without-en-prefix-or-patch-20261222",
   "date": "2026-12-22T19:20:00+11:00",
   "description": "Druxt 0.26.0 renders a multilingual Drupal site the way Drupal sets one up. The default language can go without a URL prefix, Decoupled Router goes without its patch, and field labels show in the language of the page.",
-  "readingTime": "4 min",
+  "readingTime": "5 min",
   "articleType": "Blog post",
-  "feedImage": true,
   "categories": [
     "Drupal",
     "Druxt",
@@ -16,20 +15,6 @@
   ],
   "topics": [
     "Multilingual"
-  ],
-  "related": [
-    {
-      "path": "/writing/decoupled-router-210-multilingual-paths-fully-decoupled-drupal-20261215",
-      "source": "picked"
-    },
-    {
-      "path": "/writing/druxt-0252-drupal-canvas-sites-no-drupal-required-20261124",
-      "source": "picked"
-    },
-    {
-      "path": "/writing/druxt-0250-caching-and-performance-buffs-20261023",
-      "source": "picked"
-    }
   ],
   "paragraphs": [
     {
@@ -62,8 +47,8 @@
     },
     {
       "type": "section",
-      "layout": "layout_onecol",
       "title": "English at /, Spanish at /es",
+      "layout": "layout_onecol",
       "regions": {
         "content": [
           {
@@ -73,8 +58,8 @@
           {
             "type": "code",
             "title": "nuxt.config.js",
-            "language": "javascript",
             "code": "export default {\n  druxt: {\n    baseUrl: 'https://example.com',\n    prefixes: { es: 'spanish' },\n  },\n}",
+            "language": "javascript",
             "highlighted": "<span class=\"token keyword\">export</span> <span class=\"token keyword\">default</span> <span class=\"token punctuation\">{</span>\n  <span class=\"token literal-property property\">druxt</span><span class=\"token operator\">:</span> <span class=\"token punctuation\">{</span>\n    <span class=\"token literal-property property\">baseUrl</span><span class=\"token operator\">:</span> <span class=\"token string\">'https://example.com'</span><span class=\"token punctuation\">,</span>\n    <span class=\"token literal-property property\">prefixes</span><span class=\"token operator\">:</span> <span class=\"token punctuation\">{</span> <span class=\"token literal-property property\">es</span><span class=\"token operator\">:</span> <span class=\"token string\">'spanish'</span> <span class=\"token punctuation\">}</span><span class=\"token punctuation\">,</span>\n  <span class=\"token punctuation\">}</span><span class=\"token punctuation\">,</span>\n<span class=\"token punctuation\">}</span>"
           },
           {
@@ -90,8 +75,8 @@
     },
     {
       "type": "section",
-      "layout": "layout_onecol",
       "title": "The Babelfish",
+      "layout": "layout_onecol",
       "regions": {
         "content": [
           {
@@ -111,8 +96,8 @@
     },
     {
       "type": "section",
-      "layout": "layout_onecol",
       "title": "Without the patch",
+      "layout": "layout_onecol",
       "regions": {
         "content": [
           {
@@ -124,8 +109,8 @@
     },
     {
       "type": "section",
-      "layout": "layout_onecol",
       "title": "Labels and language switching",
+      "layout": "layout_onecol",
       "regions": {
         "content": [
           {
@@ -145,8 +130,8 @@
     },
     {
       "type": "section",
-      "layout": "layout_onecol",
       "title": "Try it without Drupal",
+      "layout": "layout_onecol",
       "regions": {
         "content": [
           {
@@ -157,25 +142,25 @@
             "type": "stackblitz",
             "title": "Umami in English and Spanish, rendered by Druxt 0.26.0 and Nuxt 2",
             "url": "https://stackblitz.com/github/druxt/druxt-drupal-mock-umami?file=DEMO.md",
+            "caption": "<p>A Nuxt 2 site on <code>druxt-site</code> 0.16.0, served by <a href=\"https://github.com/Decipher/decoupled-drupal-mock\">decoupled-drupal-mock</a>'s Umami preset. The first start takes a couple of minutes.</p>",
             "poster": {
-              "src": "/images/writing/druxt-0260-multilingual-drupal-sites-without-en-prefix-or-patch-20261222/umami-mock-poster.webp",
+              "src": "/images/writing/druxt-0260-multilingual-drupal-sites-without-en-prefix-or-patch-20261222/umami-mock-poster.jpg",
               "width": 1520,
               "height": 1120,
               "wide": {
-                "src": "/images/writing/druxt-0260-multilingual-drupal-sites-without-en-prefix-or-patch-20261222/umami-mock-poster-wide.webp",
+                "src": "/images/writing/druxt-0260-multilingual-drupal-sites-without-en-prefix-or-patch-20261222/umami-mock-poster-wide.jpg",
                 "width": 1920,
                 "height": 720
               }
-            },
-            "caption": "<p>A Nuxt 2 site on <code>druxt-site</code> 0.16.0, served by <a href=\"https://github.com/Decipher/decoupled-drupal-mock\">decoupled-drupal-mock</a>'s Umami preset. The first start takes a couple of minutes.</p>"
+            }
           }
         ]
       }
     },
     {
       "type": "section",
-      "layout": "layout_onecol",
       "title": "Also in 0.26.0",
+      "layout": "layout_onecol",
       "regions": {
         "content": [
           {
@@ -187,8 +172,8 @@
     },
     {
       "type": "section",
-      "layout": "layout_onecol",
       "title": "Upgrading",
+      "layout": "layout_onecol",
       "regions": {
         "content": [
           {
@@ -198,8 +183,8 @@
           {
             "type": "code",
             "title": "Upgrade through druxt-site",
-            "language": "bash",
             "code": "npm i druxt-site@0.16.0",
+            "language": "bash",
             "highlighted": "<span class=\"token function\">npm</span> i druxt-site@0.16.0"
           },
           {
@@ -226,6 +211,21 @@
           }
         ]
       }
+    }
+  ],
+  "feedImage": true,
+  "related": [
+    {
+      "path": "/writing/decoupled-router-210-multilingual-paths-fully-decoupled-drupal-20261215",
+      "source": "picked"
+    },
+    {
+      "path": "/writing/druxt-0252-drupal-canvas-sites-no-drupal-required-20261124",
+      "source": "picked"
+    },
+    {
+      "path": "/writing/druxt-0250-caching-and-performance-buffs-20261023",
+      "source": "picked"
     }
   ]
 }

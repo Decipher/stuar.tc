@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "977f2a4a-0e0a-439a-9738-c61845b3df94"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-18T21:45:46+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "28518119-eb47-49d0-af77-61d11b2f254b",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>The workarounds a multilingual Druxt site needed came from three assumptions any decoupled frontend can trip on: that a language's prefix is its langcode, that the router can look a path up without its prefix, and that labels only exist in the default language. Multilingual support was always a must for Druxt 1.0.0, and this is the last 0.x release before the release candidate.<\/p>",
+            "format": "formatted",
+            "processed": "<p>The workarounds a multilingual Druxt site needed came from three assumptions any decoupled frontend can trip on: that a language's prefix is its langcode, that the router can look a path up without its prefix, and that labels only exist in the default language. Multilingual support was always a must for Druxt 1.0.0, and this is the last 0.x release before the release candidate.<\/p>"
+        }
+    ]
+}

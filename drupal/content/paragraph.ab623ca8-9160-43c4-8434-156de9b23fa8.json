@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "ab623ca8-9160-43c4-8434-156de9b23fa8"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-18T21:45:46+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "e763d393-0910-4c04-9255-518f27510de4",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>Field values have always arrived translated, but their labels didn't (<a href=\"\/admin\/content\/linky\/122\">#1056<\/a>). The Spanish quiche recipe on Umami showed its preparation time under <code>Preparation time<\/code>, because Druxt builds its schemas once, in the default language. 0.26.0 also reads the labels each language translates, and <code>DruxtEntity<\/code> and <code>DruxtEntityForm<\/code> now show <code>Tiempo de preparaci\u00f3n<\/code> on the Spanish page and its edit form.<\/p><p>Switching language in the browser had a race in it as well (<a href=\"\/admin\/content\/linky\/123\">#940<\/a>). If you switched while a view or an entity was still fetching, the page kept the previous language's results, and an end-to-end test that clicks the language switcher failed two runs in five until it was fixed. If you patched a <code>lang<\/code> watcher into <code>DruxtView<\/code> or <code>DruxtEntity<\/code> to get around it, you can remove that too.<\/p>",
+            "format": "formatted",
+            "processed": "<p>Field values have always arrived translated, but their labels didn't (<a href=\"https:\/\/github.com\/druxt\/druxt.js\/issues\/1056\">#1056<\/a>). The Spanish quiche recipe on Umami showed its preparation time under <code>Preparation time<\/code>, because Druxt builds its schemas once, in the default language. 0.26.0 also reads the labels each language translates, and <code>DruxtEntity<\/code> and <code>DruxtEntityForm<\/code> now show <code>Tiempo de preparaci\u00f3n<\/code> on the Spanish page and its edit form.<\/p><p>Switching language in the browser had a race in it as well (<a href=\"https:\/\/github.com\/druxt\/druxt.js\/issues\/940\">#940<\/a>). If you switched while a view or an entity was still fetching, the page kept the previous language's results, and an end-to-end test that clicks the language switcher failed two runs in five until it was fixed. If you patched a <code>lang<\/code> watcher into <code>DruxtView<\/code> or <code>DruxtEntity<\/code> to get around it, you can remove that too.<\/p>"
+        }
+    ]
+}

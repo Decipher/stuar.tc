@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "677ae740-7480-4124-a0a8-cde2e7f2f760"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-18T21:45:46+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "b6c47011-a352-45bd-8df2-c771b71a79f8",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>To show both languages on one page, I added a Babelfish to the <a href=\"\/admin\/content\/linky\/117\">Umami demo<\/a>. Turn it on with the fish button beside the language switch and point at any part of a page, and that part shows in the other language until you move on. On a phone, a tap turns a part over and a second tap turns it back.<\/p><p>The Babelfish is the demo's own code, and it runs on what this release already does. Druxt 0.26.0 fetches an entity, a menu or a view in either language under the prefix Drupal serves it at, and that's all the demo needs to put English and Spanish side by side.<\/p>",
+            "format": "formatted",
+            "processed": "<p>To show both languages on one page, I added a Babelfish to the <a href=\"https:\/\/umami.demo.druxtjs.org\/es\/recipes\/crema-catalana\">Umami demo<\/a>. Turn it on with the fish button beside the language switch and point at any part of a page, and that part shows in the other language until you move on. On a phone, a tap turns a part over and a second tap turns it back.<\/p><p>The Babelfish is the demo's own code, and it runs on what this release already does. Druxt 0.26.0 fetches an entity, a menu or a view in either language under the prefix Drupal serves it at, and that's all the demo needs to put English and Spanish side by side.<\/p>"
+        }
+    ]
+}
