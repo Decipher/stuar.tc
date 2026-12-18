@@ -49,28 +49,38 @@ const embedUrl = computed(() => {
 })
 
 /**
- * The placeholder's shape while it shows a poster: the poster's own, between
- * a height the card fits in and the running frame's.
+ * The placeholder's shape while it shows a poster: that of the picture the
+ * window is shown, so a wide window's block is as shallow as its wide picture
+ * and neither is cropped at the sides. It stays between a height the card
+ * fits in and the running frame's.
  *
  * @returns The inline style, or nothing without a poster or once running.
  */
 const posterShape = computed(() => {
   const poster = props.paragraph.poster
   if (!poster || running.value) return undefined
+  const shape = poster.width && poster.height ? `${poster.width} / ${poster.height}` : '760 / 560'
+  const wide = poster.wide?.width && poster.wide?.height ? `${poster.wide.width} / ${poster.wide.height}` : shape
   return {
+    '--poster-shape': shape,
+    '--poster-shape-wide': wide,
     // Without a width of its own, the least height would set the width through the shape.
-    width: '100%',
-    height: 'auto',
-    aspectRatio: poster.width && poster.height ? `${poster.width} / ${poster.height}` : '760 / 560',
-    minHeight: '320px',
-    maxHeight: 'min(560px, 70vh)',
+    'width': '100%',
+    'height': 'auto',
+    'minHeight': '320px',
+    'maxHeight': 'min(560px, 70vh)',
   }
 })
 </script>
 
 <template>
   <figure class="not-prose my-8">
-    <div class="relative h-[560px] overflow-hidden rounded-lg border border-default bg-muted" :style="posterShape" data-testid="stackblitz-box">
+    <div
+      class="relative h-[560px] overflow-hidden rounded-lg border border-default bg-muted"
+      :class="posterShape ? 'aspect-(--poster-shape) lg:aspect-(--poster-shape-wide)' : ''"
+      :style="posterShape"
+      data-testid="stackblitz-box"
+    >
       <iframe
         v-if="running"
         :src="embedUrl"

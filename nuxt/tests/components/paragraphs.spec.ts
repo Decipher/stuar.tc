@@ -400,14 +400,22 @@ describe('AppDruxtParagraphStackblitz', () => {
     const poster = { src: '/images/writing/demo/poster.jpg', width: 760, height: 560 }
     const wrapper = await mountSuspended(AppDruxtParagraphStackblitz, { props: { paragraph: { ...paragraph, poster } } })
     const box = wrapper.find('[data-testid="stackblitz-box"]')
-    expect(box.attributes('style')).toContain('aspect-ratio: 760 / 560')
+    expect(box.attributes('style')).toContain('--poster-shape: 760 / 560')
+    // Without a wide picture, a wide window keeps the same shape.
+    expect(box.attributes('style')).toContain('--poster-shape-wide: 760 / 560')
     await wrapper.find('[data-testid="stackblitz-run"]').trigger('click')
-    expect(box.attributes('style') ?? '').not.toContain('aspect-ratio')
+    expect(box.attributes('style') ?? '').not.toContain('--poster-shape')
+  })
+
+  it('gives a wide window the wide picture\'s shape', async () => {
+    const poster = { src: '/images/writing/demo/poster.jpg', width: 760, height: 560, wide: { src: '/images/writing/demo/poster-wide.jpg', width: 1920, height: 720 } }
+    const wrapper = await mountSuspended(AppDruxtParagraphStackblitz, { props: { paragraph: { ...paragraph, poster } } })
+    expect(wrapper.find('[data-testid="stackblitz-box"]').attributes('style')).toContain('--poster-shape-wide: 1920 / 720')
   })
 
   it('keeps the fixed height without a poster', async () => {
     const wrapper = await mountSuspended(AppDruxtParagraphStackblitz, { props: { paragraph } })
-    expect(wrapper.find('[data-testid="stackblitz-box"]').attributes('style') ?? '').not.toContain('aspect-ratio')
+    expect(wrapper.find('[data-testid="stackblitz-box"]').attributes('style') ?? '').not.toContain('--poster-shape')
   })
 
   it('offers the wide picture to wide windows only, and none without one', async () => {
