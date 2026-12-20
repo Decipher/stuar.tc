@@ -9,6 +9,7 @@ import {
   buildArticle,
   fetchRelatedFromView,
   isPublicTerm,
+  posterImage,
   relatedViewUrl,
   resolveRelated,
   slugify,
@@ -227,6 +228,80 @@ describe('sync-content.mjs — stackblitz paragraphs', () => {
     expect(section.regions.content[0]).toEqual({
       type: 'stackblitz', title: 'Demo', url: 'https://stackblitz.com/github/x/y', caption: '<p>Cap.</p>',
     })
+    expect(section.regions.content[0]).not.toHaveProperty('poster.src')
+  })
+
+  it('maps a poster from the paragraph\'s image, with its size', () => {
+    const repo = new EntityRepo()
+    repo.add({ uuid: 'sec', entityType: 'paragraph', bundle: 'section', fields: {
+      behavior_settings: { layout_paragraphs: { layout: 'layout_onecol' } },
+    } })
+    repo.add({ uuid: 'file', entityType: 'file', bundle: 'file', fields: {
+      uri: { value: 'public://writing/demo-post/poster.jpg' },
+    } })
+    repo.add({ uuid: 'media', entityType: 'media', bundle: 'image', fields: {
+      field_media_image: { targetUuid: 'file', alt: '', width: 1600, height: 894 },
+    } })
+    repo.add({ uuid: 'sb', entityType: 'paragraph', bundle: 'stackblitz', fields: {
+      field_title: 'Demo',
+      field_url: { uri: 'https://stackblitz.com/github/x/y' },
+      field_media: { targetUuid: 'media' },
+      behavior_settings: { layout_paragraphs: { parent_uuid: 'sec', region: 'content' } },
+    } })
+    const article = buildArticle(repo, makeArticleNode({
+      title: 'Demo post', path: { alias: '/writing/demo-post-20261202' },
+      field_published: '2026-12-02T19:20:00+11:00',
+      field_content: [{ targetUuid: 'sec' }, { targetUuid: 'sb' }],
+    }))
+    const section = article.paragraphs[0] as { regions: Record<string, unknown[]> }
+    expect(section.regions.content[0]).toMatchObject({
+      type: 'stackblitz',
+      poster: { src: '/images/writing/demo-post/poster.jpg', width: 1600, height: 894 },
+    })
+    expect(section.regions.content[0]).not.toHaveProperty('poster.wide')
+  })
+
+  it('maps the wide poster beside the poster, and drops it without one', () => {
+    /**
+     * Build an article whose StackBlitz paragraph has a wide poster.
+     *
+     * @param withPoster - Whether the paragraph also has its poster.
+     * @returns The StackBlitz paragraph as synced.
+     */
+    function synced(withPoster: boolean) {
+      const repo = new EntityRepo()
+      repo.add({ uuid: 'sec', entityType: 'paragraph', bundle: 'section', fields: {
+        behavior_settings: { layout_paragraphs: { layout: 'layout_onecol' } },
+      } })
+      for (const [name, width, height] of [['poster', 760, 560], ['wide', 1920, 720]] as const) {
+        repo.add({ uuid: `file-${name}`, entityType: 'file', bundle: 'file', fields: {
+          uri: { value: `public://writing/demo-post/${name}.jpg` },
+        } })
+        repo.add({ uuid: `media-${name}`, entityType: 'media', bundle: 'image', fields: {
+          field_media_image: { targetUuid: `file-${name}`, alt: '', width, height },
+        } })
+      }
+      repo.add({ uuid: 'sb', entityType: 'paragraph', bundle: 'stackblitz', fields: {
+        field_title: 'Demo',
+        field_url: { uri: 'https://stackblitz.com/github/x/y' },
+        ...(withPoster ? { field_media: { targetUuid: 'media-poster' } } : {}),
+        field_media_wide: { targetUuid: 'media-wide' },
+        behavior_settings: { layout_paragraphs: { parent_uuid: 'sec', region: 'content' } },
+      } })
+      const article = buildArticle(repo, makeArticleNode({
+        title: 'Demo post', path: { alias: '/writing/demo-post-20261202' },
+        field_published: '2026-12-02T19:20:00+11:00',
+        field_content: [{ targetUuid: 'sec' }, { targetUuid: 'sb' }],
+      }))
+      return (article.paragraphs[0] as { regions: Record<string, unknown[]> }).regions.content[0]
+    }
+    expect(synced(true)).toMatchObject({
+      poster: {
+        src: '/images/writing/demo-post/poster.jpg', width: 760, height: 560,
+        wide: { src: '/images/writing/demo-post/wide.jpg', width: 1920, height: 720 },
+      },
+    })
+    expect((synced(false) as { poster?: unknown }).poster).toBeUndefined()
   })
 })
 
@@ -406,5 +481,26 @@ describe('attachRelated() — the sync step', () => {
       { path: '/writing/self-20260101', source: 'latest' },
       { path: '/writing/pick-20260101', source: 'latest' },
     ])
+  })
+})
+
+describe('sync-content.mjs — poster pictures', () => {
+  const file = { fields: { uri: { value: 'public://writing/demo-post/poster.jpg' } } }
+
+  it('keeps a known size', () => {
+    expect(posterImage(file, { width: 1600, height: 894 }))
+      .toEqual({ src: '/images/writing/demo-post/poster.jpg', width: 1600, height: 894 })
+  })
+
+  it('percent-encodes a space or comma, which would split the wide picture\'s srcset', () => {
+    expect(posterImage({ fields: { uri: { value: 'public://writing/demo wide,2.jpg' } } }).src)
+      .toBe('/images/writing/demo%20wide%2C2.jpg')
+  })
+
+  it('drops a size Drupal could not read, which the content schema would reject', () => {
+    for (const size of [null, 0]) {
+      const picture = posterImage(file, { width: size, height: size })
+      expect(JSON.parse(JSON.stringify(picture))).toEqual({ src: '/images/writing/demo-post/poster.jpg' })
+    }
   })
 })

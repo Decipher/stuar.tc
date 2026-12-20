@@ -4,6 +4,8 @@ status: true
 dependencies:
   config:
     - field.field.paragraph.stackblitz.field_description
+    - field.field.paragraph.stackblitz.field_media
+    - field.field.paragraph.stackblitz.field_media_wide
     - field.field.paragraph.stackblitz.field_title
     - field.field.paragraph.stackblitz.field_url
     - paragraphs.paragraphs_type.stackblitz
@@ -42,4 +44,6 @@ content:
     third_party_settings: {  }
     weight: 1
     region: content
-hidden: {  }
+hidden:
+  field_media: true
+  field_media_wide: true

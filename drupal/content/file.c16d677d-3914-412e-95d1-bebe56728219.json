@@ -1,0 +1,59 @@
+{
+    "uuid": [
+        {
+            "value": "c16d677d-3914-412e-95d1-bebe56728219"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "uid": [
+        {
+            "target_type": "user",
+            "target_uuid": "fb85df17-bbd5-4b75-890e-e010d6410ac0"
+        }
+    ],
+    "filename": [
+        {
+            "value": "dashi-poster-wide.jpg"
+        }
+    ],
+    "uri": [
+        {
+            "value": "public:\/\/writing\/druxt-0252-drupal-canvas-sites-no-drupal-required-20261124\/dashi-poster-wide.jpg",
+            "url": "\/sites\/default\/files\/writing\/druxt-0252-drupal-canvas-sites-no-drupal-required-20261124\/dashi-poster-wide.jpg"
+        }
+    ],
+    "filemime": [
+        {
+            "value": "image\/jpeg"
+        }
+    ],
+    "filesize": [
+        {
+            "value": 163428
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-20T09:01:21+00:00"
+        }
+    ],
+    "changed": [
+        {
+            "value": "2026-12-20T09:01:21+00:00"
+        }
+    ],
+    "origname": [
+        {
+            "value": "dashi-poster-wide.jpg"
+        }
+    ]
+}

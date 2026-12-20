@@ -1,0 +1,101 @@
+{
+    "uuid": [
+        {
+            "value": "08ae10a8-d9b6-4a4d-afca-4b7ed9f00a3e"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "bundle": [
+        {
+            "target_id": "image",
+            "target_type": "media_type",
+            "target_uuid": "f19fe97d-01de-4806-a85a-07f5e7c49839"
+        }
+    ],
+    "revision_created": [
+        {
+            "value": "2026-12-20T09:01:21+00:00"
+        }
+    ],
+    "revision_user": [
+        {
+            "target_type": "user",
+            "target_uuid": "fb85df17-bbd5-4b75-890e-e010d6410ac0"
+        }
+    ],
+    "revision_log_message": [
+        {
+            "value": "Created new Image"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "uid": [
+        {
+            "target_type": "user",
+            "target_uuid": "fb85df17-bbd5-4b75-890e-e010d6410ac0"
+        }
+    ],
+    "name": [
+        {
+            "value": "druxt-0252-drupal-canvas-sites-no-drupal-required-20261124"
+        }
+    ],
+    "thumbnail": [
+        {
+            "alt": "",
+            "title": null,
+            "width": 1920,
+            "height": 720,
+            "target_type": "file",
+            "target_uuid": "c16d677d-3914-412e-95d1-bebe56728219"
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-20T09:01:21+00:00"
+        }
+    ],
+    "changed": [
+        {
+            "value": "2026-12-20T09:01:21+00:00"
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "path": [
+        {
+            "alias": null,
+            "pid": null,
+            "langcode": "en"
+        }
+    ],
+    "field_media_caption": [],
+    "field_media_copyright": [],
+    "field_media_description": [],
+    "field_media_image": [
+        {
+            "alt": "",
+            "title": null,
+            "width": 1920,
+            "height": 720,
+            "target_type": "file",
+            "target_uuid": "c16d677d-3914-412e-95d1-bebe56728219"
+        }
+    ]
+}

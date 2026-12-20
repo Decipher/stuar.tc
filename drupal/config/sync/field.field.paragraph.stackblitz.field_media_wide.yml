@@ -1,0 +1,29 @@
+uuid: 57a74b22-b15f-459c-b0a4-19fe6ce29c89
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_media_wide
+    - media.type.image
+    - paragraphs.paragraphs_type.stackblitz
+id: paragraph.stackblitz.field_media_wide
+field_name: field_media_wide
+entity_type: paragraph
+bundle: stackblitz
+label: 'Wide poster'
+description: 'The same demo as a wide window shows it. Shown in place of the poster where the block is wide.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

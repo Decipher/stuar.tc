@@ -1,6 +1,10 @@
-import { describe, it, expect } from 'vitest'
+import { mkdtempSync, writeFileSync } from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
 
-import { allCategories, buildNodeResource, pickedPaths } from '../../scripts/push-story.mjs'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
+import { allCategories, buildNodeResource, findExistingFile, pickedPaths } from '../../scripts/push-story.mjs'
 
 const article = {
   title: 'Druxt 0.25.0',
@@ -47,5 +51,65 @@ describe('push-story.mjs — categories', () => {
 
   it('copes with articles that have neither list', () => {
     expect(allCategories({})).toEqual([])
+  })
+})
+
+describe('push-story.mjs — reusing uploaded files', () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'push-story-'))
+  const local = path.join(dir, 'poster.jpg')
+  writeFileSync(local, 'twelve bytes')
+
+  /**
+   * A DruxtClient stand-in whose file collection holds the given files.
+   *
+   * @param files - The `file--file` resources Drupal returns for the name.
+   * @returns The stub client.
+   */
+  const druxt = (files: { id: string, attributes: { filesize: number, uri: { url: string } } }[]) =>
+    ({ getCollection: async () => ({ data: files }) }) as never
+
+  /**
+   * A Drupal file record of the given size, served with the given bytes.
+   *
+   * @param id - The file UUID.
+   * @param bytes - What Drupal serves for it.
+   * @returns The `file--file` resource.
+   */
+  const served: Record<string, string> = {}
+  const file = (id: string, bytes: string) => {
+    served[`https://cms.test/files/${id}`] = bytes
+    return { id, attributes: { filesize: Buffer.byteLength(bytes), uri: { url: `/files/${id}` } } }
+  }
+
+  beforeEach(() => {
+    vi.stubGlobal('fetch', vi.fn(async (url: URL) => new Response(served[url.toString()] ?? '', { status: served[url.toString()] ? 200 : 404 })))
+  })
+  afterEach(() => vi.unstubAllGlobals())
+
+  it('reuses a file with the same name and contents', async () => {
+    expect(await findExistingFile(druxt([file('other', 'other bytes!!'), file('same', 'twelve bytes')]), 'https://cms.test', 'poster.jpg', local))
+      .toBe('same')
+  })
+
+  it('uploads rather than reuse a same-named file of the same size but other contents', async () => {
+    expect(await findExistingFile(druxt([file('other', 'twelve bites')]), 'https://cms.test', 'poster.jpg', local))
+      .toBeUndefined()
+  })
+
+  it('does not download a same-named file of another size', async () => {
+    expect(await findExistingFile(druxt([file('other', 'a longer file')]), 'https://cms.test', 'poster.jpg', local))
+      .toBeUndefined()
+    expect(fetch).not.toHaveBeenCalled()
+  })
+
+  it('skips a candidate whose download fails and goes on to the next', async () => {
+    vi.mocked(fetch).mockRejectedValueOnce(new Error('network down'))
+    expect(await findExistingFile(druxt([file('broken', 'twelve bytes'), file('same', 'twelve bytes')]), 'https://cms.test', 'poster.jpg', local))
+      .toBe('same')
+  })
+
+  it('reuses the first same-named file when the local one is missing', async () => {
+    expect(await findExistingFile(druxt([file('first', 'x'), file('second', 'y')]), 'https://cms.test', 'poster.jpg', path.join(dir, 'gone.jpg')))
+      .toBe('first')
   })
 })
