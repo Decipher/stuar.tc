@@ -49,7 +49,17 @@
             "type": "stackblitz",
             "title": "Drupal CMS's Dashi site, rendered by Druxt 0.25.2 and Nuxt 2",
             "url": "https://stackblitz.com/github/Decipher/demo-druxt-canvas?file=nuxt.config.js",
-            "caption": "<p>A Nuxt 2 site on <code>druxt-site</code> 0.15.2 and <code>@druxt-contrib/canvas</code>, reading the Dashi preset of Decoupled Drupal Mock. <a href=\"https://github.com/Decipher/demo-druxt-canvas\">The source is on GitHub</a>.</p>"
+            "caption": "<p>A Nuxt 2 site on <code>druxt-site</code> 0.15.2 and <code>@druxt-contrib/canvas</code>, reading the Dashi preset of Decoupled Drupal Mock. <a href=\"https://github.com/Decipher/demo-druxt-canvas\">The source is on GitHub</a>.</p>",
+            "poster": {
+              "src": "/images/writing/druxt-0252-drupal-canvas-sites-no-drupal-required-20261124/dashi-poster.jpg",
+              "width": 1520,
+              "height": 1120,
+              "wide": {
+                "src": "/images/writing/druxt-0252-drupal-canvas-sites-no-drupal-required-20261124/dashi-poster-wide.jpg",
+                "width": 1920,
+                "height": 720
+              }
+            }
           }
         ]
       }

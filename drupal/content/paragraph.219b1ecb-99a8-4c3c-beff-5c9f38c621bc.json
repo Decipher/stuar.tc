@@ -65,5 +65,17 @@
             "title": "",
             "options": []
         }
+    ],
+    "field_media": [
+        {
+            "target_type": "media",
+            "target_uuid": "2727e1f9-26b2-41f6-8a37-95f96075eb70"
+        }
+    ],
+    "field_media_wide": [
+        {
+            "target_type": "media",
+            "target_uuid": "08ae10a8-d9b6-4a4d-afca-4b7ed9f00a3e"
+        }
     ]
 }
