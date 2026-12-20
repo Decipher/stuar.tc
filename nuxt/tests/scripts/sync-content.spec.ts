@@ -492,6 +492,11 @@ describe('sync-content.mjs — poster pictures', () => {
       .toEqual({ src: '/images/writing/demo-post/poster.jpg', width: 1600, height: 894 })
   })
 
+  it('percent-encodes a space or comma, which would split the wide picture\'s srcset', () => {
+    expect(posterImage({ fields: { uri: { value: 'public://writing/demo wide,2.jpg' } } }).src)
+      .toBe('/images/writing/demo%20wide%2C2.jpg')
+  })
+
   it('drops a size Drupal could not read, which the content schema would reject', () => {
     for (const size of [null, 0]) {
       const picture = posterImage(file, { width: size, height: size })

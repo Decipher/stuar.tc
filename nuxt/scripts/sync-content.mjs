@@ -645,6 +645,7 @@ export async function attachRelated(druxt, repo, built, now = Date.now()) {
  * item that references it. Drupal leaves the size empty (or 0) when it could
  * not read the image, and the content schema wants a positive integer or
  * nothing, so an empty size is dropped rather than synced.
+ * Spaces and commas in the path are percent-encoded.
  *
  * @param {{fields: {uri: {value: string}}}} file - The file entity.
  * @param {{width?: number|null, height?: number|null}} [image] - The image field item.
@@ -652,7 +653,9 @@ export async function attachRelated(druxt, repo, built, now = Date.now()) {
  */
 export function posterImage(file, image) {
   return {
-    src: mediaSrc(file.fields.uri.value),
+    // A space or comma would split the `srcset` the wide picture goes into,
+    // and the schema rejects them, so they are percent-encoded here.
+    src: mediaSrc(file.fields.uri.value).replace(/[ ,]/g, (c) => encodeURIComponent(c)),
     width: image?.width || undefined,
     height: image?.height || undefined,
   }

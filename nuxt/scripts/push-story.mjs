@@ -194,8 +194,12 @@ export async function findExistingFile(druxt, baseUrl, fileName, filePath) {
 
   for (const file of hits) {
     if (Number(file.attributes?.filesize) !== local.length || !file.attributes?.uri?.url) continue
-    const res = await fetch(new URL(file.attributes.uri.url, baseUrl))
-    if (res.ok && local.equals(Buffer.from(await res.arrayBuffer()))) {
+    // A candidate that can't be downloaded is skipped, not fatal: the
+    // upload below still works without it.
+    const remote = await fetch(new URL(file.attributes.uri.url, baseUrl))
+      .then(async (res) => (res.ok ? Buffer.from(await res.arrayBuffer()) : undefined))
+      .catch(() => undefined)
+    if (remote && local.equals(remote)) {
       console.log(`push-story:     reusing existing file ${fileName} (${file.id})`)
       return file.id
     }

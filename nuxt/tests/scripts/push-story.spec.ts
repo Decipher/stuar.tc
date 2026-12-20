@@ -102,6 +102,12 @@ describe('push-story.mjs — reusing uploaded files', () => {
     expect(fetch).not.toHaveBeenCalled()
   })
 
+  it('skips a candidate whose download fails and goes on to the next', async () => {
+    vi.mocked(fetch).mockRejectedValueOnce(new Error('network down'))
+    expect(await findExistingFile(druxt([file('broken', 'twelve bytes'), file('same', 'twelve bytes')]), 'https://cms.test', 'poster.jpg', local))
+      .toBe('same')
+  })
+
   it('reuses the first same-named file when the local one is missing', async () => {
     expect(await findExistingFile(druxt([file('first', 'x'), file('second', 'y')]), 'https://cms.test', 'poster.jpg', path.join(dir, 'gone.jpg')))
       .toBe('first')
