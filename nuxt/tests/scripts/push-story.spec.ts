@@ -1,6 +1,10 @@
+import { mkdtempSync, writeFileSync } from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+
 import { describe, it, expect } from 'vitest'
 
-import { allCategories, buildNodeResource, pickedPaths } from '../../scripts/push-story.mjs'
+import { allCategories, buildNodeResource, findExistingFile, pickedPaths } from '../../scripts/push-story.mjs'
 
 const article = {
   title: 'Druxt 0.25.0',
@@ -47,5 +51,32 @@ describe('push-story.mjs — categories', () => {
 
   it('copes with articles that have neither list', () => {
     expect(allCategories({})).toEqual([])
+  })
+})
+
+describe('push-story.mjs — reusing uploaded files', () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'push-story-'))
+  const local = path.join(dir, 'poster.jpg')
+  writeFileSync(local, 'twelve bytes')
+
+  /**
+   * A DruxtClient stand-in whose file collection holds the given files.
+   *
+   * @param files - The `file--file` resources Drupal returns for the name.
+   * @returns The stub client.
+   */
+  const druxt = (files: { id: string, attributes: { filesize: number } }[]) =>
+    ({ getCollection: async () => ({ data: files }) }) as never
+
+  it('reuses a file with the same name and size', async () => {
+    expect(await findExistingFile(druxt([
+      { id: 'other', attributes: { filesize: 99 } },
+      { id: 'same', attributes: { filesize: 12 } },
+    ]), 'poster.jpg', local)).toBe('same')
+  })
+
+  it('uploads rather than reuse a same-named file with different contents', async () => {
+    expect(await findExistingFile(druxt([{ id: 'other', attributes: { filesize: 99 } }]), 'poster.jpg', local))
+      .toBeUndefined()
   })
 })

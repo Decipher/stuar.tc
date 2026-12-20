@@ -385,16 +385,14 @@ function buildParagraph(repo, uuid, childrenByParent) {
       // poster, so one without the other is dropped.
       const wideImage = repo.get(fields.field_media_wide?.targetUuid)?.fields?.field_media_image
       const wideFile = repo.get(wideImage?.targetUuid)
-      const wide = wideFile
-        ? { src: mediaSrc(wideFile.fields.uri.value), width: wideImage?.width, height: wideImage?.height }
-        : undefined
+      const wide = wideFile ? posterImage(wideFile, wideImage) : undefined
       return {
         type: 'stackblitz',
         title: fields.field_title ?? '',
         url: fields.field_url?.uri ?? '',
         caption: html(fields.field_description) || undefined,
         poster: file
-          ? { src: mediaSrc(file.fields.uri.value), width: image?.width, height: image?.height, ...(wide ? { wide } : {}) }
+          ? { ...posterImage(file, image), ...(wide ? { wide } : {}) }
           : undefined,
       }
     }
@@ -642,6 +640,24 @@ export async function attachRelated(druxt, repo, built, now = Date.now()) {
  * @param {string} uri - The file's `uri` value, e.g. `public://writing/2026/x.png`.
  * @returns {string} The site-relative URL, e.g. `/images/writing/2026/x.png`.
  */
+/**
+ * A poster picture's `src` and size, from its file entity and the image field
+ * item that references it. Drupal leaves the size empty (or 0) when it could
+ * not read the image, and the content schema wants a positive integer or
+ * nothing, so an empty size is dropped rather than synced.
+ *
+ * @param {{fields: {uri: {value: string}}}} file - The file entity.
+ * @param {{width?: number|null, height?: number|null}} [image] - The image field item.
+ * @returns {{src: string, width?: number, height?: number}} The poster picture.
+ */
+export function posterImage(file, image) {
+  return {
+    src: mediaSrc(file.fields.uri.value),
+    width: image?.width || undefined,
+    height: image?.height || undefined,
+  }
+}
+
 export function mediaSrc(uri) {
   return `/images/${uri.replace('public://', '')}`
 }

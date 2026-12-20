@@ -15,7 +15,7 @@
 //     [--node-uuid=xxx]  # update this node instead of matching by title
 
 import { execFileSync } from 'node:child_process'
-import { readFile, unlink, writeFile } from 'node:fs/promises'
+import { readFile, stat, unlink, writeFile } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -165,14 +165,23 @@ async function uploadFile(baseUrl, localPath, fileName) {
  * `_4` and `_5` screenshots. Matches on `filename`, which FFP keeps equal to
  * the original upload name for this site's pattern.
  *
+ * A name alone is not enough: two posts can each have a `poster.jpg`, and an
+ * image replaced under the same name would otherwise keep the old bytes. So a
+ * file is reused only when its size also matches the local one. FFP files by
+ * media name, not by the local path, so the path cannot be compared.
+ *
  * @param {DruxtClient} druxt - Authenticated DruxtClient instance.
  * @param {string} fileName - The upload's filename.
+ * @param {string} filePath - The local file being pushed.
  * @returns {Promise<string|undefined>} The existing file UUID, if any.
  */
-async function findExistingFile(druxt, fileName) {
-  const body = await druxt.getCollection('file--file', { 'filter[filename]': fileName, 'page[limit]': 1 })
-  const hit = body?.data?.[0]
+export async function findExistingFile(druxt, fileName, filePath) {
+  const { size } = await stat(filePath)
+  const body = await druxt.getCollection('file--file', { 'filter[filename]': fileName, 'page[limit]': 50 })
+  const hits = body?.data ?? []
+  const hit = hits.find((file) => Number(file.attributes?.filesize) === size)
   if (hit) console.log(`push-story:     reusing existing file ${fileName} (${hit.id})`)
+  else if (hits.length) console.log(`push-story:     ${fileName} exists in Drupal with different contents, uploading`)
   return hit?.id
 }
 
@@ -519,7 +528,7 @@ async function createChildParagraph(druxt, baseUrl, nuxtPublicDir, child, parent
     const filePath = path.join(nuxtPublicDir, child.src)
     const fileName = path.basename(child.src)
     console.log(`push-story:     uploading ${fileName}`)
-    const fileUuid = (await findExistingFile(druxt, fileName)) ?? (await uploadFile(baseUrl, filePath, fileName))
+    const fileUuid = (await findExistingFile(druxt, fileName, filePath)) ?? (await uploadFile(baseUrl, filePath, fileName))
     const mediaUuid = await createMediaImage(
       druxt, fileUuid, child.alt, child.caption, child.width, child.height,
     )
@@ -535,8 +544,9 @@ async function createChildParagraph(druxt, baseUrl, nuxtPublicDir, child, parent
       if (!image) continue
       const fileName = path.basename(image.src)
       console.log(`push-story:     uploading ${fileName}`)
-      const fileUuid = (await findExistingFile(druxt, fileName))
-        ?? (await uploadFile(baseUrl, path.join(nuxtPublicDir, image.src), fileName))
+      const filePath = path.join(nuxtPublicDir, image.src)
+      const fileUuid = (await findExistingFile(druxt, fileName, filePath))
+        ?? (await uploadFile(baseUrl, filePath, fileName))
       const mediaUuid = await createMediaImage(druxt, fileUuid, '', undefined, image.width, image.height)
       childResource.relationships = {
         ...childResource.relationships,

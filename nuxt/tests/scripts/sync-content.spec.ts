@@ -9,6 +9,7 @@ import {
   buildArticle,
   fetchRelatedFromView,
   isPublicTerm,
+  posterImage,
   relatedViewUrl,
   resolveRelated,
   slugify,
@@ -480,5 +481,21 @@ describe('attachRelated() — the sync step', () => {
       { path: '/writing/self-20260101', source: 'latest' },
       { path: '/writing/pick-20260101', source: 'latest' },
     ])
+  })
+})
+
+describe('sync-content.mjs — poster pictures', () => {
+  const file = { fields: { uri: { value: 'public://writing/demo-post/poster.jpg' } } }
+
+  it('keeps a known size', () => {
+    expect(posterImage(file, { width: 1600, height: 894 }))
+      .toEqual({ src: '/images/writing/demo-post/poster.jpg', width: 1600, height: 894 })
+  })
+
+  it('drops a size Drupal could not read, which the content schema would reject', () => {
+    for (const size of [null, 0]) {
+      const picture = posterImage(file, { width: size, height: size })
+      expect(JSON.parse(JSON.stringify(picture))).toEqual({ src: '/images/writing/demo-post/poster.jpg' })
+    }
   })
 })
