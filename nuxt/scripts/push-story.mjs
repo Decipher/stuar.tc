@@ -15,7 +15,7 @@
 //     [--node-uuid=xxx]  # update this node instead of matching by title
 
 import { execFileSync } from 'node:child_process'
-import { readFile, stat, unlink, writeFile } from 'node:fs/promises'
+import { readFile, unlink, writeFile } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -166,23 +166,42 @@ async function uploadFile(baseUrl, localPath, fileName) {
  * the original upload name for this site's pattern.
  *
  * A name alone is not enough: two posts can each have a `poster.jpg`, and an
- * image replaced under the same name would otherwise keep the old bytes. So a
- * file is reused only when its size also matches the local one. FFP files by
- * media name, not by the local path, so the path cannot be compared.
+ * image replaced under the same name would otherwise keep the old bytes. FFP
+ * files by media name, not by the local path, so the path cannot be compared
+ * either. A file is reused only when its bytes equal the local file's; the
+ * size is checked first so only a likely match is downloaded.
+ *
+ * Without the local file there is nothing to compare, so the first file of
+ * that name is reused as before, with a warning: a re-push from a checkout
+ * that lacks the image keeps working.
  *
  * @param {DruxtClient} druxt - Authenticated DruxtClient instance.
+ * @param {string} baseUrl - The Drupal base URL, to download a candidate from.
  * @param {string} fileName - The upload's filename.
  * @param {string} filePath - The local file being pushed.
  * @returns {Promise<string|undefined>} The existing file UUID, if any.
  */
-export async function findExistingFile(druxt, fileName, filePath) {
-  const { size } = await stat(filePath)
+export async function findExistingFile(druxt, baseUrl, fileName, filePath) {
   const body = await druxt.getCollection('file--file', { 'filter[filename]': fileName, 'page[limit]': 50 })
   const hits = body?.data ?? []
-  const hit = hits.find((file) => Number(file.attributes?.filesize) === size)
-  if (hit) console.log(`push-story:     reusing existing file ${fileName} (${hit.id})`)
-  else if (hits.length) console.log(`push-story:     ${fileName} exists in Drupal with different contents, uploading`)
-  return hit?.id
+  if (!hits.length) return undefined
+
+  const local = await readFile(filePath).catch(() => undefined)
+  if (!local) {
+    console.warn(`push-story:     ${filePath} is missing locally, reusing ${fileName} (${hits[0].id}) unchecked`)
+    return hits[0].id
+  }
+
+  for (const file of hits) {
+    if (Number(file.attributes?.filesize) !== local.length || !file.attributes?.uri?.url) continue
+    const res = await fetch(new URL(file.attributes.uri.url, baseUrl))
+    if (res.ok && local.equals(Buffer.from(await res.arrayBuffer()))) {
+      console.log(`push-story:     reusing existing file ${fileName} (${file.id})`)
+      return file.id
+    }
+  }
+  console.log(`push-story:     ${fileName} exists in Drupal with different contents, uploading`)
+  return undefined
 }
 
 /**
@@ -528,7 +547,7 @@ async function createChildParagraph(druxt, baseUrl, nuxtPublicDir, child, parent
     const filePath = path.join(nuxtPublicDir, child.src)
     const fileName = path.basename(child.src)
     console.log(`push-story:     uploading ${fileName}`)
-    const fileUuid = (await findExistingFile(druxt, fileName, filePath)) ?? (await uploadFile(baseUrl, filePath, fileName))
+    const fileUuid = (await findExistingFile(druxt, baseUrl, fileName, filePath)) ?? (await uploadFile(baseUrl, filePath, fileName))
     const mediaUuid = await createMediaImage(
       druxt, fileUuid, child.alt, child.caption, child.width, child.height,
     )
@@ -539,15 +558,20 @@ async function createChildParagraph(druxt, baseUrl, nuxtPublicDir, child, parent
     // the placeholder's title names the demo.
     // The poster's `wide` picture, if it has one, goes up the same way into
     // its own field.
+    // Both files are resolved before either media entity is created, so a
+    // failed upload of the second leaves no orphaned media behind.
     childResource = buildParagraphResource(child)
-    for (const [field, image] of [['field_media', child.poster], ['field_media_wide', child.poster.wide]]) {
-      if (!image) continue
+    const images = [['field_media', child.poster], ['field_media_wide', child.poster.wide]].filter(([, image]) => image)
+    const files = []
+    for (const [, image] of images) {
       const fileName = path.basename(image.src)
-      console.log(`push-story:     uploading ${fileName}`)
       const filePath = path.join(nuxtPublicDir, image.src)
-      const fileUuid = (await findExistingFile(druxt, fileName, filePath))
-        ?? (await uploadFile(baseUrl, filePath, fileName))
-      const mediaUuid = await createMediaImage(druxt, fileUuid, '', undefined, image.width, image.height)
+      console.log(`push-story:     uploading ${fileName}`)
+      files.push((await findExistingFile(druxt, baseUrl, fileName, filePath))
+        ?? (await uploadFile(baseUrl, filePath, fileName)))
+    }
+    for (const [index, [field, image]] of images.entries()) {
+      const mediaUuid = await createMediaImage(druxt, files[index], '', undefined, image.width, image.height)
       childResource.relationships = {
         ...childResource.relationships,
         [field]: { data: { type: 'media--image', id: mediaUuid } },

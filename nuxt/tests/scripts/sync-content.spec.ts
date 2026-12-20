@@ -301,7 +301,7 @@ describe('sync-content.mjs — stackblitz paragraphs', () => {
         wide: { src: '/images/writing/demo-post/wide.jpg', width: 1920, height: 720 },
       },
     })
-    expect(synced(false)).not.toHaveProperty('poster.src')
+    expect((synced(false) as { poster?: unknown }).poster).toBeUndefined()
   })
 })
 

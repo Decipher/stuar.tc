@@ -111,12 +111,14 @@ const paragraphSchema: z.ZodTypeAny = z.lazy(() =>
       // StackBlitz. It carries no alt text: the title names the demo.
       // `wide` is the same demo as a wide window shows it, used where the
       // block is wide enough that the first picture would be stretched.
+      // Neither path may hold a comma or whitespace: `wide` goes into a
+      // `srcset`, which would read those as a list of further sources.
       poster: z.object({
-        src: z.string().regex(/^\/images\//, 'poster.src must be a file under /images/'),
+        src: z.string().regex(/^\/images\/[^\s,]+$/, 'poster.src must be a file under /images/, with no comma or space'),
         width: z.number().int().positive().optional(),
         height: z.number().int().positive().optional(),
         wide: z.object({
-          src: z.string().regex(/^\/images\//, 'poster.wide.src must be a file under /images/'),
+          src: z.string().regex(/^\/images\/[^\s,]+$/, 'poster.wide.src must be a file under /images/, with no comma or space'),
           width: z.number().int().positive().optional(),
           height: z.number().int().positive().optional(),
         }).optional(),
