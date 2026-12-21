@@ -3,7 +3,7 @@
   "path": "/writing/druxt-0260-multilingual-drupal-sites-without-en-prefix-or-patch-20261222",
   "date": "2026-12-22T19:20:00+11:00",
   "description": "Druxt 0.26.0 renders a multilingual Drupal site the way Drupal sets one up. The default language can go without a URL prefix, Decoupled Router goes without its patch, and field labels show in the language of the page.",
-  "readingTime": "5 min",
+  "readingTime": "6 min",
   "articleType": "Blog post",
   "categories": [
     "Drupal",
@@ -165,7 +165,7 @@
         "content": [
           {
             "type": "text_formatted",
-            "html": "<p>The server cache can keep a copy of each response for each language with the new <code>cache.vary</code> option (<a href=\"https://github.com/druxt/druxt.js/issues/1017\">#1017</a>), a view writes its exposed filters, page and sort to the URL (<a href=\"https://github.com/druxt/druxt.js/issues/1043\">#1043</a>), and menus, blocks and breadcrumbs fetch again after <code>druxt/clearCache</code> (<a href=\"https://github.com/druxt/druxt.js/issues/1115\">#1115</a>).</p>"
+            "html": "<p>The server cache can keep a copy of each response for each language with the new <code>cache.vary</code> option (<a href=\"https://github.com/druxt/druxt.js/issues/1017\">#1017</a>), a view writes its exposed filters, page and sort to the URL (<a href=\"https://github.com/druxt/druxt.js/issues/1043\">#1043</a>), and menus, blocks and breadcrumbs fetch again after <code>druxt/clearCache</code> (<a href=\"https://github.com/druxt/druxt.js/issues/1115\">#1115</a>).</p><p>Two of the fixes came from outside contributors, and I'd like to thank them both. A block set to hide on the pages you list no longer shows on them (<a href=\"https://github.com/druxt/druxt.js/pull/1178\">#1178</a>), and a form no longer saves what you typed while another entity was loading (<a href=\"https://github.com/druxt/druxt.js/pull/1158\">#1158</a>).</p>"
           }
         ]
       }
@@ -201,7 +201,7 @@
         "content": [
           {
             "type": "text_formatted",
-            "html": "<p>Next is the 1.0.0 release candidate, with 1.0.0 itself due on 2 February. If your multilingual site doesn't behave on 0.26.0, open an issue in the <a href=\"https://github.com/druxt/druxt.js/issues\">Druxt queue</a> before then and I'll get the fix into 1.0.0.</p>"
+            "html": "<p>Next is the 1.0.0 release candidate, with 1.0.0 itself due on 2 February. If your multilingual site doesn't behave on 0.26.0, open an issue in the <a href=\"https://github.com/druxt/druxt.js/issues\">Druxt queue</a> before then and I'll get the fix into 1.0.0.</p><p>I welcome pull requests as well, including ones written with an AI coding agent. I review them the same way as any other change, the <a href=\"https://github.com/druxt/druxt.js/blob/0.x/CONTRIBUTING.md#ai-assisted-contributions\">contributing guide</a> has the details, and the <a href=\"https://github.com/druxt/druxt.js/labels/good%20first%20issue\">good first issues</a> are a place to start.</p>"
           },
           {
             "type": "repository",
