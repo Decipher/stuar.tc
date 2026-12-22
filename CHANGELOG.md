@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.20.0] - 2026-12-22
+
+### Added
+
+- The Druxt 0.26.0 post at
+  `/writing/druxt-0260-multilingual-drupal-sites-without-en-prefix-or-patch-20261222`,
+  on multilingual Drupal sites rendering at the URL prefix Drupal gives each
+  language, without the Decoupled Router patch, with field labels in the
+  language of the page, and what to check before upgrading
+- The StackBlitz paragraph shows a poster image behind its placeholder until a
+  reader runs the embed
+
+### Fixed
+
+- The story sync role can read path aliases, so a post's related picks resolve
+  when it is synced from Drupal
+
 ## [1.19.0] - 2026-12-18
 
 ### Added
