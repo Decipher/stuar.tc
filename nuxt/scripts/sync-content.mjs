@@ -119,6 +119,8 @@ async function loadArticles(druxt) {
       'field_content',
       'field_content.field_media',
       'field_content.field_media.field_media_image',
+      'field_content.field_media_wide',
+      'field_content.field_media_wide.field_media_image',
       'field_article_category',
       'field_article_type',
       'field_topics',
@@ -374,13 +376,26 @@ function buildParagraph(repo, uuid, childrenByParent) {
     case 'link':
       return { type: 'link', link: resolveLink(repo, fields.field_link) ?? { href: '', label: '' } }
 
-    case 'stackblitz':
+    case 'stackblitz': {
+      // The poster is optional: a picture of the running demo, shown behind
+      // the click-to-load placeholder.
+      const image = repo.get(fields.field_media?.targetUuid)?.fields?.field_media_image
+      const file = repo.get(image?.targetUuid)
+      // The same demo as a wide window shows it. It is used only beside a
+      // poster, so one without the other is dropped.
+      const wideImage = repo.get(fields.field_media_wide?.targetUuid)?.fields?.field_media_image
+      const wideFile = repo.get(wideImage?.targetUuid)
+      const wide = wideFile ? posterImage(wideFile, wideImage) : undefined
       return {
         type: 'stackblitz',
         title: fields.field_title ?? '',
         url: fields.field_url?.uri ?? '',
         caption: html(fields.field_description) || undefined,
+        poster: file
+          ? { ...posterImage(file, image), ...(wide ? { wide } : {}) }
+          : undefined,
       }
+    }
 
     default:
       throw new Error(`No sync transform for paragraph bundle "${bundle}" (uuid ${uuid}) — add one in buildParagraph() before this can render.`)
@@ -625,6 +640,27 @@ export async function attachRelated(druxt, repo, built, now = Date.now()) {
  * @param {string} uri - The file's `uri` value, e.g. `public://writing/2026/x.png`.
  * @returns {string} The site-relative URL, e.g. `/images/writing/2026/x.png`.
  */
+/**
+ * A poster picture's `src` and size, from its file entity and the image field
+ * item that references it. Drupal leaves the size empty (or 0) when it could
+ * not read the image, and the content schema wants a positive integer or
+ * nothing, so an empty size is dropped rather than synced.
+ * Spaces and commas in the path are percent-encoded.
+ *
+ * @param {{fields: {uri: {value: string}}}} file - The file entity.
+ * @param {{width?: number|null, height?: number|null}} [image] - The image field item.
+ * @returns {{src: string, width?: number, height?: number}} The poster picture.
+ */
+export function posterImage(file, image) {
+  return {
+    // A space or comma would split the `srcset` the wide picture goes into,
+    // and the schema rejects them, so they are percent-encoded here.
+    src: mediaSrc(file.fields.uri.value).replace(/[ ,]/g, (c) => encodeURIComponent(c)),
+    width: image?.width || undefined,
+    height: image?.height || undefined,
+  }
+}
+
 export function mediaSrc(uri) {
   return `/images/${uri.replace('public://', '')}`
 }

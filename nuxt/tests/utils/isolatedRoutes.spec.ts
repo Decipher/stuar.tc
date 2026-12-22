@@ -47,8 +47,11 @@ describe('isolatedRouteRules', () => {
     })
   })
 
-  it('isolates the Druxt 0.25.2 post, the one article with an embed today', () => {
-    expect(Object.keys(isolatedRouteRules(join(__dirname, '../../content/articles-data'))))
-      .toEqual(['/writing/druxt-0252-drupal-canvas-sites-no-drupal-required-20261124'])
+  it('isolates the two Druxt posts, the only articles with an embed today', () => {
+    expect(Object.keys(isolatedRouteRules(join(__dirname, '../../content/articles-data'))).sort())
+      .toEqual([
+        '/writing/druxt-0252-drupal-canvas-sites-no-drupal-required-20261124',
+        '/writing/druxt-0260-multilingual-drupal-sites-without-en-prefix-or-patch-20261222',
+      ])
   })
 })

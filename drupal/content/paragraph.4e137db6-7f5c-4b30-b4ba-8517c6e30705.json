@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "4e137db6-7f5c-4b30-b4ba-8517c6e30705"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-18T21:45:47+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "be9c0cfb-66aa-4b26-a76f-289929ec953c",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>Next is druxt-auth 0.6.0, where signing out revokes the tokens and ends the Drupal session (<a href=\"\/admin\/content\/linky\/139\">#119<\/a>), and then the 1.0.0 release candidate, with 1.0.0 itself due on 2 February. If your multilingual site doesn't behave on 0.26.0, open an issue in the <a href=\"\/admin\/content\/linky\/128\">Druxt queue<\/a> before then and I'll get the fix into 1.0.0.<\/p><p>I welcome pull requests as well, including ones written with an AI coding agent. I review them the same way as any other change, the <a href=\"\/admin\/content\/linky\/136\">contributing guide<\/a> has the details, and the <a href=\"\/admin\/content\/linky\/137\">good first issues<\/a> are a place to start.<\/p>",
+            "format": "formatted",
+            "processed": "<p>Next is druxt-auth 0.6.0, where signing out revokes the tokens and ends the Drupal session (<a href=\"https:\/\/github.com\/druxt\/druxt-auth\/issues\/119\">#119<\/a>), and then the 1.0.0 release candidate, with 1.0.0 itself due on 2 February. If your multilingual site doesn't behave on 0.26.0, open an issue in the <a href=\"https:\/\/github.com\/druxt\/druxt.js\/issues\">Druxt queue<\/a> before then and I'll get the fix into 1.0.0.<\/p><p>I welcome pull requests as well, including ones written with an AI coding agent. I review them the same way as any other change, the <a href=\"https:\/\/github.com\/druxt\/druxt.js\/blob\/0.x\/CONTRIBUTING.md#ai-assisted-contributions\">contributing guide<\/a> has the details, and the <a href=\"https:\/\/github.com\/druxt\/druxt.js\/labels\/good%20first%20issue\">good first issues<\/a> are a place to start.<\/p>"
+        }
+    ]
+}

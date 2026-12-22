@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "67bdfb8a-56fa-4756-b724-7d91a41ff3b9"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-18T21:45:46+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "28518119-eb47-49d0-af77-61d11b2f254b",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>Both languages are live on the <a href=\"\/admin\/content\/linky\/117\">Umami demo<\/a>, and further down this page there's a copy you can run in your browser without a Drupal site.<\/p>",
+            "format": "formatted",
+            "processed": "<p>Both languages are live on the <a href=\"https:\/\/umami.demo.druxtjs.org\/es\/recipes\/crema-catalana\">Umami demo<\/a>, and further down this page there's a copy you can run in your browser without a Drupal site.<\/p>"
+        }
+    ]
+}

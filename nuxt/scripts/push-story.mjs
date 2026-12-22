@@ -165,15 +165,47 @@ async function uploadFile(baseUrl, localPath, fileName) {
  * `_4` and `_5` screenshots. Matches on `filename`, which FFP keeps equal to
  * the original upload name for this site's pattern.
  *
+ * A name alone is not enough: two posts can each have a `poster.jpg`, and an
+ * image replaced under the same name would otherwise keep the old bytes. FFP
+ * files by media name, not by the local path, so the path cannot be compared
+ * either. A file is reused only when its bytes equal the local file's; the
+ * size is checked first so only a likely match is downloaded.
+ *
+ * Without the local file there is nothing to compare, so the first file of
+ * that name is reused as before, with a warning: a re-push from a checkout
+ * that lacks the image keeps working.
+ *
  * @param {DruxtClient} druxt - Authenticated DruxtClient instance.
+ * @param {string} baseUrl - The Drupal base URL, to download a candidate from.
  * @param {string} fileName - The upload's filename.
+ * @param {string} filePath - The local file being pushed.
  * @returns {Promise<string|undefined>} The existing file UUID, if any.
  */
-async function findExistingFile(druxt, fileName) {
-  const body = await druxt.getCollection('file--file', { 'filter[filename]': fileName, 'page[limit]': 1 })
-  const hit = body?.data?.[0]
-  if (hit) console.log(`push-story:     reusing existing file ${fileName} (${hit.id})`)
-  return hit?.id
+export async function findExistingFile(druxt, baseUrl, fileName, filePath) {
+  const body = await druxt.getCollection('file--file', { 'filter[filename]': fileName, 'page[limit]': 50 })
+  const hits = body?.data ?? []
+  if (!hits.length) return undefined
+
+  const local = await readFile(filePath).catch(() => undefined)
+  if (!local) {
+    console.warn(`push-story:     ${filePath} is missing locally, reusing ${fileName} (${hits[0].id}) unchecked`)
+    return hits[0].id
+  }
+
+  for (const file of hits) {
+    if (Number(file.attributes?.filesize) !== local.length || !file.attributes?.uri?.url) continue
+    // A candidate that can't be downloaded is skipped, not fatal: the
+    // upload below still works without it.
+    const remote = await fetch(new URL(file.attributes.uri.url, baseUrl))
+      .then(async (res) => (res.ok ? Buffer.from(await res.arrayBuffer()) : undefined))
+      .catch(() => undefined)
+    if (remote && local.equals(remote)) {
+      console.log(`push-story:     reusing existing file ${fileName} (${file.id})`)
+      return file.id
+    }
+  }
+  console.log(`push-story:     ${fileName} exists in Drupal with different contents, uploading`)
+  return undefined
 }
 
 /**
@@ -519,11 +551,36 @@ async function createChildParagraph(druxt, baseUrl, nuxtPublicDir, child, parent
     const filePath = path.join(nuxtPublicDir, child.src)
     const fileName = path.basename(child.src)
     console.log(`push-story:     uploading ${fileName}`)
-    const fileUuid = (await findExistingFile(druxt, fileName)) ?? (await uploadFile(baseUrl, filePath, fileName))
+    const fileUuid = (await findExistingFile(druxt, baseUrl, fileName, filePath)) ?? (await uploadFile(baseUrl, filePath, fileName))
     const mediaUuid = await createMediaImage(
       druxt, fileUuid, child.alt, child.caption, child.width, child.height,
     )
     childResource = buildMediaParagraph(mediaUuid)
+  } else if (child.type === 'stackblitz' && child.poster) {
+    // The poster is an image like any other: upload it, wrap it in a media
+    // entity and reference that from the paragraph. It has no alt text, as
+    // the placeholder's title names the demo.
+    // The poster's `wide` picture, if it has one, goes up the same way into
+    // its own field.
+    // Both files are resolved before either media entity is created, so a
+    // failed upload of the second leaves no orphaned media behind.
+    childResource = buildParagraphResource(child)
+    const images = [['field_media', child.poster], ['field_media_wide', child.poster.wide]].filter(([, image]) => image)
+    const files = []
+    for (const [, image] of images) {
+      const fileName = path.basename(image.src)
+      const filePath = path.join(nuxtPublicDir, image.src)
+      console.log(`push-story:     uploading ${fileName}`)
+      files.push((await findExistingFile(druxt, baseUrl, fileName, filePath))
+        ?? (await uploadFile(baseUrl, filePath, fileName)))
+    }
+    for (const [index, [field, image]] of images.entries()) {
+      const mediaUuid = await createMediaImage(druxt, files[index], '', undefined, image.width, image.height)
+      childResource.relationships = {
+        ...childResource.relationships,
+        [field]: { data: { type: 'media--image', id: mediaUuid } },
+      }
+    }
   } else if (child.type === 'card' || child.type === 'link') {
     // Card and link paragraphs both resolve field_link the same way. Applied
     // afterwards via applyFieldLinkSettings() — see its docstring for why.

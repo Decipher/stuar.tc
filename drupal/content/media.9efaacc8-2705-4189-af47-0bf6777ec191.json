@@ -1,0 +1,107 @@
+{
+    "uuid": [
+        {
+            "value": "9efaacc8-2705-4189-af47-0bf6777ec191"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "bundle": [
+        {
+            "target_id": "image",
+            "target_type": "media_type",
+            "target_uuid": "f19fe97d-01de-4806-a85a-07f5e7c49839"
+        }
+    ],
+    "revision_created": [
+        {
+            "value": "2026-12-18T21:45:45+00:00"
+        }
+    ],
+    "revision_user": [
+        {
+            "target_type": "user",
+            "target_uuid": "fb85df17-bbd5-4b75-890e-e010d6410ac0"
+        }
+    ],
+    "revision_log_message": [
+        {
+            "value": "Created new Image"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "uid": [
+        {
+            "target_type": "user",
+            "target_uuid": "fb85df17-bbd5-4b75-890e-e010d6410ac0"
+        }
+    ],
+    "name": [
+        {
+            "value": "druxt-0260-multilingual-drupal-sites-without-en-prefix-or-patch-20261222"
+        }
+    ],
+    "thumbnail": [
+        {
+            "alt": "The Umami demo's Crema catalana recipe in Spanish. The masthead reads Umami, Revista de cocina, with the menu Inicio, Art\u00edculos, Recetas, Jugar, Acerca de and Contacto, a UK flag beside EN, a Spanish flag beside ES in bold, and a round fish button. Below the photo of the dessert are the stats Preparaci\u00f3n 10 min, Cocci\u00f3n 20 min, Raciones 8 and Dificultad Media.",
+            "title": null,
+            "width": 1600,
+            "height": 894,
+            "target_type": "file",
+            "target_uuid": "b081eca3-9206-4a31-a84d-2a20a116af42"
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-18T21:45:45+00:00"
+        }
+    ],
+    "changed": [
+        {
+            "value": "2026-12-18T21:45:45+00:00"
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "path": [
+        {
+            "alias": null,
+            "pid": null,
+            "langcode": "en"
+        }
+    ],
+    "field_media_caption": [
+        {
+            "value": "<p>The Umami demo in Spanish on Druxt 0.26.0, at <code>\/es\/recipes\/crema-catalana<\/code>.<\/p>",
+            "format": "formatted",
+            "processed": "<p>The Umami demo in Spanish on Druxt 0.26.0, at <code>\/es\/recipes\/crema-catalana<\/code>.<\/p>"
+        }
+    ],
+    "field_media_copyright": [],
+    "field_media_description": [],
+    "field_media_image": [
+        {
+            "alt": "The Umami demo's Crema catalana recipe in Spanish. The masthead reads Umami, Revista de cocina, with the menu Inicio, Art\u00edculos, Recetas, Jugar, Acerca de and Contacto, a UK flag beside EN, a Spanish flag beside ES in bold, and a round fish button. Below the photo of the dessert are the stats Preparaci\u00f3n 10 min, Cocci\u00f3n 20 min, Raciones 8 and Dificultad Media.",
+            "title": null,
+            "width": 1600,
+            "height": 894,
+            "target_type": "file",
+            "target_uuid": "b081eca3-9206-4a31-a84d-2a20a116af42"
+        }
+    ]
+}

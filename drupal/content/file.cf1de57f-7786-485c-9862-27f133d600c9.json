@@ -1,0 +1,59 @@
+{
+    "uuid": [
+        {
+            "value": "cf1de57f-7786-485c-9862-27f133d600c9"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "uid": [
+        {
+            "target_type": "user",
+            "target_uuid": "fb85df17-bbd5-4b75-890e-e010d6410ac0"
+        }
+    ],
+    "filename": [
+        {
+            "value": "umami-mock-poster.jpg"
+        }
+    ],
+    "uri": [
+        {
+            "value": "public:\/\/writing\/druxt-0260-multilingual-drupal-sites-without-en-prefix-or-patch-20261222\/umami-mock-poster.jpg",
+            "url": "\/sites\/default\/files\/writing\/druxt-0260-multilingual-drupal-sites-without-en-prefix-or-patch-20261222\/umami-mock-poster.jpg"
+        }
+    ],
+    "filemime": [
+        {
+            "value": "image\/jpeg"
+        }
+    ],
+    "filesize": [
+        {
+            "value": 230761
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-18T21:45:46+00:00"
+        }
+    ],
+    "changed": [
+        {
+            "value": "2026-12-18T21:45:46+00:00"
+        }
+    ],
+    "origname": [
+        {
+            "value": "umami-mock-poster.jpg"
+        }
+    ]
+}
