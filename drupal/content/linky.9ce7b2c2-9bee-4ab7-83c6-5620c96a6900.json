@@ -1,0 +1,78 @@
+{
+    "uuid": [
+        {
+            "value": "9ce7b2c2-9bee-4ab7-83c6-5620c96a6900"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "user_id": [
+        {
+            "target_type": "user",
+            "target_uuid": "fb85df17-bbd5-4b75-890e-e010d6410ac0"
+        }
+    ],
+    "revision_created": [
+        {
+            "value": "2026-12-21T03:58:40+00:00"
+        }
+    ],
+    "revision_uid": [
+        {
+            "target_type": "user",
+            "target_uuid": "fb85df17-bbd5-4b75-890e-e010d6410ac0"
+        }
+    ],
+    "revision_log": [
+        {
+            "value": "Created new Managed Link"
+        }
+    ],
+    "link": [
+        {
+            "uri": "https:\/\/github.com\/druxt\/druxt.js\/issues\/860",
+            "resolvable_uri": "https:\/\/github.com\/druxt\/druxt.js\/issues\/860",
+            "title": "#860",
+            "options": []
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-21T03:58:40+00:00"
+        }
+    ],
+    "changed": [
+        {
+            "value": "2026-12-21T03:58:40+00:00"
+        }
+    ],
+    "checked": [
+        {
+            "value": "1970-01-01T00:00:00+00:00"
+        }
+    ],
+    "internal": [],
+    "http_method": [],
+    "http_status": [],
+    "message": [],
+    "destination": [],
+    "excluded": [
+        {
+            "value": false
+        }
+    ],
+    "reason": [],
+    "error": [
+        {
+            "value": false
+        }
+    ],
+    "error_count": [
+        {
+            "value": 0
+        }
+    ]
+}

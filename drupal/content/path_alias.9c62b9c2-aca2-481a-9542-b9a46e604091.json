@@ -1,0 +1,27 @@
+{
+    "uuid": [
+        {
+            "value": "9c62b9c2-aca2-481a-9542-b9a46e604091"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "path": [
+        {
+            "value": "\/node\/8e60c463-82ef-40d2-b6b1-ec7fa29ad3f1"
+        }
+    ],
+    "alias": [
+        {
+            "value": "\/writing\/druxt-0260-multilingual-drupal-sites-without-en-prefix-or-patch-20261222"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ]
+}

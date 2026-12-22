@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "3ad9d018-30aa-461c-aec4-3fc71220b43f"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-18T21:45:46+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "b58d8247-97f2-4eb3-9ab2-d7f5ba9aeb4f",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>Add Spanish to a new Drupal site and Drupal gives it the prefix <code>\/es<\/code>, while English keeps the URLs it already had. Druxt used the langcode as the prefix for every language (<a href=\"\/admin\/content\/linky\/118\">#1054<\/a>), so on that site it requested <code>\/en\/jsonapi<\/code>, got a 404 and rendered your pages without their content. To use Druxt, you had to give English a prefix as well and move all of your English URLs under <code>\/en<\/code>.<\/p><p>0.26.0 reads each language's prefix from Drupal during the build, and for that site there's nothing to configure. I tested it on a Drupal 11 install of Umami with English left without a prefix, where 0.25.2 renders a recipe page without its body and 0.26.0 loads the whole page from <code>\/jsonapi<\/code>.<\/p><p>A prefix that isn't a langcode, such as <code>\/spanish<\/code> for <code>es<\/code>, isn't something Druxt can work out from JSON:API alone. If you have <a href=\"\/admin\/content\/linky\/11\">Decoupled Settings<\/a> installed and it publishes <code>language.negotiation<\/code>, Druxt reads the prefix from there, and otherwise you set it yourself. A prefix with characters outside ASCII, such as <code>\/fran\u00e7ais<\/code>, works in server renders and <code>nuxt generate<\/code> as well (<a href=\"\/admin\/content\/linky\/119\">#1142<\/a>):<\/p>",
+            "format": "formatted",
+            "processed": "<p>Add Spanish to a new Drupal site and Drupal gives it the prefix <code>\/es<\/code>, while English keeps the URLs it already had. Druxt used the langcode as the prefix for every language (<a href=\"https:\/\/github.com\/druxt\/druxt.js\/issues\/1054\">#1054<\/a>), so on that site it requested <code>\/en\/jsonapi<\/code>, got a 404 and rendered your pages without their content. To use Druxt, you had to give English a prefix as well and move all of your English URLs under <code>\/en<\/code>.<\/p><p>0.26.0 reads each language's prefix from Drupal during the build, and for that site there's nothing to configure. I tested it on a Drupal 11 install of Umami with English left without a prefix, where 0.25.2 renders a recipe page without its body and 0.26.0 loads the whole page from <code>\/jsonapi<\/code>.<\/p><p>A prefix that isn't a langcode, such as <code>\/spanish<\/code> for <code>es<\/code>, isn't something Druxt can work out from JSON:API alone. If you have <a href=\"https:\/\/www.drupal.org\/project\/decoupled_settings\">Decoupled Settings<\/a> installed and it publishes <code>language.negotiation<\/code>, Druxt reads the prefix from there, and otherwise you set it yourself. A prefix with characters outside ASCII, such as <code>\/fran\u00e7ais<\/code>, works in server renders and <code>nuxt generate<\/code> as well (<a href=\"https:\/\/github.com\/druxt\/druxt.js\/issues\/1142\">#1142<\/a>):<\/p>"
+        }
+    ]
+}

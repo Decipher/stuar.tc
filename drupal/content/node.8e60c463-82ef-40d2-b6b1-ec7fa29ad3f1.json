@@ -1,0 +1,282 @@
+{
+    "uuid": [
+        {
+            "value": "8e60c463-82ef-40d2-b6b1-ec7fa29ad3f1"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "article",
+            "target_type": "node_type",
+            "target_uuid": "099b71bc-a724-4c2b-aa00-039950b719ec"
+        }
+    ],
+    "revision_timestamp": [
+        {
+            "value": "2026-12-18T21:45:47+00:00"
+        }
+    ],
+    "revision_uid": [
+        {
+            "target_type": "user",
+            "target_uuid": "fb85df17-bbd5-4b75-890e-e010d6410ac0"
+        }
+    ],
+    "revision_log": [
+        {
+            "value": "Created new Article"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "uid": [
+        {
+            "target_type": "user",
+            "target_uuid": "fb85df17-bbd5-4b75-890e-e010d6410ac0"
+        }
+    ],
+    "title": [
+        {
+            "value": "Druxt 0.26.0: multilingual Drupal sites without the \/en prefix or the patch"
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-22T00:00:00+00:00"
+        }
+    ],
+    "changed": [
+        {
+            "value": "2026-12-18T21:45:47+00:00"
+        }
+    ],
+    "promote": [
+        {
+            "value": false
+        }
+    ],
+    "sticky": [
+        {
+            "value": false
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "path": [
+        {
+            "alias": "\/writing\/druxt-0260-multilingual-drupal-sites-without-en-prefix-or-patch-20261222",
+            "langcode": "en"
+        }
+    ],
+    "content_translation_source": [
+        {
+            "value": "und"
+        }
+    ],
+    "content_translation_outdated": [
+        {
+            "value": false
+        }
+    ],
+    "field_article_category": [
+        {
+            "target_type": "taxonomy_term",
+            "target_uuid": "92f9d1b4-17a7-4c8a-b29b-d85a5fddc2e1"
+        },
+        {
+            "target_type": "taxonomy_term",
+            "target_uuid": "789f893f-87c6-4f2d-85de-484a7ae850f7"
+        },
+        {
+            "target_type": "taxonomy_term",
+            "target_uuid": "6653bf5c-1f11-475e-bff5-08b3f4885199"
+        },
+        {
+            "target_type": "taxonomy_term",
+            "target_uuid": "7e0d3d5c-d9a0-40e6-aa6c-7e8f7b457695"
+        }
+    ],
+    "field_article_type": [
+        {
+            "target_type": "taxonomy_term",
+            "target_uuid": "95c7fc60-bf15-4867-a0cf-bce941748e6e"
+        }
+    ],
+    "field_content": [
+        {
+            "target_type": "paragraph",
+            "target_uuid": "28518119-eb47-49d0-af77-61d11b2f254b"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "294cba7e-7ba7-45f9-a06c-91da541285ba"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "9633a35c-c942-4c79-a8b0-36f74ef25235"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "977f2a4a-0e0a-439a-9738-c61845b3df94"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "67bdfb8a-56fa-4756-b724-7d91a41ff3b9"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "b58d8247-97f2-4eb3-9ab2-d7f5ba9aeb4f"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "3ad9d018-30aa-461c-aec4-3fc71220b43f"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "c2ba791e-fada-49da-9706-988dfbef0458"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "a94d06fb-48ab-45c9-bb60-d226ada705a7"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "b6c47011-a352-45bd-8df2-c771b71a79f8"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "677ae740-7480-4124-a0a8-cde2e7f2f760"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "8da9fec1-cdbf-435f-9c26-4242371235cf"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "6326e3f4-5407-49c6-9f93-3ae6764592d1"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "3a39f80f-5ad7-4c8c-b061-070fdbffc1f6"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "e763d393-0910-4c04-9255-518f27510de4"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "ab623ca8-9160-43c4-8434-156de9b23fa8"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "cc69a95a-3d1d-450e-bee1-a0d7eae957c3"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "d58df639-bc4d-488f-b642-d5cfe8304cb4"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "1daefcbe-ff2b-42f2-9e38-fc4bca48d3d7"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "9c9769d0-7f76-4044-a7f7-df309817ff7c"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "f2fab501-3205-4620-a7f9-e608ef35f05b"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "ccd9f7d0-4d91-4c82-8836-76dbf170fe99"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "04090484-ecc2-4201-8056-d712bcd9aa63"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "f3a1ef9f-7a71-4382-9991-413f7aeeb48b"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "73266048-1dfe-40a2-95a8-73755ce79cfd"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "7164520c-7dc2-4b73-bf86-b795c01e0ee6"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "be9c0cfb-66aa-4b26-a76f-289929ec953c"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "4e137db6-7f5c-4b30-b4ba-8517c6e30705"
+        },
+        {
+            "target_type": "paragraph",
+            "target_uuid": "6091b6bb-0986-4be0-ab32-99e5b1551745"
+        }
+    ],
+    "field_description": [
+        {
+            "value": "Druxt 0.26.0 renders a multilingual Drupal site the way Drupal sets one up. The default language can go without a URL prefix, Decoupled Router goes without its patch, and field labels show in the language of the page."
+        }
+    ],
+    "field_display_title": [
+        {
+            "value": "Druxt 0.26.0: multilingual Drupal sites without the \/en prefix or the patch"
+        }
+    ],
+    "field_feed_image": [
+        {
+            "value": true
+        }
+    ],
+    "field_image": [],
+    "field_meta_tags": [],
+    "field_published": [
+        {
+            "value": "2026-12-22T19:20:00+11:00"
+        }
+    ],
+    "field_related": [
+        {
+            "target_type": "node",
+            "target_uuid": "2cfa3cf1-a1ee-420d-949e-6e2b30615521"
+        },
+        {
+            "target_type": "node",
+            "target_uuid": "c032498b-3a88-4d26-a6d3-31c04996cb3a"
+        },
+        {
+            "target_type": "node",
+            "target_uuid": "fd9e7a2a-fa5a-4e6e-b113-fe7018f06a38"
+        }
+    ],
+    "field_topics": [
+        {
+            "target_type": "taxonomy_term",
+            "target_uuid": "acdf2966-5ee8-4c7e-b8d1-c8f5df2e6454"
+        }
+    ],
+    "field_video": []
+}

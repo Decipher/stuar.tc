@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "ccd9f7d0-4d91-4c82-8836-76dbf170fe99"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-18T21:45:47+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "f2fab501-3205-4620-a7f9-e608ef35f05b",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>The server cache can keep a copy of each response for each language with the new <code>cache.vary<\/code> option (<a href=\"\/admin\/content\/linky\/124\">#1017<\/a>), a view writes its exposed filters, page and sort to the URL (<a href=\"\/admin\/content\/linky\/125\">#1043<\/a>), and menus, blocks and breadcrumbs fetch again after <code>druxt\/clearCache<\/code> (<a href=\"\/admin\/content\/linky\/126\">#1115<\/a>).<\/p><p>Three of the fixes came from outside contributors, and I'd like to thank all three. A block set to hide on the pages you list no longer shows on them (<a href=\"\/admin\/content\/linky\/134\">#1178<\/a>), a form no longer saves what you typed while another entity was loading (<a href=\"\/admin\/content\/linky\/135\">#1158<\/a>), and an empty filter in the URL no longer empties a view (<a href=\"\/admin\/content\/linky\/138\">#1188<\/a>).<\/p>",
+            "format": "formatted",
+            "processed": "<p>The server cache can keep a copy of each response for each language with the new <code>cache.vary<\/code> option (<a href=\"https:\/\/github.com\/druxt\/druxt.js\/issues\/1017\">#1017<\/a>), a view writes its exposed filters, page and sort to the URL (<a href=\"https:\/\/github.com\/druxt\/druxt.js\/issues\/1043\">#1043<\/a>), and menus, blocks and breadcrumbs fetch again after <code>druxt\/clearCache<\/code> (<a href=\"https:\/\/github.com\/druxt\/druxt.js\/issues\/1115\">#1115<\/a>).<\/p><p>Three of the fixes came from outside contributors, and I'd like to thank all three. A block set to hide on the pages you list no longer shows on them (<a href=\"https:\/\/github.com\/druxt\/druxt.js\/pull\/1178\">#1178<\/a>), a form no longer saves what you typed while another entity was loading (<a href=\"https:\/\/github.com\/druxt\/druxt.js\/pull\/1158\">#1158<\/a>), and an empty filter in the URL no longer empties a view (<a href=\"https:\/\/github.com\/druxt\/druxt.js\/pull\/1188\">#1188<\/a>).<\/p>"
+        }
+    ]
+}

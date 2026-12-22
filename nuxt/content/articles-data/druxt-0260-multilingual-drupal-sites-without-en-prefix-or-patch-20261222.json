@@ -1,0 +1,231 @@
+{
+  "title": "Druxt 0.26.0: multilingual Drupal sites without the /en prefix or the patch",
+  "path": "/writing/druxt-0260-multilingual-drupal-sites-without-en-prefix-or-patch-20261222",
+  "date": "2026-12-22T19:20:00+11:00",
+  "description": "Druxt 0.26.0 renders a multilingual Drupal site the way Drupal sets one up. The default language can go without a URL prefix, Decoupled Router goes without its patch, and field labels show in the language of the page.",
+  "readingTime": "6 min",
+  "articleType": "Blog post",
+  "categories": [
+    "Drupal",
+    "Druxt",
+    "Nuxt"
+  ],
+  "hiddenCategories": [
+    "Planet Drupal"
+  ],
+  "topics": [
+    "Multilingual"
+  ],
+  "paragraphs": [
+    {
+      "type": "section",
+      "layout": "layout_onecol",
+      "regions": {
+        "content": [
+          {
+            "type": "media",
+            "alt": "The Umami demo's Crema catalana recipe in Spanish. The masthead reads Umami, Revista de cocina, with the menu Inicio, Artículos, Recetas, Jugar, Acerca de and Contacto, a UK flag beside EN, a Spanish flag beside ES in bold, and a round fish button. Below the photo of the dessert are the stats Preparación 10 min, Cocción 20 min, Raciones 8 and Dificultad Media.",
+            "caption": "<p>The Umami demo in Spanish on Druxt 0.26.0, at <code>/es/recipes/crema-catalana</code>.</p>",
+            "width": 1600,
+            "height": 894,
+            "src": "/images/writing/druxt-0260-multilingual-drupal-sites-without-en-prefix-or-patch-20261222/umami-crema-catalana-es.jpg"
+          },
+          {
+            "type": "text_formatted",
+            "html": "<p>Druxt 0.26.0 renders a multilingual Drupal site the way Drupal sets one up, with each language at the URL prefix Drupal gives it, no patch on Decoupled Router, and field labels in the language of the page.</p>"
+          },
+          {
+            "type": "text_formatted",
+            "html": "<p>The workarounds a multilingual Druxt site needed came from three assumptions any decoupled frontend can trip on: that a language's prefix is its langcode, that the router can look a path up without its prefix, and that labels only exist in the default language. Multilingual support was always a must for Druxt 1.0.0, and this is the last 0.x release before the release candidate.</p>"
+          },
+          {
+            "type": "text_formatted",
+            "html": "<p>Both languages are live on the <a href=\"https://umami.demo.druxtjs.org/es/recipes/crema-catalana\">Umami demo</a>, and further down this page there's a copy you can run in your browser without a Drupal site.</p>"
+          }
+        ]
+      }
+    },
+    {
+      "type": "section",
+      "title": "English at /, Spanish at /es",
+      "layout": "layout_onecol",
+      "regions": {
+        "content": [
+          {
+            "type": "text_formatted",
+            "html": "<p>Add Spanish to a new Drupal site and Drupal gives it the prefix <code>/es</code>, while English keeps the URLs it already had. Druxt used the langcode as the prefix for every language (<a href=\"https://github.com/druxt/druxt.js/issues/1054\">#1054</a>), so on that site it requested <code>/en/jsonapi</code>, got a 404 and rendered your pages without their content. To use Druxt, you had to give English a prefix as well and move all of your English URLs under <code>/en</code>.</p><p>0.26.0 reads each language's prefix from Drupal during the build, and for that site there's nothing to configure. I tested it on a Drupal 11 install of Umami with English left without a prefix, where 0.25.2 renders a recipe page without its body and 0.26.0 loads the whole page from <code>/jsonapi</code>.</p><p>A prefix that isn't a langcode, such as <code>/spanish</code> for <code>es</code>, isn't something Druxt can work out from JSON:API alone. If you have <a href=\"https://www.drupal.org/project/decoupled_settings\">Decoupled Settings</a> installed and it publishes <code>language.negotiation</code>, Druxt reads the prefix from there, and otherwise you set it yourself. A prefix with characters outside ASCII, such as <code>/français</code>, works in server renders and <code>nuxt generate</code> as well (<a href=\"https://github.com/druxt/druxt.js/issues/1142\">#1142</a>):</p>"
+          },
+          {
+            "type": "code",
+            "title": "nuxt.config.js",
+            "code": "export default {\n  druxt: {\n    baseUrl: 'https://example.com',\n    prefixes: { es: 'spanish' },\n  },\n}",
+            "language": "javascript",
+            "highlighted": "<span class=\"token keyword\">export</span> <span class=\"token keyword\">default</span> <span class=\"token punctuation\">{</span>\n  <span class=\"token literal-property property\">druxt</span><span class=\"token operator\">:</span> <span class=\"token punctuation\">{</span>\n    <span class=\"token literal-property property\">baseUrl</span><span class=\"token operator\">:</span> <span class=\"token string\">'https://example.com'</span><span class=\"token punctuation\">,</span>\n    <span class=\"token literal-property property\">prefixes</span><span class=\"token operator\">:</span> <span class=\"token punctuation\">{</span> <span class=\"token literal-property property\">es</span><span class=\"token operator\">:</span> <span class=\"token string\">'spanish'</span> <span class=\"token punctuation\">}</span><span class=\"token punctuation\">,</span>\n  <span class=\"token punctuation\">}</span><span class=\"token punctuation\">,</span>\n<span class=\"token punctuation\">}</span>"
+          },
+          {
+            "type": "media",
+            "alt": "Two panels of the Decoupled Settings form in Drupal. The Exposed configuration list holds system.site and language.negotiation. Below it, under What a frontend will read and filtered to url.prefixes, url.prefixes.en has no value and url.prefixes.es is spanish.",
+            "caption": "<p>Decoupled Settings publishing <code>language.negotiation</code>, with English at no prefix and Spanish at <code>/spanish</code>.</p>",
+            "width": 1400,
+            "height": 1234,
+            "src": "/images/writing/druxt-0260-multilingual-drupal-sites-without-en-prefix-or-patch-20261222/decoupled-settings-language-negotiation.png"
+          }
+        ]
+      }
+    },
+    {
+      "type": "section",
+      "title": "The Babelfish",
+      "layout": "layout_onecol",
+      "regions": {
+        "content": [
+          {
+            "type": "text_formatted",
+            "html": "<p>To show both languages on one page, I added a Babelfish to the <a href=\"https://umami.demo.druxtjs.org/es/recipes/crema-catalana\">Umami demo</a>. Turn it on with the fish button beside the language switch and point at any part of a page, and that part shows in the other language until you move on. On a phone, a tap turns a part over and a second tap turns it back.</p><p>The Babelfish is the demo's own code, and it runs on what this release already does. Druxt 0.26.0 fetches an entity, a menu or a view in either language under the prefix Drupal serves it at, and that's all the demo needs to put English and Spanish side by side.</p>"
+          },
+          {
+            "type": "media",
+            "alt": "The same recipe in English with the Babelfish on. The masthead has a UK flag beside EN and a Spanish flag beside ES. It, the stats Prep, Cook, Serves and Difficulty, and the Ingredients list are in English. The method beside them is inside a dashed outline and reads in Spanish, under the heading Elaboración, with a fish cursor over step 2.",
+            "caption": "<p>The English recipe page with the Babelfish pointing at the method, which shows in Spanish.</p>",
+            "width": 1600,
+            "height": 900,
+            "src": "/images/writing/druxt-0260-multilingual-drupal-sites-without-en-prefix-or-patch-20261222/umami-babelfish.png"
+          }
+        ]
+      }
+    },
+    {
+      "type": "section",
+      "title": "Without the patch",
+      "layout": "layout_onecol",
+      "regions": {
+        "content": [
+          {
+            "type": "text_formatted",
+            "html": "<p><a href=\"/writing/decoupled-router-210-multilingual-paths-fully-decoupled-drupal-20261215\">Decoupled Router 2.1.0</a> includes the fix from <a href=\"https://www.drupal.org/project/decoupled_router/issues/3111456\">#3111456</a>, so once you've updated to it you can delete that patch from your <code>composer.json</code>. Druxt's router now looks each path up under its own prefix to match, so <code>/es/recipes</code> resolves at <code>/es/router/translate-path</code> (<a href=\"https://github.com/druxt/druxt.js/issues/1065\">#1065</a>).</p><p>One patch stays for the moment. If your site has the patch from <a href=\"https://www.drupal.org/project/druxt/issues/3273228\">#3273228</a> on the Druxt Drupal module, which gives a View's page its language, keep it until that issue is in a release.</p>"
+          }
+        ]
+      }
+    },
+    {
+      "type": "section",
+      "title": "Labels and language switching",
+      "layout": "layout_onecol",
+      "regions": {
+        "content": [
+          {
+            "type": "text_formatted",
+            "html": "<p>Field values have always arrived translated, but their labels didn't (<a href=\"https://github.com/druxt/druxt.js/issues/1056\">#1056</a>). The Spanish quiche recipe on Umami showed its preparation time under <code>Preparation time</code>, because Druxt builds its schemas once, in the default language. 0.26.0 also reads the labels each language translates, and <code>DruxtEntity</code> and <code>DruxtEntityForm</code> now show <code>Tiempo de preparación</code> on the Spanish page and its edit form.</p><p>Switching language in the browser had a race in it as well (<a href=\"https://github.com/druxt/druxt.js/issues/940\">#940</a>). If you switched while a view or an entity was still fetching, the page kept the previous language's results, and an end-to-end test that clicks the language switcher failed two runs in five until it was fixed. If you patched a <code>lang</code> watcher into <code>DruxtView</code> or <code>DruxtEntity</code> to get around it, you can remove that too.</p><p>Links follow the language too. A link field on a translated page links to the translation's alias under its prefix (<a href=\"https://github.com/druxt/druxt.js/issues/1165\">#1165</a>), and a menu link goes by its URL, not its Drupal route name (<a href=\"https://github.com/druxt/druxt.js/issues/860\">#860</a>). Blocks render in the new language after a switch, without a reload (<a href=\"https://github.com/druxt/druxt.js/issues/1152\">#1152</a>).</p>"
+          },
+          {
+            "type": "media",
+            "alt": "The Spanish edit form for the recipe. Categoría de la receta has Postres selected, Etiquetas holds Huevo and Vegetariano, and the fields below are labelled Tiempo de preparación, Tiempo de cocción, Cantidad de porciones and Dificultad.",
+            "caption": "<p>The recipe's edit form on the Umami demo, with every label from Drupal's Spanish translation.</p>",
+            "width": 1440,
+            "height": 756,
+            "src": "/images/writing/druxt-0260-multilingual-drupal-sites-without-en-prefix-or-patch-20261222/umami-edit-form-es.png"
+          }
+        ]
+      }
+    },
+    {
+      "type": "section",
+      "title": "Try it without Drupal",
+      "layout": "layout_onecol",
+      "regions": {
+        "content": [
+          {
+            "type": "text_formatted",
+            "html": "<p>You can also run a multilingual Druxt 0.26.0 site without a Drupal site. This one is Umami in English and Spanish on a mocked Drupal, and it builds in your browser:</p>"
+          },
+          {
+            "type": "stackblitz",
+            "title": "Umami in English and Spanish, rendered by Druxt 0.26.0 and Nuxt 2",
+            "url": "https://stackblitz.com/github/druxt/druxt-drupal-mock-umami?file=DEMO.md",
+            "caption": "<p>A Nuxt 2 site on <code>druxt-site</code> 0.16.0, served by <a href=\"https://github.com/Decipher/decoupled-drupal-mock\">decoupled-drupal-mock</a>'s Umami preset. The first start takes a couple of minutes.</p>",
+            "poster": {
+              "src": "/images/writing/druxt-0260-multilingual-drupal-sites-without-en-prefix-or-patch-20261222/umami-mock-poster.jpg",
+              "width": 1520,
+              "height": 1120,
+              "wide": {
+                "src": "/images/writing/druxt-0260-multilingual-drupal-sites-without-en-prefix-or-patch-20261222/umami-mock-poster-wide.jpg",
+                "width": 1920,
+                "height": 720
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "section",
+      "title": "Also in 0.26.0",
+      "layout": "layout_onecol",
+      "regions": {
+        "content": [
+          {
+            "type": "text_formatted",
+            "html": "<p>The server cache can keep a copy of each response for each language with the new <code>cache.vary</code> option (<a href=\"https://github.com/druxt/druxt.js/issues/1017\">#1017</a>), a view writes its exposed filters, page and sort to the URL (<a href=\"https://github.com/druxt/druxt.js/issues/1043\">#1043</a>), and menus, blocks and breadcrumbs fetch again after <code>druxt/clearCache</code> (<a href=\"https://github.com/druxt/druxt.js/issues/1115\">#1115</a>).</p><p>Three of the fixes came from outside contributors, and I'd like to thank all three. A block set to hide on the pages you list no longer shows on them (<a href=\"https://github.com/druxt/druxt.js/pull/1178\">#1178</a>), a form no longer saves what you typed while another entity was loading (<a href=\"https://github.com/druxt/druxt.js/pull/1158\">#1158</a>), and an empty filter in the URL no longer empties a view (<a href=\"https://github.com/druxt/druxt.js/pull/1188\">#1188</a>).</p>"
+          }
+        ]
+      }
+    },
+    {
+      "type": "section",
+      "title": "Upgrading",
+      "layout": "layout_onecol",
+      "regions": {
+        "content": [
+          {
+            "type": "text_formatted",
+            "html": "<p>If your site depends on druxt-site alone, upgrading it brings the other Druxt packages with it. If you list them one by one, the <a href=\"https://druxtjs.org/how-to/upgrade\">upgrade guide</a> has each package's new version.</p>"
+          },
+          {
+            "type": "code",
+            "title": "Upgrade through druxt-site",
+            "code": "npm i druxt-site@0.16.0",
+            "language": "bash",
+            "highlighted": "<span class=\"token function\">npm</span> i druxt-site@0.16.0"
+          },
+          {
+            "type": "text_formatted",
+            "html": "<p>Check your language switcher before you deploy. A path now resolves only in the language of its prefix, the same as it does in Drupal and in <a href=\"/writing/decoupled-router-210-multilingual-paths-fully-decoupled-drupal-20261215\">Decoupled Router 2.1.0</a>, so a switcher that only swaps the prefix on the current alias will link to a 404. Link to each translation's own alias instead.</p><p>The order matters if one of your prefixes isn't its langcode. Upgrade Druxt first and Decoupled Router second, because 2.1.0 reports a page's language under that prefix, and an older Druxt then requests <code>/es/jsonapi</code> for a page under <code>/spanish</code> and renders it empty.</p><p>Two more things to check. A language without a prefix no longer has a <code>druxt-router__&lt;langcode&gt;</code> route, so a link to that route by name breaks (<a href=\"https://github.com/druxt/druxt.js/issues/1054\">#1054</a>). And <code>DruxtEntityForm</code> saves to the translation it shows, where earlier releases wrote to the default language. To keep the old behaviour, give the form the default language as its <code>langcode</code> (<a href=\"https://github.com/druxt/druxt.js/issues/1019\">#1019</a>).</p><p>And if you gave your default language a prefix only because Druxt needed one, you can take it off again. Druxt reads the change at its next build.</p>"
+          }
+        ]
+      }
+    },
+    {
+      "type": "section",
+      "layout": "layout_onecol",
+      "regions": {
+        "content": [
+          {
+            "type": "text_formatted",
+            "html": "<p>Next is druxt-auth 0.6.0, where signing out revokes the tokens and ends the Drupal session (<a href=\"https://github.com/druxt/druxt-auth/issues/119\">#119</a>), and then the 1.0.0 release candidate, with 1.0.0 itself due on 2 February. If your multilingual site doesn't behave on 0.26.0, open an issue in the <a href=\"https://github.com/druxt/druxt.js/issues\">Druxt queue</a> before then and I'll get the fix into 1.0.0.</p><p>I welcome pull requests as well, including ones written with an AI coding agent. I review them the same way as any other change, the <a href=\"https://github.com/druxt/druxt.js/blob/0.x/CONTRIBUTING.md#ai-assisted-contributions\">contributing guide</a> has the details, and the <a href=\"https://github.com/druxt/druxt.js/labels/good%20first%20issue\">good first issues</a> are a place to start.</p>"
+          },
+          {
+            "type": "repository",
+            "description": "<p>Druxt is open source on GitHub. If it runs your site, sponsoring it helps me keep the 0.x line fixed while I build Druxt 2.</p>",
+            "url": "https://github.com/druxt/druxt.js",
+            "gitpod": false
+          }
+        ]
+      }
+    }
+  ],
+  "feedImage": true,
+  "related": [
+    {
+      "path": "/writing/decoupled-router-210-multilingual-paths-fully-decoupled-drupal-20261215",
+      "source": "picked"
+    },
+    {
+      "path": "/writing/druxt-0252-drupal-canvas-sites-no-drupal-required-20261124",
+      "source": "picked"
+    },
+    {
+      "path": "/writing/druxt-0250-caching-and-performance-buffs-20261023",
+      "source": "picked"
+    }
+  ]
+}

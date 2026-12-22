@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "7164520c-7dc2-4b73-bf86-b795c01e0ee6"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-18T21:45:47+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "04090484-ecc2-4201-8056-d712bcd9aa63",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>Check your language switcher before you deploy. A path now resolves only in the language of its prefix, the same as it does in Drupal and in <a href=\"\/writing\/decoupled-router-210-multilingual-paths-fully-decoupled-drupal-20261215\">Decoupled Router 2.1.0<\/a>, so a switcher that only swaps the prefix on the current alias will link to a 404. Link to each translation's own alias instead.<\/p><p>The order matters if one of your prefixes isn't its langcode. Upgrade Druxt first and Decoupled Router second, because 2.1.0 reports a page's language under that prefix, and an older Druxt then requests <code>\/es\/jsonapi<\/code> for a page under <code>\/spanish<\/code> and renders it empty.<\/p><p>Two more things to check. A language without a prefix no longer has a <code>druxt-router__&lt;langcode&gt;<\/code> route, so a link to that route by name breaks (<a href=\"\/admin\/content\/linky\/118\">#1054<\/a>). And <code>DruxtEntityForm<\/code> saves to the translation it shows, where earlier releases wrote to the default language. To keep the old behaviour, give the form the default language as its <code>langcode<\/code> (<a href=\"\/admin\/content\/linky\/133\">#1019<\/a>).<\/p><p>And if you gave your default language a prefix only because Druxt needed one, you can take it off again. Druxt reads the change at its next build.<\/p>",
+            "format": "formatted",
+            "processed": "<p>Check your language switcher before you deploy. A path now resolves only in the language of its prefix, the same as it does in Drupal and in <a href=\"\/writing\/decoupled-router-210-multilingual-paths-fully-decoupled-drupal-20261215\">Decoupled Router 2.1.0<\/a>, so a switcher that only swaps the prefix on the current alias will link to a 404. Link to each translation's own alias instead.<\/p><p>The order matters if one of your prefixes isn't its langcode. Upgrade Druxt first and Decoupled Router second, because 2.1.0 reports a page's language under that prefix, and an older Druxt then requests <code>\/es\/jsonapi<\/code> for a page under <code>\/spanish<\/code> and renders it empty.<\/p><p>Two more things to check. A language without a prefix no longer has a <code>druxt-router__&lt;langcode&gt;<\/code> route, so a link to that route by name breaks (<a href=\"https:\/\/github.com\/druxt\/druxt.js\/issues\/1054\">#1054<\/a>). And <code>DruxtEntityForm<\/code> saves to the translation it shows, where earlier releases wrote to the default language. To keep the old behaviour, give the form the default language as its <code>langcode<\/code> (<a href=\"https:\/\/github.com\/druxt\/druxt.js\/issues\/1019\">#1019<\/a>).<\/p><p>And if you gave your default language a prefix only because Druxt needed one, you can take it off again. Druxt reads the change at its next build.<\/p>"
+        }
+    ]
+}

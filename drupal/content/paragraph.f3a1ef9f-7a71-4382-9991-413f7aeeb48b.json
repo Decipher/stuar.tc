@@ -1,0 +1,56 @@
+{
+    "uuid": [
+        {
+            "value": "f3a1ef9f-7a71-4382-9991-413f7aeeb48b"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "type": [
+        {
+            "target_id": "text_formatted",
+            "target_type": "paragraphs_type",
+            "target_uuid": "71da2b1b-bfa1-4dae-8638-7f791512512d"
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-18T21:45:47+00:00"
+        }
+    ],
+    "behavior_settings": [
+        {
+            "value": {
+                "layout_paragraphs": {
+                    "parent_uuid": "04090484-ecc2-4201-8056-d712bcd9aa63",
+                    "region": "content"
+                }
+            }
+        }
+    ],
+    "default_langcode": [
+        {
+            "value": true
+        }
+    ],
+    "revision_translation_affected": [
+        {
+            "value": true
+        }
+    ],
+    "field_text_formatted": [
+        {
+            "value": "<p>If your site depends on druxt-site alone, upgrading it brings the other Druxt packages with it. If you list them one by one, the <a href=\"\/admin\/content\/linky\/127\">upgrade guide<\/a> has each package's new version.<\/p>",
+            "format": "formatted",
+            "processed": "<p>If your site depends on druxt-site alone, upgrading it brings the other Druxt packages with it. If you list them one by one, the <a href=\"https:\/\/druxtjs.org\/how-to\/upgrade\">upgrade guide<\/a> has each package's new version.<\/p>"
+        }
+    ]
+}

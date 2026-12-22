@@ -1,0 +1,59 @@
+{
+    "uuid": [
+        {
+            "value": "ebc23fcc-d505-47c8-8129-75637e02ce23"
+        }
+    ],
+    "langcode": [
+        {
+            "value": "en"
+        }
+    ],
+    "uid": [
+        {
+            "target_type": "user",
+            "target_uuid": "fb85df17-bbd5-4b75-890e-e010d6410ac0"
+        }
+    ],
+    "filename": [
+        {
+            "value": "decoupled-settings-language-negotiation.png"
+        }
+    ],
+    "uri": [
+        {
+            "value": "public:\/\/writing\/druxt-0260-multilingual-drupal-sites-without-en-prefix-or-patch-20261222\/decoupled-settings-language-negotiation.png",
+            "url": "\/sites\/default\/files\/writing\/druxt-0260-multilingual-drupal-sites-without-en-prefix-or-patch-20261222\/decoupled-settings-language-negotiation.png"
+        }
+    ],
+    "filemime": [
+        {
+            "value": "image\/png"
+        }
+    ],
+    "filesize": [
+        {
+            "value": 156857
+        }
+    ],
+    "status": [
+        {
+            "value": true
+        }
+    ],
+    "created": [
+        {
+            "value": "2026-12-18T21:45:46+00:00"
+        }
+    ],
+    "changed": [
+        {
+            "value": "2026-12-18T21:45:46+00:00"
+        }
+    ],
+    "origname": [
+        {
+            "value": "decoupled-settings-language-negotiation.png"
+        }
+    ]
+}
